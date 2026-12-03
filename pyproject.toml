@@ -1,11 +1,13 @@
 [project]
 name = "vapi_server_sdk"
 dynamic = ["version"]
+license = "MIT"
 
 [tool.poetry]
 name = "vapi_server_sdk"
 version = "3.0.0"
 description = ""
+license = "MIT"
 readme = "README.md"
 authors = []
 keywords = []
