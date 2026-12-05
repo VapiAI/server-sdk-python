@@ -1,3 +1,7 @@
+## 3.0.1 - 2026-12-05
+* SDK regeneration
+* Unable to analyze changes with AI, incrementing PATCH version.
+
 ## 3.0.0 - Unreleased
 
 ### Breaking Changes
