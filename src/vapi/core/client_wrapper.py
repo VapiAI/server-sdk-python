@@ -3,6 +3,7 @@
 import typing
 
 import httpx
+from ..version import __version__
 from .http_client import AsyncHttpClient, HttpClient
 from .logging import LogConfig, Logger
 
