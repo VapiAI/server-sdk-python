@@ -10,6 +10,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .azure_blob_storage_bucket_plan import AzureBlobStorageBucketPlan
+from .azure_open_ai_deployment import AzureOpenAiDeployment
 from .bucket_plan import BucketPlan
 from .cloudflare_r_2_bucket_plan import CloudflareR2BucketPlan
 from .create_anthropic_bedrock_credential_dto_authentication_plan import (
@@ -128,6 +129,7 @@ class AssistantCredentialsItem_AzureOpenai(UncheckedBaseModel):
         FieldMetadata(alias="ocpApimSubscriptionKey"),
         pydantic.Field(alias="ocpApimSubscriptionKey"),
     ] = None
+    deployments: typing.Optional[typing.List[AzureOpenAiDeployment]] = None
     open_ai_endpoint: typing_extensions.Annotated[
         str, FieldMetadata(alias="openAIEndpoint"), pydantic.Field(alias="openAIEndpoint")
     ]
@@ -383,6 +385,22 @@ class AssistantCredentialsItem_Gohighlevel(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class AssistantCredentialsItem_GoogleVertex(UncheckedBaseModel):
+    provider: typing.Literal["google-vertex"] = "google-vertex"
+    api_key: typing_extensions.Annotated[str, FieldMetadata(alias="apiKey"), pydantic.Field(alias="apiKey")]
+    project_id: typing_extensions.Annotated[str, FieldMetadata(alias="projectId"), pydantic.Field(alias="projectId")]
+    name: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class AssistantCredentialsItem_Google(UncheckedBaseModel):
     provider: typing.Literal["google"] = "google"
     api_key: typing_extensions.Annotated[str, FieldMetadata(alias="apiKey"), pydantic.Field(alias="apiKey")]
@@ -433,6 +451,9 @@ class AssistantCredentialsItem_Langfuse(UncheckedBaseModel):
     public_key: typing_extensions.Annotated[str, FieldMetadata(alias="publicKey"), pydantic.Field(alias="publicKey")]
     api_key: typing_extensions.Annotated[str, FieldMetadata(alias="apiKey"), pydantic.Field(alias="apiKey")]
     api_url: typing_extensions.Annotated[str, FieldMetadata(alias="apiUrl"), pydantic.Field(alias="apiUrl")]
+    server_version: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="serverVersion"), pydantic.Field(alias="serverVersion")
+    ] = None
     name: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
@@ -875,6 +896,21 @@ class AssistantCredentialsItem_Soniox(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class AssistantCredentialsItem_Reson8(UncheckedBaseModel):
+    provider: typing.Literal["reson8"] = "reson8"
+    api_key: typing_extensions.Annotated[str, FieldMetadata(alias="apiKey"), pydantic.Field(alias="apiKey")]
+    name: typing.Optional[str] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class AssistantCredentialsItem_GoogleCalendarOauth2Client(UncheckedBaseModel):
     provider: typing.Literal["google.calendar.oauth2-client"] = "google.calendar.oauth2-client"
     name: typing.Optional[str] = None
@@ -1055,6 +1091,7 @@ AssistantCredentialsItem = typing_extensions.Annotated[
         AssistantCredentialsItem_Gcp,
         AssistantCredentialsItem_Gladia,
         AssistantCredentialsItem_Gohighlevel,
+        AssistantCredentialsItem_GoogleVertex,
         AssistantCredentialsItem_Google,
         AssistantCredentialsItem_Groq,
         AssistantCredentialsItem_InflectionAi,
@@ -1084,6 +1121,7 @@ AssistantCredentialsItem = typing_extensions.Annotated[
         AssistantCredentialsItem_Mistral,
         AssistantCredentialsItem_Speechmatics,
         AssistantCredentialsItem_Soniox,
+        AssistantCredentialsItem_Reson8,
         AssistantCredentialsItem_GoogleCalendarOauth2Client,
         AssistantCredentialsItem_GoogleCalendarOauth2Authorization,
         AssistantCredentialsItem_GoogleSheetsOauth2Authorization,

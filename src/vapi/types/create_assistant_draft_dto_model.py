@@ -11,7 +11,9 @@ from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
 from .anthropic_bedrock_model_fallback_models_item import AnthropicBedrockModelFallbackModelsItem
 from .anthropic_bedrock_model_model import AnthropicBedrockModelModel
+from .anthropic_bedrock_model_reasoning_effort import AnthropicBedrockModelReasoningEffort
 from .anthropic_model_model import AnthropicModelModel
+from .anthropic_model_reasoning_effort import AnthropicModelReasoningEffort
 from .anthropic_thinking_config import AnthropicThinkingConfig
 from .cerebras_model_model import CerebrasModelModel
 from .create_custom_knowledge_base_dto import CreateCustomKnowledgeBaseDto
@@ -31,8 +33,8 @@ from .open_ai_model_service_tier import OpenAiModelServiceTier
 from .open_ai_model_tool_strict_compatibility_mode import OpenAiModelToolStrictCompatibilityMode
 from .open_ai_reasoner import OpenAiReasoner
 from .open_ai_speaker import OpenAiSpeaker
+from .phonic_model_model import PhonicModelModel
 from .tool_ref import ToolRef
-from .vapi_model_version import VapiModelVersion
 from .xai_model_model import XaiModelModel
 
 
@@ -56,6 +58,11 @@ class CreateAssistantDraftDtoModel_Anthropic(UncheckedBaseModel):
         pydantic.Field(alias="knowledgeBase"),
     ] = None
     model: AnthropicModelModel
+    reasoning_effort: typing_extensions.Annotated[
+        typing.Optional[AnthropicModelReasoningEffort],
+        FieldMetadata(alias="reasoningEffort"),
+        pydantic.Field(alias="reasoningEffort"),
+    ] = None
     thinking: typing.Optional[AnthropicThinkingConfig] = None
     temperature: typing.Optional[float] = None
     max_tokens: typing_extensions.Annotated[
@@ -104,6 +111,11 @@ class CreateAssistantDraftDtoModel_AnthropicBedrock(UncheckedBaseModel):
         typing.Optional[typing.List[AnthropicBedrockModelFallbackModelsItem]],
         FieldMetadata(alias="fallbackModels"),
         pydantic.Field(alias="fallbackModels"),
+    ] = None
+    reasoning_effort: typing_extensions.Annotated[
+        typing.Optional[AnthropicBedrockModelReasoningEffort],
+        FieldMetadata(alias="reasoningEffort"),
+        pydantic.Field(alias="reasoningEffort"),
     ] = None
     thinking: typing.Optional[AnthropicThinkingConfig] = None
     temperature: typing.Optional[float] = None
@@ -693,6 +705,52 @@ class CreateAssistantDraftDtoModel_PerplexityAi(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class CreateAssistantDraftDtoModel_Phonic(UncheckedBaseModel):
+    """
+    These are the options for the assistant's LLM.
+    """
+
+    provider: typing.Literal["phonic"] = "phonic"
+    messages: typing.Optional[typing.List[OpenAiMessage]] = None
+    tools: typing.Optional[typing.List["PhonicModelToolsItem"]] = None
+    tool_ids: typing_extensions.Annotated[
+        typing.Optional[typing.List[str]], FieldMetadata(alias="toolIds"), pydantic.Field(alias="toolIds")
+    ] = None
+    tool_refs: typing_extensions.Annotated[
+        typing.Optional[typing.List[ToolRef]], FieldMetadata(alias="toolRefs"), pydantic.Field(alias="toolRefs")
+    ] = None
+    knowledge_base: typing_extensions.Annotated[
+        typing.Optional[CreateCustomKnowledgeBaseDto],
+        FieldMetadata(alias="knowledgeBase"),
+        pydantic.Field(alias="knowledgeBase"),
+    ] = None
+    model: typing.Optional[PhonicModelModel] = None
+    voice_id: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ] = None
+    temperature: typing.Optional[float] = None
+    max_tokens: typing_extensions.Annotated[
+        typing.Optional[float], FieldMetadata(alias="maxTokens"), pydantic.Field(alias="maxTokens")
+    ] = None
+    emotion_recognition_enabled: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="emotionRecognitionEnabled"),
+        pydantic.Field(alias="emotionRecognitionEnabled"),
+    ] = None
+    num_fast_turns: typing_extensions.Annotated[
+        typing.Optional[float], FieldMetadata(alias="numFastTurns"), pydantic.Field(alias="numFastTurns")
+    ] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class CreateAssistantDraftDtoModel_TogetherAi(UncheckedBaseModel):
     """
     These are the options for the assistant's LLM.
@@ -799,7 +857,6 @@ class CreateAssistantDraftDtoModel_Vapi(UncheckedBaseModel):
         pydantic.Field(alias="knowledgeBase"),
     ] = None
     model: typing.Optional[str] = None
-    version: typing.Optional[VapiModelVersion] = None
     workflow_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="workflowId"), pydantic.Field(alias="workflowId")
     ] = None
@@ -840,6 +897,7 @@ CreateAssistantDraftDtoModel = typing_extensions.Annotated[
         CreateAssistantDraftDtoModel_Openai,
         CreateAssistantDraftDtoModel_Openrouter,
         CreateAssistantDraftDtoModel_PerplexityAi,
+        CreateAssistantDraftDtoModel_Phonic,
         CreateAssistantDraftDtoModel_TogetherAi,
         CreateAssistantDraftDtoModel_Xai,
         CreateAssistantDraftDtoModel_Vapi,
@@ -869,9 +927,6 @@ from .cerebras_model import CerebrasModel  # noqa: E402, I001
 from .cerebras_model_tools_item import CerebrasModelToolsItem  # noqa: E402, I001
 from .conversation_node import ConversationNode  # noqa: E402, I001
 from .conversation_node_tools_item import ConversationNodeToolsItem  # noqa: E402, I001
-from .create_assistant_dto import CreateAssistantDto  # noqa: E402, I001
-from .create_assistant_dto_hooks_item import CreateAssistantDtoHooksItem  # noqa: E402, I001
-from .create_assistant_dto_model import CreateAssistantDtoModel  # noqa: E402, I001
 from .create_handoff_tool_dto import CreateHandoffToolDto  # noqa: E402, I001
 from .create_handoff_tool_dto_destinations_item import CreateHandoffToolDtoDestinationsItem  # noqa: E402, I001
 from .create_squad_dto import CreateSquadDto  # noqa: E402, I001
@@ -897,6 +952,8 @@ from .open_router_model import OpenRouterModel  # noqa: E402, I001
 from .open_router_model_tools_item import OpenRouterModelToolsItem  # noqa: E402, I001
 from .perplexity_ai_model import PerplexityAiModel  # noqa: E402, I001
 from .perplexity_ai_model_tools_item import PerplexityAiModelToolsItem  # noqa: E402, I001
+from .phonic_model import PhonicModel  # noqa: E402, I001
+from .phonic_model_tools_item import PhonicModelToolsItem  # noqa: E402, I001
 from .session_created_hook import SessionCreatedHook  # noqa: E402, I001
 from .squad_member_dto import SquadMemberDto  # noqa: E402, I001
 from .squad_member_dto_assistant_destinations_item import SquadMemberDtoAssistantDestinationsItem  # noqa: E402, I001
@@ -906,6 +963,9 @@ from .tool_call_hook_action import ToolCallHookAction  # noqa: E402, I001
 from .tool_call_hook_action_tool import ToolCallHookActionTool  # noqa: E402, I001
 from .tool_node import ToolNode  # noqa: E402, I001
 from .tool_node_tool import ToolNodeTool  # noqa: E402, I001
+from .transient_assistant_dto import TransientAssistantDto  # noqa: E402, I001
+from .transient_assistant_dto_hooks_item import TransientAssistantDtoHooksItem  # noqa: E402, I001
+from .transient_assistant_dto_model import TransientAssistantDtoModel  # noqa: E402, I001
 from .vapi_model import VapiModel  # noqa: E402, I001
 from .vapi_model_tools_item import VapiModelToolsItem  # noqa: E402, I001
 from .workflow_user_editable import WorkflowUserEditable  # noqa: E402, I001
@@ -940,9 +1000,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -968,6 +1025,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -977,6 +1036,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1010,9 +1072,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1038,6 +1097,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1047,6 +1108,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1080,9 +1144,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1108,6 +1169,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1117,6 +1180,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1150,9 +1216,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1178,6 +1241,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1187,6 +1252,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1221,9 +1289,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1248,6 +1313,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1257,6 +1324,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1291,9 +1361,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1318,6 +1385,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1327,6 +1396,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1361,9 +1433,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1388,6 +1457,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1397,6 +1468,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1431,9 +1505,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1458,6 +1529,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1467,6 +1540,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1501,9 +1577,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1528,6 +1601,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1537,6 +1612,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1571,9 +1649,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1598,6 +1673,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1607,6 +1684,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1641,9 +1721,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1668,6 +1745,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1677,6 +1756,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1711,9 +1793,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1738,6 +1817,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1747,6 +1828,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1781,9 +1865,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1808,6 +1889,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1817,6 +1900,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1851,9 +1937,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1878,6 +1961,8 @@ update_forward_refs(
     OpenRouterModel=OpenRouterModel,
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1887,6 +1972,81 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
+    VapiModel=VapiModel,
+    VapiModelToolsItem=VapiModelToolsItem,
+    WorkflowUserEditable=WorkflowUserEditable,
+    WorkflowUserEditableHooksItem=WorkflowUserEditableHooksItem,
+    WorkflowUserEditableNodesItem=WorkflowUserEditableNodesItem,
+    XaiModel=XaiModel,
+    XaiModelToolsItem=XaiModelToolsItem,
+)
+update_forward_refs(
+    CreateAssistantDraftDtoModel_Phonic,
+    AnthropicBedrockModel=AnthropicBedrockModel,
+    AnthropicBedrockModelToolsItem=AnthropicBedrockModelToolsItem,
+    AnthropicModel=AnthropicModel,
+    AnthropicModelToolsItem=AnthropicModelToolsItem,
+    AnyscaleModel=AnyscaleModel,
+    AnyscaleModelToolsItem=AnyscaleModelToolsItem,
+    AssistantOverrides=AssistantOverrides,
+    AssistantOverridesHooksItem=AssistantOverridesHooksItem,
+    AssistantOverridesModel=AssistantOverridesModel,
+    AssistantOverridesToolsAppendItem=AssistantOverridesToolsAppendItem,
+    CallHookAssistantSpeechInterrupted=CallHookAssistantSpeechInterrupted,
+    CallHookAssistantSpeechInterruptedDoItem=CallHookAssistantSpeechInterruptedDoItem,
+    CallHookCallEnding=CallHookCallEnding,
+    CallHookCallEndingDoItem=CallHookCallEndingDoItem,
+    CallHookCustomerSpeechInterrupted=CallHookCustomerSpeechInterrupted,
+    CallHookCustomerSpeechInterruptedDoItem=CallHookCustomerSpeechInterruptedDoItem,
+    CallHookCustomerSpeechTimeout=CallHookCustomerSpeechTimeout,
+    CallHookCustomerSpeechTimeoutDoItem=CallHookCustomerSpeechTimeoutDoItem,
+    CallHookModelResponseTimeout=CallHookModelResponseTimeout,
+    CallHookModelResponseTimeoutDoItem=CallHookModelResponseTimeoutDoItem,
+    CerebrasModel=CerebrasModel,
+    CerebrasModelToolsItem=CerebrasModelToolsItem,
+    ConversationNode=ConversationNode,
+    ConversationNodeToolsItem=ConversationNodeToolsItem,
+    CreateHandoffToolDto=CreateHandoffToolDto,
+    CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
+    CreateSquadDto=CreateSquadDto,
+    CustomLlmModel=CustomLlmModel,
+    CustomLlmModelToolsItem=CustomLlmModelToolsItem,
+    DeepInfraModel=DeepInfraModel,
+    DeepInfraModelToolsItem=DeepInfraModelToolsItem,
+    DeepSeekModel=DeepSeekModel,
+    DeepSeekModelToolsItem=DeepSeekModelToolsItem,
+    GoogleModel=GoogleModel,
+    GoogleModelToolsItem=GoogleModelToolsItem,
+    GroqModel=GroqModel,
+    GroqModelToolsItem=GroqModelToolsItem,
+    HandoffDestinationAssistant=HandoffDestinationAssistant,
+    HandoffDestinationSquad=HandoffDestinationSquad,
+    InflectionAiModel=InflectionAiModel,
+    InflectionAiModelToolsItem=InflectionAiModelToolsItem,
+    MinimaxLlmModel=MinimaxLlmModel,
+    MinimaxLlmModelToolsItem=MinimaxLlmModelToolsItem,
+    OpenAiModel=OpenAiModel,
+    OpenAiModelToolsItem=OpenAiModelToolsItem,
+    OpenRouterModel=OpenRouterModel,
+    OpenRouterModelToolsItem=OpenRouterModelToolsItem,
+    PerplexityAiModel=PerplexityAiModel,
+    PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModelToolsItem=PhonicModelToolsItem,
+    SessionCreatedHook=SessionCreatedHook,
+    SquadMemberDto=SquadMemberDto,
+    SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
+    TogetherAiModel=TogetherAiModel,
+    TogetherAiModelToolsItem=TogetherAiModelToolsItem,
+    ToolCallHookAction=ToolCallHookAction,
+    ToolCallHookActionTool=ToolCallHookActionTool,
+    ToolNode=ToolNode,
+    ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1921,9 +2081,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -1949,6 +2106,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -1957,6 +2116,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -1991,9 +2153,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -2019,6 +2178,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -2028,6 +2189,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
@@ -2061,9 +2225,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -2089,6 +2250,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -2098,6 +2261,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,
     WorkflowUserEditableHooksItem=WorkflowUserEditableHooksItem,

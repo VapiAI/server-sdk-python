@@ -12,6 +12,7 @@ XaiModelModel = typing.Union[
         "grok-4.20-0309-reasoning",
         "grok-4.20-0309-non-reasoning",
         "grok-4.3",
+        "grok-voice-3.0",
     ],
     typing.Any,
 ]

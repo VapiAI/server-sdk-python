@@ -64,7 +64,7 @@ class CreateOutboundCallDto(UncheckedBaseModel):
             description="This is the assistant ID that will be used for the call. To use a transient assistant, use `assistant` instead.\n\nTo start a call with:\n- Assistant, use `assistantId` or `assistant`\n- Squad, use `squadId` or `squad`\n- Workflow, use `workflowId` or `workflow`",
         ),
     ] = None
-    assistant: typing.Optional["CreateAssistantDto"] = pydantic.Field(default=None)
+    assistant: typing.Optional["TransientAssistantDto"] = pydantic.Field(default=None)
     """
     This is the assistant that will be used for the call. To use an existing assistant, use `assistantId` instead.
     
@@ -186,7 +186,6 @@ from .call_hook_customer_speech_timeout import CallHookCustomerSpeechTimeout  # 
 from .call_hook_model_response_timeout import CallHookModelResponseTimeout  # noqa: E402, I001
 from .cerebras_model import CerebrasModel  # noqa: E402, I001
 from .conversation_node import ConversationNode  # noqa: E402, I001
-from .create_assistant_dto import CreateAssistantDto  # noqa: E402, I001
 from .create_handoff_tool_dto import CreateHandoffToolDto  # noqa: E402, I001
 from .create_squad_dto import CreateSquadDto  # noqa: E402, I001
 from .custom_llm_model import CustomLlmModel  # noqa: E402, I001
@@ -201,11 +200,13 @@ from .minimax_llm_model import MinimaxLlmModel  # noqa: E402, I001
 from .open_ai_model import OpenAiModel  # noqa: E402, I001
 from .open_router_model import OpenRouterModel  # noqa: E402, I001
 from .perplexity_ai_model import PerplexityAiModel  # noqa: E402, I001
+from .phonic_model import PhonicModel  # noqa: E402, I001
 from .session_created_hook import SessionCreatedHook  # noqa: E402, I001
 from .squad_member_dto import SquadMemberDto  # noqa: E402, I001
 from .together_ai_model import TogetherAiModel  # noqa: E402, I001
 from .tool_call_hook_action import ToolCallHookAction  # noqa: E402, I001
 from .tool_node import ToolNode  # noqa: E402, I001
+from .transient_assistant_dto import TransientAssistantDto  # noqa: E402, I001
 from .vapi_model import VapiModel  # noqa: E402, I001
 from .workflow_user_editable import WorkflowUserEditable  # noqa: E402, I001
 from .xai_model import XaiModel  # noqa: E402, I001
@@ -222,8 +223,6 @@ from .call_hook_customer_speech_timeout_do_item import CallHookCustomerSpeechTim
 from .call_hook_model_response_timeout_do_item import CallHookModelResponseTimeoutDoItem  # noqa: E402, I001
 from .cerebras_model_tools_item import CerebrasModelToolsItem  # noqa: E402, I001
 from .conversation_node_tools_item import ConversationNodeToolsItem  # noqa: E402, I001
-from .create_assistant_dto_hooks_item import CreateAssistantDtoHooksItem  # noqa: E402, I001
-from .create_assistant_dto_model import CreateAssistantDtoModel  # noqa: E402, I001
 from .create_handoff_tool_dto_destinations_item import CreateHandoffToolDtoDestinationsItem  # noqa: E402, I001
 from .custom_llm_model_tools_item import CustomLlmModelToolsItem  # noqa: E402, I001
 from .deep_infra_model_tools_item import DeepInfraModelToolsItem  # noqa: E402, I001
@@ -235,10 +234,13 @@ from .minimax_llm_model_tools_item import MinimaxLlmModelToolsItem  # noqa: E402
 from .open_ai_model_tools_item import OpenAiModelToolsItem  # noqa: E402, I001
 from .open_router_model_tools_item import OpenRouterModelToolsItem  # noqa: E402, I001
 from .perplexity_ai_model_tools_item import PerplexityAiModelToolsItem  # noqa: E402, I001
+from .phonic_model_tools_item import PhonicModelToolsItem  # noqa: E402, I001
 from .squad_member_dto_assistant_destinations_item import SquadMemberDtoAssistantDestinationsItem  # noqa: E402, I001
 from .together_ai_model_tools_item import TogetherAiModelToolsItem  # noqa: E402, I001
 from .tool_call_hook_action_tool import ToolCallHookActionTool  # noqa: E402, I001
 from .tool_node_tool import ToolNodeTool  # noqa: E402, I001
+from .transient_assistant_dto_hooks_item import TransientAssistantDtoHooksItem  # noqa: E402, I001
+from .transient_assistant_dto_model import TransientAssistantDtoModel  # noqa: E402, I001
 from .vapi_model_tools_item import VapiModelToolsItem  # noqa: E402, I001
 from .workflow_user_editable_hooks_item import WorkflowUserEditableHooksItem  # noqa: E402, I001
 from .workflow_user_editable_nodes_item import WorkflowUserEditableNodesItem  # noqa: E402, I001
@@ -270,9 +272,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -298,6 +297,8 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -307,6 +308,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,

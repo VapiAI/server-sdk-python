@@ -11,6 +11,14 @@ from .transcript_word_confidence import TranscriptWordConfidence
 
 
 class UserMessageMetadata(UncheckedBaseModel):
+    detected_languages: typing_extensions.Annotated[
+        typing.Optional[typing.List[str]],
+        FieldMetadata(alias="detectedLanguages"),
+        pydantic.Field(
+            alias="detectedLanguages",
+            description="Distinct language codes reported by the transcriber for this message's\nfinal transcript fragments, in first-reported order. Absent when the\ntranscriber did not report a language. Does not include configured defaults.",
+        ),
+    ] = None
     word_level_confidence: typing_extensions.Annotated[
         typing.Optional[typing.List[TranscriptWordConfidence]],
         FieldMetadata(alias="wordLevelConfidence"),
@@ -30,6 +38,15 @@ class UserMessageMetadata(UncheckedBaseModel):
     The channel or address the out-of-band message arrived from (e.g. the
     sender's phone number for an SMS).
     """
+
+    keypad_entry: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="keypadEntry"),
+        pydantic.Field(
+            alias="keypadEntry",
+            description="Marks a completed keypad entry (`User's Keypad Entry: <digits>`) when\n`keypadInputPlan.triggerResponseEnabled` is `false`. Tagged entries stay\nseparate in transcripts and in OpenAI-format message history. Anthropic,\nGoogle, Mistral, and Perplexity use a newline between the entry and adjacent\nspeech when they share a turn. Workflow conversation nodes and smart\nendpointing use the latest speech without the tagged entry.",
+        ),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
