@@ -2,4 +2,6 @@
 
 import typing
 
-XaiVoiceVoiceId = typing.Union[typing.Literal["eve", "ara", "rex", "sal", "leo"], typing.Any]
+from .xai_voice_voice_id_zero import XaiVoiceVoiceIdZero
+
+XaiVoiceVoiceId = typing.Union[XaiVoiceVoiceIdZero, str]

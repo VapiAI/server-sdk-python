@@ -9,6 +9,7 @@ from .client_message_call_deleted import ClientMessageCallDeleted
 from .client_message_chat_created import ClientMessageChatCreated
 from .client_message_chat_deleted import ClientMessageChatDeleted
 from .client_message_conversation_update import ClientMessageConversationUpdate
+from .client_message_guardrail_event import ClientMessageGuardrailEvent
 from .client_message_hang import ClientMessageHang
 from .client_message_language_change_detected import ClientMessageLanguageChangeDetected
 from .client_message_metadata import ClientMessageMetadata
@@ -48,4 +49,5 @@ ClientMessageMessage = typing.Union[
     ClientMessageSessionDeleted,
     ClientMessageCallDeleted,
     ClientMessageCallDeleteFailed,
+    ClientMessageGuardrailEvent,
 ]

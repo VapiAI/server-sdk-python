@@ -35,7 +35,8 @@ class CreateVapiPhoneNumberDto(UncheckedBaseModel):
         typing.Optional[str],
         FieldMetadata(alias="numberDesiredAreaCode"),
         pydantic.Field(
-            alias="numberDesiredAreaCode", description="This is the area code of the phone number to purchase."
+            alias="numberDesiredAreaCode",
+            description='A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.',
         ),
     ] = None
     sip_uri: typing_extensions.Annotated[

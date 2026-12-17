@@ -13,18 +13,18 @@ from .cartesia_experimental_controls import CartesiaExperimentalControls
 from .cartesia_generation_config import CartesiaGenerationConfig
 from .chunk_plan import ChunkPlan
 from .eleven_labs_pronunciation_dictionary_locator import ElevenLabsPronunciationDictionaryLocator
+from .fallback_assembly_ai_voice_language import FallbackAssemblyAiVoiceLanguage
+from .fallback_assembly_ai_voice_model import FallbackAssemblyAiVoiceModel
 from .fallback_azure_voice_id import FallbackAzureVoiceId
 from .fallback_cartesia_voice_language import FallbackCartesiaVoiceLanguage
 from .fallback_cartesia_voice_model import FallbackCartesiaVoiceModel
 from .fallback_deepgram_voice_id import FallbackDeepgramVoiceId
 from .fallback_deepgram_voice_model import FallbackDeepgramVoiceModel
-from .fallback_eleven_labs_voice_id import FallbackElevenLabsVoiceId
 from .fallback_eleven_labs_voice_model import FallbackElevenLabsVoiceModel
 from .fallback_hume_voice_model import FallbackHumeVoiceModel
 from .fallback_inworld_voice_language_code import FallbackInworldVoiceLanguageCode
 from .fallback_inworld_voice_model import FallbackInworldVoiceModel
 from .fallback_inworld_voice_voice_id import FallbackInworldVoiceVoiceId
-from .fallback_lmnt_voice_id import FallbackLmntVoiceId
 from .fallback_lmnt_voice_language import FallbackLmntVoiceLanguage
 from .fallback_microsoft_voice_role import FallbackMicrosoftVoiceRole
 from .fallback_microsoft_voice_style import FallbackMicrosoftVoiceStyle
@@ -33,24 +33,45 @@ from .fallback_neuphonic_voice_model import FallbackNeuphonicVoiceModel
 from .fallback_open_ai_voice_id import FallbackOpenAiVoiceId
 from .fallback_open_ai_voice_model import FallbackOpenAiVoiceModel
 from .fallback_play_ht_voice_emotion import FallbackPlayHtVoiceEmotion
-from .fallback_play_ht_voice_id import FallbackPlayHtVoiceId
 from .fallback_play_ht_voice_language import FallbackPlayHtVoiceLanguage
 from .fallback_play_ht_voice_model import FallbackPlayHtVoiceModel
-from .fallback_rime_ai_voice_id import FallbackRimeAiVoiceId
 from .fallback_rime_ai_voice_language import FallbackRimeAiVoiceLanguage
 from .fallback_rime_ai_voice_model import FallbackRimeAiVoiceModel
 from .fallback_sesame_voice_model import FallbackSesameVoiceModel
-from .fallback_smallest_ai_voice_id import FallbackSmallestAiVoiceId
+from .fallback_sesame_voice_voice_id import FallbackSesameVoiceVoiceId
 from .fallback_smallest_ai_voice_model import FallbackSmallestAiVoiceModel
-from .fallback_tavus_voice_voice_id import FallbackTavusVoiceVoiceId
 from .fallback_vapi_voice_language import FallbackVapiVoiceLanguage
 from .fallback_vapi_voice_version import FallbackVapiVoiceVersion
+from .fallback_vapi_voice_voice_id import FallbackVapiVoiceVoiceId
 from .fallback_well_said_voice_model import FallbackWellSaidVoiceModel
 from .fallback_xai_voice_language import FallbackXaiVoiceLanguage
 from .fallback_xai_voice_voice_id import FallbackXaiVoiceVoiceId
 from .server import Server
-from .tavus_conversation_properties import TavusConversationProperties
 from .vapi_pronunciation_dictionary_locator import VapiPronunciationDictionaryLocator
+
+
+class FallbackPlanVoicesItem_AssemblyAi(UncheckedBaseModel):
+    provider: typing.Literal["assembly-ai"] = "assembly-ai"
+    caching_enabled: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
+    ] = None
+    voice_id: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ] = None
+    model: typing.Optional[FallbackAssemblyAiVoiceModel] = None
+    language: typing.Optional[FallbackAssemblyAiVoiceLanguage] = None
+    chunk_plan: typing_extensions.Annotated[
+        typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
+    ] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
 
 
 class FallbackPlanVoicesItem_Azure(UncheckedBaseModel):
@@ -195,9 +216,7 @@ class FallbackPlanVoicesItem_11Labs(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackElevenLabsVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     stability: typing.Optional[float] = None
     similarity_boost: typing_extensions.Annotated[
         typing.Optional[float], FieldMetadata(alias="similarityBoost"), pydantic.Field(alias="similarityBoost")
@@ -244,7 +263,9 @@ class FallbackPlanVoicesItem_Vapi(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[str, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
+    voice_id: typing_extensions.Annotated[
+        FallbackVapiVoiceVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ]
     version: typing.Optional[FallbackVapiVoiceVersion] = None
     speed: typing.Optional[float] = None
     language: typing.Optional[FallbackVapiVoiceLanguage] = None
@@ -272,9 +293,7 @@ class FallbackPlanVoicesItem_Lmnt(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackLmntVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     speed: typing.Optional[float] = None
     language: typing.Optional[FallbackLmntVoiceLanguage] = None
     chunk_plan: typing_extensions.Annotated[
@@ -321,9 +340,7 @@ class FallbackPlanVoicesItem_Playht(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackPlayHtVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     speed: typing.Optional[float] = None
     temperature: typing.Optional[float] = None
     emotion: typing.Optional[FallbackPlayHtVoiceEmotion] = None
@@ -384,9 +401,7 @@ class FallbackPlanVoicesItem_RimeAi(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackRimeAiVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     model: typing.Optional[FallbackRimeAiVoiceModel] = None
     speed: typing.Optional[float] = None
     pause_between_brackets: typing_extensions.Annotated[
@@ -423,51 +438,9 @@ class FallbackPlanVoicesItem_SmallestAi(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackSmallestAiVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     model: typing.Optional[FallbackSmallestAiVoiceModel] = None
     speed: typing.Optional[float] = None
-    chunk_plan: typing_extensions.Annotated[
-        typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
-    ] = None
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
-class FallbackPlanVoicesItem_Tavus(UncheckedBaseModel):
-    provider: typing.Literal["tavus"] = "tavus"
-    caching_enabled: typing_extensions.Annotated[
-        typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
-    ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackTavusVoiceVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
-    persona_id: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="personaId"), pydantic.Field(alias="personaId")
-    ] = None
-    callback_url: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="callbackUrl"), pydantic.Field(alias="callbackUrl")
-    ] = None
-    conversation_name: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="conversationName"), pydantic.Field(alias="conversationName")
-    ] = None
-    conversational_context: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="conversationalContext"),
-        pydantic.Field(alias="conversationalContext"),
-    ] = None
-    custom_greeting: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="customGreeting"), pydantic.Field(alias="customGreeting")
-    ] = None
-    properties: typing.Optional[TavusConversationProperties] = None
     chunk_plan: typing_extensions.Annotated[
         typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
     ] = None
@@ -510,7 +483,9 @@ class FallbackPlanVoicesItem_Sesame(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[str, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
+    voice_id: typing_extensions.Annotated[
+        FallbackSesameVoiceVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ]
     model: FallbackSesameVoiceModel
     chunk_plan: typing_extensions.Annotated[
         typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
@@ -612,6 +587,7 @@ class FallbackPlanVoicesItem_Microsoft(UncheckedBaseModel):
 
 FallbackPlanVoicesItem = typing_extensions.Annotated[
     typing.Union[
+        FallbackPlanVoicesItem_AssemblyAi,
         FallbackPlanVoicesItem_Azure,
         FallbackPlanVoicesItem_Cartesia,
         FallbackPlanVoicesItem_Hume,
@@ -625,7 +601,6 @@ FallbackPlanVoicesItem = typing_extensions.Annotated[
         FallbackPlanVoicesItem_Wellsaid,
         FallbackPlanVoicesItem_RimeAi,
         FallbackPlanVoicesItem_SmallestAi,
-        FallbackPlanVoicesItem_Tavus,
         FallbackPlanVoicesItem_Neuphonic,
         FallbackPlanVoicesItem_Sesame,
         FallbackPlanVoicesItem_Inworld,

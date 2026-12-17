@@ -10,6 +10,7 @@ from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .traffic_allocation_actor_type import TrafficAllocationActorType
 from .traffic_allocation_allocation_intent import TrafficAllocationAllocationIntent
+from .traffic_allocation_identity_source import TrafficAllocationIdentitySource
 from .traffic_allocation_target import TrafficAllocationTarget
 
 
@@ -68,6 +69,22 @@ class TrafficAllocation(UncheckedBaseModel):
     The note given when this allocation was created, if any.
     """
 
+    repeat_caller_stickiness: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="repeatCallerStickiness"),
+        pydantic.Field(
+            alias="repeatCallerStickiness",
+            description="Whether repeat callers stick to one version under this allocation. True: callers with a stable identity (phone number or SIP username) always reach the same version. False: every call draws a fresh random selection. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version, so stickiness does not apply.",
+        ),
+    ] = None
+    identity_source: typing_extensions.Annotated[
+        typing.Optional[TrafficAllocationIdentitySource],
+        FieldMetadata(alias="identitySource"),
+        pydantic.Field(
+            alias="identitySource",
+            description="What identifies a repeat caller under this allocation. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version.",
+        ),
+    ] = None
     targets: typing.List[TrafficAllocationTarget] = pydantic.Field()
     """
     The versions this allocation splits calls across, in position order. Empty for follow-latest allocations.

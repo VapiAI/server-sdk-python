@@ -53,6 +53,22 @@ class CustomLlmModel(UncheckedBaseModel):
         FieldMetadata(alias="knowledgeBase"),
         pydantic.Field(alias="knowledgeBase", description="These are the options for the knowledge base."),
     ] = None
+    defaults_omit_enabled: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="defaultsOmitEnabled"),
+        pydantic.Field(
+            alias="defaultsOmitEnabled",
+            description="On live HTTPS calls, send temperature and max_tokens only when the model\nconfiguration sets temperature and maxTokens, respectively.\nThis overrides top-level values from destructured metadata.\nDoes not apply to chat, Evals, WebSocket, or workflow requests.",
+        ),
+    ] = None
+    extra_body: typing_extensions.Annotated[
+        typing.Optional[typing.Dict[str, typing.Any]],
+        FieldMetadata(alias="extraBody"),
+        pydantic.Field(
+            alias="extraBody",
+            description="Additional top-level request fields for live HTTPS calls. Allowed fields\noverride destructured metadata. Reserved keys: assistant, call, customer,\nfunction_call, functions, max_tokens, messages, metadata, model, n,\nparallel_tool_calls, phoneNumber, store, stream, stream_options,\ntemperature, timestamp, tool_choice, tools. Use defaultsOmitEnabled to omit unset\ntemperature and max_tokens. Null is not a deletion instruction; null\nand empty values may not survive an API read or dashboard publish.\nAn assistant override replaces the saved extraBody entirely. Use {} in an\noverride to clear it.\nDo not include secrets: the assembled request is logged.\nDoes not apply to chat, Evals, WebSocket, or workflow requests.",
+        ),
+    ] = None
     metadata_send_mode: typing_extensions.Annotated[
         typing.Optional[CustomLlmModelMetadataSendMode],
         FieldMetadata(alias="metadataSendMode"),
@@ -102,7 +118,7 @@ class CustomLlmModel(UncheckedBaseModel):
         FieldMetadata(alias="maxTokens"),
         pydantic.Field(
             alias="maxTokens",
-            description="This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna no cap is applied unless you set one, because reasoning uses output tokens and a small cap can leave the reply empty.",
+            description="This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
         ),
     ] = None
     emotion_recognition_enabled: typing_extensions.Annotated[
@@ -156,9 +172,6 @@ from .cerebras_model import CerebrasModel  # noqa: E402, I001
 from .cerebras_model_tools_item import CerebrasModelToolsItem  # noqa: E402, I001
 from .conversation_node import ConversationNode  # noqa: E402, I001
 from .conversation_node_tools_item import ConversationNodeToolsItem  # noqa: E402, I001
-from .create_assistant_dto import CreateAssistantDto  # noqa: E402, I001
-from .create_assistant_dto_hooks_item import CreateAssistantDtoHooksItem  # noqa: E402, I001
-from .create_assistant_dto_model import CreateAssistantDtoModel  # noqa: E402, I001
 from .create_handoff_tool_dto import CreateHandoffToolDto  # noqa: E402, I001
 from .create_handoff_tool_dto_destinations_item import CreateHandoffToolDtoDestinationsItem  # noqa: E402, I001
 from .create_squad_dto import CreateSquadDto  # noqa: E402, I001
@@ -183,6 +196,10 @@ from .open_router_model import OpenRouterModel  # noqa: E402, I001
 from .open_router_model_tools_item import OpenRouterModelToolsItem  # noqa: E402, I001
 from .perplexity_ai_model import PerplexityAiModel  # noqa: E402, I001
 from .perplexity_ai_model_tools_item import PerplexityAiModelToolsItem  # noqa: E402, I001
+from .phonic_model import PhonicModel  # noqa: E402, I001
+from .phonic_model_tools_item import PhonicModelToolsItem  # noqa: E402, I001
+from .rime_ai_model import RimeAiModel  # noqa: E402, I001
+from .rime_ai_model_tools_item import RimeAiModelToolsItem  # noqa: E402, I001
 from .session_created_hook import SessionCreatedHook  # noqa: E402, I001
 from .squad_member_dto import SquadMemberDto  # noqa: E402, I001
 from .squad_member_dto_assistant_destinations_item import SquadMemberDtoAssistantDestinationsItem  # noqa: E402, I001
@@ -192,6 +209,9 @@ from .tool_call_hook_action import ToolCallHookAction  # noqa: E402, I001
 from .tool_call_hook_action_tool import ToolCallHookActionTool  # noqa: E402, I001
 from .tool_node import ToolNode  # noqa: E402, I001
 from .tool_node_tool import ToolNodeTool  # noqa: E402, I001
+from .transient_assistant_dto import TransientAssistantDto  # noqa: E402, I001
+from .transient_assistant_dto_hooks_item import TransientAssistantDtoHooksItem  # noqa: E402, I001
+from .transient_assistant_dto_model import TransientAssistantDtoModel  # noqa: E402, I001
 from .vapi_model import VapiModel  # noqa: E402, I001
 from .vapi_model_tools_item import VapiModelToolsItem  # noqa: E402, I001
 from .workflow_user_editable import WorkflowUserEditable  # noqa: E402, I001
@@ -226,9 +246,6 @@ update_forward_refs(
     CerebrasModelToolsItem=CerebrasModelToolsItem,
     ConversationNode=ConversationNode,
     ConversationNodeToolsItem=ConversationNodeToolsItem,
-    CreateAssistantDto=CreateAssistantDto,
-    CreateAssistantDtoHooksItem=CreateAssistantDtoHooksItem,
-    CreateAssistantDtoModel=CreateAssistantDtoModel,
     CreateHandoffToolDto=CreateHandoffToolDto,
     CreateHandoffToolDtoDestinationsItem=CreateHandoffToolDtoDestinationsItem,
     CreateSquadDto=CreateSquadDto,
@@ -253,6 +270,10 @@ update_forward_refs(
     OpenRouterModelToolsItem=OpenRouterModelToolsItem,
     PerplexityAiModel=PerplexityAiModel,
     PerplexityAiModelToolsItem=PerplexityAiModelToolsItem,
+    PhonicModel=PhonicModel,
+    PhonicModelToolsItem=PhonicModelToolsItem,
+    RimeAiModel=RimeAiModel,
+    RimeAiModelToolsItem=RimeAiModelToolsItem,
     SessionCreatedHook=SessionCreatedHook,
     SquadMemberDto=SquadMemberDto,
     SquadMemberDtoAssistantDestinationsItem=SquadMemberDtoAssistantDestinationsItem,
@@ -262,6 +283,9 @@ update_forward_refs(
     ToolCallHookActionTool=ToolCallHookActionTool,
     ToolNode=ToolNode,
     ToolNodeTool=ToolNodeTool,
+    TransientAssistantDto=TransientAssistantDto,
+    TransientAssistantDtoHooksItem=TransientAssistantDtoHooksItem,
+    TransientAssistantDtoModel=TransientAssistantDtoModel,
     VapiModel=VapiModel,
     VapiModelToolsItem=VapiModelToolsItem,
     WorkflowUserEditable=WorkflowUserEditable,

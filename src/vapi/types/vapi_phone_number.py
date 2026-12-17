@@ -33,6 +33,14 @@ class VapiPhoneNumber(UncheckedBaseModel):
     This is the hooks that will be used for incoming calls to this phone number.
     """
 
+    number_desired_area_code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="numberDesiredAreaCode"),
+        pydantic.Field(
+            alias="numberDesiredAreaCode",
+            description='A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.',
+        ),
+    ] = None
     id: str = pydantic.Field()
     """
     This is the unique identifier for the phone number.
@@ -110,13 +118,6 @@ class VapiPhoneNumber(UncheckedBaseModel):
     3. org.server
     """
 
-    number_desired_area_code: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="numberDesiredAreaCode"),
-        pydantic.Field(
-            alias="numberDesiredAreaCode", description="This is the area code of the phone number to purchase."
-        ),
-    ] = None
     sip_uri: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="sipUri"),

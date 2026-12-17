@@ -8,7 +8,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .chunk_plan import ChunkPlan
-from .fallback_lmnt_voice_id import FallbackLmntVoiceId
 from .fallback_lmnt_voice_language import FallbackLmntVoiceLanguage
 
 
@@ -24,11 +23,7 @@ class FallbackLmntVoice(UncheckedBaseModel):
             alias="cachingEnabled", description="This is the flag to toggle voice caching for the assistant."
         ),
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackLmntVoiceId,
-        FieldMetadata(alias="voiceId"),
-        pydantic.Field(alias="voiceId", description="This is the provider-specific ID that will be used."),
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     speed: typing.Optional[float] = pydantic.Field(default=None)
     """
     This is the speed multiplier that will be used.

@@ -19,7 +19,6 @@ if typing.TYPE_CHECKING:
     from .eval.client import AsyncEvalClient, EvalClient
     from .files.client import AsyncFilesClient, FilesClient
     from .insight.client import AsyncInsightClient, InsightClient
-    from .knowledge_bases_v_2.client import AsyncKnowledgeBasesV2Client, KnowledgeBasesV2Client
     from .observability_scorecard.client import AsyncObservabilityScorecardClient, ObservabilityScorecardClient
     from .phone_numbers.client import AsyncPhoneNumbersClient, PhoneNumbersClient
     from .provider_resources.client import AsyncProviderResourcesClient, ProviderResourcesClient
@@ -115,7 +114,6 @@ class Vapi:
         self._phone_numbers: typing.Optional[PhoneNumbersClient] = None
         self._tools: typing.Optional[ToolsClient] = None
         self._files: typing.Optional[FilesClient] = None
-        self._knowledge_bases_v_2: typing.Optional[KnowledgeBasesV2Client] = None
         self._structured_outputs: typing.Optional[StructuredOutputsClient] = None
         self._simulation_personalities: typing.Optional[SimulationPersonalitiesClient] = None
         self._simulation_scenarios: typing.Optional[SimulationScenariosClient] = None
@@ -208,14 +206,6 @@ class Vapi:
 
             self._files = FilesClient(client_wrapper=self._client_wrapper)
         return self._files
-
-    @property
-    def knowledge_bases_v_2(self):
-        if self._knowledge_bases_v_2 is None:
-            from .knowledge_bases_v_2.client import KnowledgeBasesV2Client  # noqa: E402
-
-            self._knowledge_bases_v_2 = KnowledgeBasesV2Client(client_wrapper=self._client_wrapper)
-        return self._knowledge_bases_v_2
 
     @property
     def structured_outputs(self):
@@ -415,7 +405,6 @@ class AsyncVapi:
         self._phone_numbers: typing.Optional[AsyncPhoneNumbersClient] = None
         self._tools: typing.Optional[AsyncToolsClient] = None
         self._files: typing.Optional[AsyncFilesClient] = None
-        self._knowledge_bases_v_2: typing.Optional[AsyncKnowledgeBasesV2Client] = None
         self._structured_outputs: typing.Optional[AsyncStructuredOutputsClient] = None
         self._simulation_personalities: typing.Optional[AsyncSimulationPersonalitiesClient] = None
         self._simulation_scenarios: typing.Optional[AsyncSimulationScenariosClient] = None
@@ -508,14 +497,6 @@ class AsyncVapi:
 
             self._files = AsyncFilesClient(client_wrapper=self._client_wrapper)
         return self._files
-
-    @property
-    def knowledge_bases_v_2(self):
-        if self._knowledge_bases_v_2 is None:
-            from .knowledge_bases_v_2.client import AsyncKnowledgeBasesV2Client  # noqa: E402
-
-            self._knowledge_bases_v_2 = AsyncKnowledgeBasesV2Client(client_wrapper=self._client_wrapper)
-        return self._knowledge_bases_v_2
 
     @property
     def structured_outputs(self):

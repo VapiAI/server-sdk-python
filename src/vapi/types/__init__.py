@@ -32,6 +32,7 @@ if typing.TYPE_CHECKING:
     from .anthropic_bedrock_model import AnthropicBedrockModel
     from .anthropic_bedrock_model_fallback_models_item import AnthropicBedrockModelFallbackModelsItem
     from .anthropic_bedrock_model_model import AnthropicBedrockModelModel
+    from .anthropic_bedrock_model_reasoning_effort import AnthropicBedrockModelReasoningEffort
     from .anthropic_bedrock_model_tools_item import (
         AnthropicBedrockModelToolsItem,
         AnthropicBedrockModelToolsItem_ApiRequest,
@@ -62,6 +63,7 @@ if typing.TYPE_CHECKING:
     from .anthropic_credential_provider import AnthropicCredentialProvider
     from .anthropic_model import AnthropicModel
     from .anthropic_model_model import AnthropicModelModel
+    from .anthropic_model_reasoning_effort import AnthropicModelReasoningEffort
     from .anthropic_model_tools_item import (
         AnthropicModelToolsItem,
         AnthropicModelToolsItem_ApiRequest,
@@ -132,6 +134,7 @@ if typing.TYPE_CHECKING:
     from .artifact_messages_item import ArtifactMessagesItem
     from .artifact_plan import ArtifactPlan
     from .artifact_plan_recording_format import ArtifactPlanRecordingFormat
+    from .artifact_plan_video_recording_resolution import ArtifactPlanVideoRecordingResolution
     from .assembly_ai_credential import AssemblyAiCredential
     from .assembly_ai_credential_provider import AssemblyAiCredentialProvider
     from .assembly_ai_transcriber import AssemblyAiTranscriber
@@ -139,6 +142,9 @@ if typing.TYPE_CHECKING:
     from .assembly_ai_transcriber_language_codes_item import AssemblyAiTranscriberLanguageCodesItem
     from .assembly_ai_transcriber_mode import AssemblyAiTranscriberMode
     from .assembly_ai_transcriber_speech_model import AssemblyAiTranscriberSpeechModel
+    from .assembly_ai_voice import AssemblyAiVoice
+    from .assembly_ai_voice_language import AssemblyAiVoiceLanguage
+    from .assembly_ai_voice_model import AssemblyAiVoiceModel
     from .assistant import Assistant
     from .assistant_activation import AssistantActivation
     from .assistant_background_sound import AssistantBackgroundSound
@@ -171,6 +177,7 @@ if typing.TYPE_CHECKING:
         AssistantCredentialsItem_GoogleCalendarOauth2Authorization,
         AssistantCredentialsItem_GoogleCalendarOauth2Client,
         AssistantCredentialsItem_GoogleSheetsOauth2Authorization,
+        AssistantCredentialsItem_GoogleVertex,
         AssistantCredentialsItem_Groq,
         AssistantCredentialsItem_Hume,
         AssistantCredentialsItem_InflectionAi,
@@ -186,6 +193,7 @@ if typing.TYPE_CHECKING:
         AssistantCredentialsItem_Openrouter,
         AssistantCredentialsItem_PerplexityAi,
         AssistantCredentialsItem_Playht,
+        AssistantCredentialsItem_Reson8,
         AssistantCredentialsItem_RimeAi,
         AssistantCredentialsItem_Runpod,
         AssistantCredentialsItem_S3,
@@ -237,6 +245,7 @@ if typing.TYPE_CHECKING:
         AssistantDraftCredentialsItem_GoogleCalendarOauth2Authorization,
         AssistantDraftCredentialsItem_GoogleCalendarOauth2Client,
         AssistantDraftCredentialsItem_GoogleSheetsOauth2Authorization,
+        AssistantDraftCredentialsItem_GoogleVertex,
         AssistantDraftCredentialsItem_Groq,
         AssistantDraftCredentialsItem_Hume,
         AssistantDraftCredentialsItem_InflectionAi,
@@ -252,6 +261,7 @@ if typing.TYPE_CHECKING:
         AssistantDraftCredentialsItem_Openrouter,
         AssistantDraftCredentialsItem_PerplexityAi,
         AssistantDraftCredentialsItem_Playht,
+        AssistantDraftCredentialsItem_Reson8,
         AssistantDraftCredentialsItem_RimeAi,
         AssistantDraftCredentialsItem_Runpod,
         AssistantDraftCredentialsItem_S3,
@@ -288,6 +298,8 @@ if typing.TYPE_CHECKING:
         AssistantDraftModel_Openai,
         AssistantDraftModel_Openrouter,
         AssistantDraftModel_PerplexityAi,
+        AssistantDraftModel_Phonic,
+        AssistantDraftModel_RimeAi,
         AssistantDraftModel_TogetherAi,
         AssistantDraftModel_Vapi,
         AssistantDraftModel_Xai,
@@ -306,6 +318,7 @@ if typing.TYPE_CHECKING:
         AssistantDraftTranscriber_Gladia,
         AssistantDraftTranscriber_Google,
         AssistantDraftTranscriber_Openai,
+        AssistantDraftTranscriber_Reson8,
         AssistantDraftTranscriber_Soniox,
         AssistantDraftTranscriber_Speechmatics,
         AssistantDraftTranscriber_Talkscriber,
@@ -315,6 +328,7 @@ if typing.TYPE_CHECKING:
     from .assistant_draft_voice import (
         AssistantDraftVoice,
         AssistantDraftVoice_11Labs,
+        AssistantDraftVoice_AssemblyAi,
         AssistantDraftVoice_Azure,
         AssistantDraftVoice_Cartesia,
         AssistantDraftVoice_CustomVoice,
@@ -330,18 +344,24 @@ if typing.TYPE_CHECKING:
         AssistantDraftVoice_RimeAi,
         AssistantDraftVoice_Sesame,
         AssistantDraftVoice_SmallestAi,
-        AssistantDraftVoice_Tavus,
         AssistantDraftVoice_Vapi,
         AssistantDraftVoice_Wellsaid,
         AssistantDraftVoice_Xai,
     )
     from .assistant_draft_voicemail_detection import AssistantDraftVoicemailDetection
     from .assistant_draft_voicemail_detection_zero import AssistantDraftVoicemailDetectionZero
+    from .assistant_fallback_warning import AssistantFallbackWarning
+    from .assistant_fallback_warning_code import AssistantFallbackWarningCode
     from .assistant_first_message_mode import AssistantFirstMessageMode
-    from .assistant_hook_assistant_speech_interrupted import AssistantHookAssistantSpeechInterrupted
-    from .assistant_hook_call_ending import AssistantHookCallEnding
-    from .assistant_hook_customer_speech_interrupted import AssistantHookCustomerSpeechInterrupted
+    from .assistant_goal_create_dto import AssistantGoalCreateDto
+    from .assistant_goal_dto import AssistantGoalDto
+    from .assistant_goal_error_dto import AssistantGoalErrorDto
+    from .assistant_goal_error_dto_message import AssistantGoalErrorDtoMessage
+    from .assistant_goal_set_dto import AssistantGoalSetDto
     from .assistant_hooks_item import AssistantHooksItem
+    from .assistant_managed_conflict_response_dto import AssistantManagedConflictResponseDto
+    from .assistant_managed_conflict_response_dto_error import AssistantManagedConflictResponseDtoError
+    from .assistant_managed_vapi_agents_dto import AssistantManagedVapiAgentsDto
     from .assistant_message import AssistantMessage
     from .assistant_message_evaluation_continue_plan import AssistantMessageEvaluationContinuePlan
     from .assistant_message_judge_plan_ai import AssistantMessageJudgePlanAi
@@ -372,6 +392,8 @@ if typing.TYPE_CHECKING:
         AssistantModel_Openai,
         AssistantModel_Openrouter,
         AssistantModel_PerplexityAi,
+        AssistantModel_Phonic,
+        AssistantModel_RimeAi,
         AssistantModel_TogetherAi,
         AssistantModel_Vapi,
         AssistantModel_Xai,
@@ -407,6 +429,7 @@ if typing.TYPE_CHECKING:
         AssistantOverridesCredentialsItem_GoogleCalendarOauth2Authorization,
         AssistantOverridesCredentialsItem_GoogleCalendarOauth2Client,
         AssistantOverridesCredentialsItem_GoogleSheetsOauth2Authorization,
+        AssistantOverridesCredentialsItem_GoogleVertex,
         AssistantOverridesCredentialsItem_Groq,
         AssistantOverridesCredentialsItem_Hume,
         AssistantOverridesCredentialsItem_InflectionAi,
@@ -422,6 +445,7 @@ if typing.TYPE_CHECKING:
         AssistantOverridesCredentialsItem_Openrouter,
         AssistantOverridesCredentialsItem_PerplexityAi,
         AssistantOverridesCredentialsItem_Playht,
+        AssistantOverridesCredentialsItem_Reson8,
         AssistantOverridesCredentialsItem_RimeAi,
         AssistantOverridesCredentialsItem_Runpod,
         AssistantOverridesCredentialsItem_S3,
@@ -458,6 +482,8 @@ if typing.TYPE_CHECKING:
         AssistantOverridesModel_Openai,
         AssistantOverridesModel_Openrouter,
         AssistantOverridesModel_PerplexityAi,
+        AssistantOverridesModel_Phonic,
+        AssistantOverridesModel_RimeAi,
         AssistantOverridesModel_TogetherAi,
         AssistantOverridesModel_Vapi,
         AssistantOverridesModel_Xai,
@@ -500,6 +526,7 @@ if typing.TYPE_CHECKING:
         AssistantOverridesTranscriber_Gladia,
         AssistantOverridesTranscriber_Google,
         AssistantOverridesTranscriber_Openai,
+        AssistantOverridesTranscriber_Reson8,
         AssistantOverridesTranscriber_Soniox,
         AssistantOverridesTranscriber_Speechmatics,
         AssistantOverridesTranscriber_Talkscriber,
@@ -509,6 +536,7 @@ if typing.TYPE_CHECKING:
     from .assistant_overrides_voice import (
         AssistantOverridesVoice,
         AssistantOverridesVoice_11Labs,
+        AssistantOverridesVoice_AssemblyAi,
         AssistantOverridesVoice_Azure,
         AssistantOverridesVoice_Cartesia,
         AssistantOverridesVoice_CustomVoice,
@@ -524,7 +552,6 @@ if typing.TYPE_CHECKING:
         AssistantOverridesVoice_RimeAi,
         AssistantOverridesVoice_Sesame,
         AssistantOverridesVoice_SmallestAi,
-        AssistantOverridesVoice_Tavus,
         AssistantOverridesVoice_Vapi,
         AssistantOverridesVoice_Wellsaid,
         AssistantOverridesVoice_Xai,
@@ -533,7 +560,140 @@ if typing.TYPE_CHECKING:
     from .assistant_overrides_voicemail_detection_zero import AssistantOverridesVoicemailDetectionZero
     from .assistant_paginated_response import AssistantPaginatedResponse
     from .assistant_pinned_conflict_response_dto import AssistantPinnedConflictResponseDto
-    from .assistant_pinned_conflict_response_dto_error import AssistantPinnedConflictResponseDtoError
+    from .assistant_save_response import AssistantSaveResponse
+    from .assistant_save_response_background_sound import AssistantSaveResponseBackgroundSound
+    from .assistant_save_response_background_sound_zero import AssistantSaveResponseBackgroundSoundZero
+    from .assistant_save_response_client_messages_item import AssistantSaveResponseClientMessagesItem
+    from .assistant_save_response_credentials_item import (
+        AssistantSaveResponseCredentialsItem,
+        AssistantSaveResponseCredentialsItem_11Labs,
+        AssistantSaveResponseCredentialsItem_Anthropic,
+        AssistantSaveResponseCredentialsItem_AnthropicBedrock,
+        AssistantSaveResponseCredentialsItem_Anyscale,
+        AssistantSaveResponseCredentialsItem_AssemblyAi,
+        AssistantSaveResponseCredentialsItem_Azure,
+        AssistantSaveResponseCredentialsItem_AzureOpenai,
+        AssistantSaveResponseCredentialsItem_ByoSipTrunk,
+        AssistantSaveResponseCredentialsItem_Cartesia,
+        AssistantSaveResponseCredentialsItem_Cerebras,
+        AssistantSaveResponseCredentialsItem_Cloudflare,
+        AssistantSaveResponseCredentialsItem_CustomCredential,
+        AssistantSaveResponseCredentialsItem_CustomLlm,
+        AssistantSaveResponseCredentialsItem_DeepSeek,
+        AssistantSaveResponseCredentialsItem_Deepgram,
+        AssistantSaveResponseCredentialsItem_Deepinfra,
+        AssistantSaveResponseCredentialsItem_Email,
+        AssistantSaveResponseCredentialsItem_Gcp,
+        AssistantSaveResponseCredentialsItem_GhlOauth2Authorization,
+        AssistantSaveResponseCredentialsItem_Gladia,
+        AssistantSaveResponseCredentialsItem_Gohighlevel,
+        AssistantSaveResponseCredentialsItem_Google,
+        AssistantSaveResponseCredentialsItem_GoogleCalendarOauth2Authorization,
+        AssistantSaveResponseCredentialsItem_GoogleCalendarOauth2Client,
+        AssistantSaveResponseCredentialsItem_GoogleSheetsOauth2Authorization,
+        AssistantSaveResponseCredentialsItem_GoogleVertex,
+        AssistantSaveResponseCredentialsItem_Groq,
+        AssistantSaveResponseCredentialsItem_Hume,
+        AssistantSaveResponseCredentialsItem_InflectionAi,
+        AssistantSaveResponseCredentialsItem_Inworld,
+        AssistantSaveResponseCredentialsItem_Langfuse,
+        AssistantSaveResponseCredentialsItem_Lmnt,
+        AssistantSaveResponseCredentialsItem_Make,
+        AssistantSaveResponseCredentialsItem_Microsoft,
+        AssistantSaveResponseCredentialsItem_Minimax,
+        AssistantSaveResponseCredentialsItem_Mistral,
+        AssistantSaveResponseCredentialsItem_Neuphonic,
+        AssistantSaveResponseCredentialsItem_Openai,
+        AssistantSaveResponseCredentialsItem_Openrouter,
+        AssistantSaveResponseCredentialsItem_PerplexityAi,
+        AssistantSaveResponseCredentialsItem_Playht,
+        AssistantSaveResponseCredentialsItem_Reson8,
+        AssistantSaveResponseCredentialsItem_RimeAi,
+        AssistantSaveResponseCredentialsItem_Runpod,
+        AssistantSaveResponseCredentialsItem_S3,
+        AssistantSaveResponseCredentialsItem_S3Compatible,
+        AssistantSaveResponseCredentialsItem_SlackOauth2Authorization,
+        AssistantSaveResponseCredentialsItem_SlackWebhook,
+        AssistantSaveResponseCredentialsItem_SmallestAi,
+        AssistantSaveResponseCredentialsItem_Soniox,
+        AssistantSaveResponseCredentialsItem_Speechmatics,
+        AssistantSaveResponseCredentialsItem_Supabase,
+        AssistantSaveResponseCredentialsItem_Tavus,
+        AssistantSaveResponseCredentialsItem_TogetherAi,
+        AssistantSaveResponseCredentialsItem_Twilio,
+        AssistantSaveResponseCredentialsItem_Vonage,
+        AssistantSaveResponseCredentialsItem_Webhook,
+        AssistantSaveResponseCredentialsItem_Wellsaid,
+        AssistantSaveResponseCredentialsItem_Xai,
+    )
+    from .assistant_save_response_first_message_mode import AssistantSaveResponseFirstMessageMode
+    from .assistant_save_response_hooks_item import AssistantSaveResponseHooksItem
+    from .assistant_save_response_model import (
+        AssistantSaveResponseModel,
+        AssistantSaveResponseModel_Anthropic,
+        AssistantSaveResponseModel_AnthropicBedrock,
+        AssistantSaveResponseModel_Anyscale,
+        AssistantSaveResponseModel_Cerebras,
+        AssistantSaveResponseModel_CustomLlm,
+        AssistantSaveResponseModel_DeepSeek,
+        AssistantSaveResponseModel_Deepinfra,
+        AssistantSaveResponseModel_Google,
+        AssistantSaveResponseModel_Groq,
+        AssistantSaveResponseModel_InflectionAi,
+        AssistantSaveResponseModel_Minimax,
+        AssistantSaveResponseModel_Openai,
+        AssistantSaveResponseModel_Openrouter,
+        AssistantSaveResponseModel_PerplexityAi,
+        AssistantSaveResponseModel_Phonic,
+        AssistantSaveResponseModel_RimeAi,
+        AssistantSaveResponseModel_TogetherAi,
+        AssistantSaveResponseModel_Vapi,
+        AssistantSaveResponseModel_Xai,
+    )
+    from .assistant_save_response_server_messages_item import AssistantSaveResponseServerMessagesItem
+    from .assistant_save_response_transcriber import (
+        AssistantSaveResponseTranscriber,
+        AssistantSaveResponseTranscriber_11Labs,
+        AssistantSaveResponseTranscriber_AssemblyAi,
+        AssistantSaveResponseTranscriber_Azure,
+        AssistantSaveResponseTranscriber_Cartesia,
+        AssistantSaveResponseTranscriber_CustomTranscriber,
+        AssistantSaveResponseTranscriber_Deepgram,
+        AssistantSaveResponseTranscriber_Gladia,
+        AssistantSaveResponseTranscriber_Google,
+        AssistantSaveResponseTranscriber_Openai,
+        AssistantSaveResponseTranscriber_Reson8,
+        AssistantSaveResponseTranscriber_Soniox,
+        AssistantSaveResponseTranscriber_Speechmatics,
+        AssistantSaveResponseTranscriber_Talkscriber,
+        AssistantSaveResponseTranscriber_Vapi,
+        AssistantSaveResponseTranscriber_Xai,
+    )
+    from .assistant_save_response_voice import (
+        AssistantSaveResponseVoice,
+        AssistantSaveResponseVoice_11Labs,
+        AssistantSaveResponseVoice_AssemblyAi,
+        AssistantSaveResponseVoice_Azure,
+        AssistantSaveResponseVoice_Cartesia,
+        AssistantSaveResponseVoice_CustomVoice,
+        AssistantSaveResponseVoice_Deepgram,
+        AssistantSaveResponseVoice_Hume,
+        AssistantSaveResponseVoice_Inworld,
+        AssistantSaveResponseVoice_Lmnt,
+        AssistantSaveResponseVoice_Microsoft,
+        AssistantSaveResponseVoice_Minimax,
+        AssistantSaveResponseVoice_Neuphonic,
+        AssistantSaveResponseVoice_Openai,
+        AssistantSaveResponseVoice_Playht,
+        AssistantSaveResponseVoice_RimeAi,
+        AssistantSaveResponseVoice_Sesame,
+        AssistantSaveResponseVoice_SmallestAi,
+        AssistantSaveResponseVoice_Vapi,
+        AssistantSaveResponseVoice_Wellsaid,
+        AssistantSaveResponseVoice_Xai,
+    )
+    from .assistant_save_response_voicemail_detection import AssistantSaveResponseVoicemailDetection
+    from .assistant_save_response_voicemail_detection_zero import AssistantSaveResponseVoicemailDetectionZero
     from .assistant_server_messages_item import AssistantServerMessagesItem
     from .assistant_speech_word_alignment_timing import AssistantSpeechWordAlignmentTiming
     from .assistant_speech_word_progress_timing import AssistantSpeechWordProgressTiming
@@ -549,13 +709,13 @@ if typing.TYPE_CHECKING:
         AssistantTranscriber_Gladia,
         AssistantTranscriber_Google,
         AssistantTranscriber_Openai,
+        AssistantTranscriber_Reson8,
         AssistantTranscriber_Soniox,
         AssistantTranscriber_Speechmatics,
         AssistantTranscriber_Talkscriber,
         AssistantTranscriber_Vapi,
         AssistantTranscriber_Xai,
     )
-    from .assistant_user_editable import AssistantUserEditable
     from .assistant_version import AssistantVersion
     from .assistant_version_background_sound import AssistantVersionBackgroundSound
     from .assistant_version_background_sound_zero import AssistantVersionBackgroundSoundZero
@@ -587,6 +747,7 @@ if typing.TYPE_CHECKING:
         AssistantVersionCredentialsItem_GoogleCalendarOauth2Authorization,
         AssistantVersionCredentialsItem_GoogleCalendarOauth2Client,
         AssistantVersionCredentialsItem_GoogleSheetsOauth2Authorization,
+        AssistantVersionCredentialsItem_GoogleVertex,
         AssistantVersionCredentialsItem_Groq,
         AssistantVersionCredentialsItem_Hume,
         AssistantVersionCredentialsItem_InflectionAi,
@@ -602,6 +763,7 @@ if typing.TYPE_CHECKING:
         AssistantVersionCredentialsItem_Openrouter,
         AssistantVersionCredentialsItem_PerplexityAi,
         AssistantVersionCredentialsItem_Playht,
+        AssistantVersionCredentialsItem_Reson8,
         AssistantVersionCredentialsItem_RimeAi,
         AssistantVersionCredentialsItem_Runpod,
         AssistantVersionCredentialsItem_S3,
@@ -638,6 +800,8 @@ if typing.TYPE_CHECKING:
         AssistantVersionModel_Openai,
         AssistantVersionModel_Openrouter,
         AssistantVersionModel_PerplexityAi,
+        AssistantVersionModel_Phonic,
+        AssistantVersionModel_RimeAi,
         AssistantVersionModel_TogetherAi,
         AssistantVersionModel_Vapi,
         AssistantVersionModel_Xai,
@@ -656,6 +820,7 @@ if typing.TYPE_CHECKING:
         AssistantVersionTranscriber_Gladia,
         AssistantVersionTranscriber_Google,
         AssistantVersionTranscriber_Openai,
+        AssistantVersionTranscriber_Reson8,
         AssistantVersionTranscriber_Soniox,
         AssistantVersionTranscriber_Speechmatics,
         AssistantVersionTranscriber_Talkscriber,
@@ -665,6 +830,7 @@ if typing.TYPE_CHECKING:
     from .assistant_version_voice import (
         AssistantVersionVoice,
         AssistantVersionVoice_11Labs,
+        AssistantVersionVoice_AssemblyAi,
         AssistantVersionVoice_Azure,
         AssistantVersionVoice_Cartesia,
         AssistantVersionVoice_CustomVoice,
@@ -680,7 +846,6 @@ if typing.TYPE_CHECKING:
         AssistantVersionVoice_RimeAi,
         AssistantVersionVoice_Sesame,
         AssistantVersionVoice_SmallestAi,
-        AssistantVersionVoice_Tavus,
         AssistantVersionVoice_Vapi,
         AssistantVersionVoice_Wellsaid,
         AssistantVersionVoice_Xai,
@@ -690,6 +855,7 @@ if typing.TYPE_CHECKING:
     from .assistant_voice import (
         AssistantVoice,
         AssistantVoice_11Labs,
+        AssistantVoice_AssemblyAi,
         AssistantVoice_Azure,
         AssistantVoice_Cartesia,
         AssistantVoice_CustomVoice,
@@ -705,7 +871,6 @@ if typing.TYPE_CHECKING:
         AssistantVoice_RimeAi,
         AssistantVoice_Sesame,
         AssistantVoice_SmallestAi,
-        AssistantVoice_Tavus,
         AssistantVoice_Vapi,
         AssistantVoice_Wellsaid,
         AssistantVoice_Xai,
@@ -731,16 +896,20 @@ if typing.TYPE_CHECKING:
     from .azure_open_ai_credential_models_item import AzureOpenAiCredentialModelsItem
     from .azure_open_ai_credential_provider import AzureOpenAiCredentialProvider
     from .azure_open_ai_credential_region import AzureOpenAiCredentialRegion
+    from .azure_open_ai_deployment import AzureOpenAiDeployment
+    from .azure_open_ai_deployment_model import AzureOpenAiDeploymentModel
     from .azure_speech_transcriber import AzureSpeechTranscriber
     from .azure_speech_transcriber_language import AzureSpeechTranscriberLanguage
     from .azure_speech_transcriber_segmentation_strategy import AzureSpeechTranscriberSegmentationStrategy
     from .azure_voice import AzureVoice
-    from .azure_voice_id import AzureVoiceId
-    from .azure_voice_id_enum import AzureVoiceIdEnum
     from .background_sound_url_validation_result import BackgroundSoundUrlValidationResult
     from .background_sound_url_validation_result_reason import BackgroundSoundUrlValidationResultReason
     from .background_speech_denoising_plan import BackgroundSpeechDenoisingPlan
     from .backoff_plan import BackoffPlan
+    from .backoff_plan_type import BackoffPlanType
+    from .bad_request_error_body import BadRequestErrorBody
+    from .bad_request_error_body_code import BadRequestErrorBodyCode
+    from .bad_request_error_body_message import BadRequestErrorBodyMessage
     from .bar_insight import BarInsight
     from .bar_insight_from_call_table import BarInsightFromCallTable
     from .bar_insight_from_call_table_group_by import BarInsightFromCallTableGroupBy
@@ -820,6 +989,68 @@ if typing.TYPE_CHECKING:
     )
     from .call_destination import CallDestination, CallDestination_Number, CallDestination_Sip
     from .call_ended_reason import CallEndedReason
+    from .call_health_dashboard_affected_call_dto import CallHealthDashboardAffectedCallDto
+    from .call_health_dashboard_affected_call_dto_call_availability import (
+        CallHealthDashboardAffectedCallDtoCallAvailability,
+    )
+    from .call_health_dashboard_affected_calls_response_dto import CallHealthDashboardAffectedCallsResponseDto
+    from .call_health_dashboard_api_error_dto import CallHealthDashboardApiErrorDto
+    from .call_health_dashboard_assignment_coverage_dto import CallHealthDashboardAssignmentCoverageDto
+    from .call_health_dashboard_assistant_goals_dto import CallHealthDashboardAssistantGoalsDto
+    from .call_health_dashboard_assistant_goals_response_dto import CallHealthDashboardAssistantGoalsResponseDto
+    from .call_health_dashboard_assistant_list_response_dto import CallHealthDashboardAssistantListResponseDto
+    from .call_health_dashboard_assistant_overview_dto import CallHealthDashboardAssistantOverviewDto
+    from .call_health_dashboard_assistant_reference_dto import CallHealthDashboardAssistantReferenceDto
+    from .call_health_dashboard_assistant_summary_response_dto import CallHealthDashboardAssistantSummaryResponseDto
+    from .call_health_dashboard_call_issue_dto import CallHealthDashboardCallIssueDto
+    from .call_health_dashboard_call_issue_dto_status import CallHealthDashboardCallIssueDtoStatus
+    from .call_health_dashboard_call_response_dto import CallHealthDashboardCallResponseDto
+    from .call_health_dashboard_call_response_dto_assessment_state import (
+        CallHealthDashboardCallResponseDtoAssessmentState,
+    )
+    from .call_health_dashboard_classification_coverage_dto import CallHealthDashboardClassificationCoverageDto
+    from .call_health_dashboard_coverage_dto import CallHealthDashboardCoverageDto
+    from .call_health_dashboard_discovery_coverage_dto import CallHealthDashboardDiscoveryCoverageDto
+    from .call_health_dashboard_facets_dto import CallHealthDashboardFacetsDto
+    from .call_health_dashboard_facets_dto_statuses_item import CallHealthDashboardFacetsDtoStatusesItem
+    from .call_health_dashboard_goal_call_dto import CallHealthDashboardGoalCallDto
+    from .call_health_dashboard_goal_call_dto_goal_outcome import CallHealthDashboardGoalCallDtoGoalOutcome
+    from .call_health_dashboard_goal_call_dto_processing_state import CallHealthDashboardGoalCallDtoProcessingState
+    from .call_health_dashboard_goal_call_issue_dto import CallHealthDashboardGoalCallIssueDto
+    from .call_health_dashboard_goal_calls_response_dto import CallHealthDashboardGoalCallsResponseDto
+    from .call_health_dashboard_goal_daily_dto import CallHealthDashboardGoalDailyDto
+    from .call_health_dashboard_goal_definition_dto import CallHealthDashboardGoalDefinitionDto
+    from .call_health_dashboard_goal_gaps_dto import CallHealthDashboardGoalGapsDto
+    from .call_health_dashboard_goal_option_dto import CallHealthDashboardGoalOptionDto
+    from .call_health_dashboard_goal_summary_dto import CallHealthDashboardGoalSummaryDto
+    from .call_health_dashboard_goal_version_summary_dto import CallHealthDashboardGoalVersionSummaryDto
+    from .call_health_dashboard_intake_coverage_dto import CallHealthDashboardIntakeCoverageDto
+    from .call_health_dashboard_intake_coverage_dto_delivery_mode import (
+        CallHealthDashboardIntakeCoverageDtoDeliveryMode,
+    )
+    from .call_health_dashboard_intake_coverage_dto_end_to_end_coverage import (
+        CallHealthDashboardIntakeCoverageDtoEndToEndCoverage,
+    )
+    from .call_health_dashboard_issue_activity_dto import CallHealthDashboardIssueActivityDto
+    from .call_health_dashboard_issue_activity_dto_action import CallHealthDashboardIssueActivityDtoAction
+    from .call_health_dashboard_issue_activity_list_response_dto import CallHealthDashboardIssueActivityListResponseDto
+    from .call_health_dashboard_issue_coverage_dto import CallHealthDashboardIssueCoverageDto
+    from .call_health_dashboard_issue_coverage_dto_state import CallHealthDashboardIssueCoverageDtoState
+    from .call_health_dashboard_issue_daily_dto import CallHealthDashboardIssueDailyDto
+    from .call_health_dashboard_issue_definition_dto import CallHealthDashboardIssueDefinitionDto
+    from .call_health_dashboard_issue_detail_response_dto import CallHealthDashboardIssueDetailResponseDto
+    from .call_health_dashboard_issue_list_response_dto import CallHealthDashboardIssueListResponseDto
+    from .call_health_dashboard_issue_reference_dto import CallHealthDashboardIssueReferenceDto
+    from .call_health_dashboard_issue_reference_dto_status import CallHealthDashboardIssueReferenceDtoStatus
+    from .call_health_dashboard_issue_summary_dto import CallHealthDashboardIssueSummaryDto
+    from .call_health_dashboard_issue_summary_dto_status import CallHealthDashboardIssueSummaryDtoStatus
+    from .call_health_dashboard_issue_version_dto import CallHealthDashboardIssueVersionDto
+    from .call_health_dashboard_series_page_dto import CallHealthDashboardSeriesPageDto
+    from .call_health_dashboard_sweep_coverage_dto import CallHealthDashboardSweepCoverageDto
+    from .call_health_dashboard_sweep_coverage_dto_state import CallHealthDashboardSweepCoverageDtoState
+    from .call_health_dashboard_triage_request_dto import CallHealthDashboardTriageRequestDto
+    from .call_health_dashboard_triage_request_dto_action import CallHealthDashboardTriageRequestDtoAction
+    from .call_health_dashboard_window_dto import CallHealthDashboardWindowDto
     from .call_hook_assistant_speech_interrupted import CallHookAssistantSpeechInterrupted
     from .call_hook_assistant_speech_interrupted_do_item import (
         CallHookAssistantSpeechInterruptedDoItem,
@@ -1082,6 +1313,16 @@ if typing.TYPE_CHECKING:
         ClientMessageConversationUpdatePhoneNumber_Vonage,
     )
     from .client_message_conversation_update_type import ClientMessageConversationUpdateType
+    from .client_message_guardrail_event import ClientMessageGuardrailEvent
+    from .client_message_guardrail_event_phone_number import (
+        ClientMessageGuardrailEventPhoneNumber,
+        ClientMessageGuardrailEventPhoneNumber_ByoPhoneNumber,
+        ClientMessageGuardrailEventPhoneNumber_Telnyx,
+        ClientMessageGuardrailEventPhoneNumber_Twilio,
+        ClientMessageGuardrailEventPhoneNumber_Vapi,
+        ClientMessageGuardrailEventPhoneNumber_Vonage,
+    )
+    from .client_message_guardrail_event_type import ClientMessageGuardrailEventType
     from .client_message_hang import ClientMessageHang
     from .client_message_hang_phone_number import (
         ClientMessageHangPhoneNumber,
@@ -1353,6 +1594,7 @@ if typing.TYPE_CHECKING:
         ConversationNodeTranscriber_Gladia,
         ConversationNodeTranscriber_Google,
         ConversationNodeTranscriber_Openai,
+        ConversationNodeTranscriber_Reson8,
         ConversationNodeTranscriber_Soniox,
         ConversationNodeTranscriber_Speechmatics,
         ConversationNodeTranscriber_Talkscriber,
@@ -1362,6 +1604,7 @@ if typing.TYPE_CHECKING:
     from .conversation_node_voice import (
         ConversationNodeVoice,
         ConversationNodeVoice_11Labs,
+        ConversationNodeVoice_AssemblyAi,
         ConversationNodeVoice_Azure,
         ConversationNodeVoice_Cartesia,
         ConversationNodeVoice_CustomVoice,
@@ -1377,7 +1620,6 @@ if typing.TYPE_CHECKING:
         ConversationNodeVoice_RimeAi,
         ConversationNodeVoice_Sesame,
         ConversationNodeVoice_SmallestAi,
-        ConversationNodeVoice_Tavus,
         ConversationNodeVoice_Vapi,
         ConversationNodeVoice_Wellsaid,
         ConversationNodeVoice_Xai,
@@ -1433,6 +1675,7 @@ if typing.TYPE_CHECKING:
         CreateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Authorization,
         CreateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Client,
         CreateAssistantDraftDtoCredentialsItem_GoogleSheetsOauth2Authorization,
+        CreateAssistantDraftDtoCredentialsItem_GoogleVertex,
         CreateAssistantDraftDtoCredentialsItem_Groq,
         CreateAssistantDraftDtoCredentialsItem_Hume,
         CreateAssistantDraftDtoCredentialsItem_InflectionAi,
@@ -1448,6 +1691,7 @@ if typing.TYPE_CHECKING:
         CreateAssistantDraftDtoCredentialsItem_Openrouter,
         CreateAssistantDraftDtoCredentialsItem_PerplexityAi,
         CreateAssistantDraftDtoCredentialsItem_Playht,
+        CreateAssistantDraftDtoCredentialsItem_Reson8,
         CreateAssistantDraftDtoCredentialsItem_RimeAi,
         CreateAssistantDraftDtoCredentialsItem_Runpod,
         CreateAssistantDraftDtoCredentialsItem_S3,
@@ -1484,6 +1728,8 @@ if typing.TYPE_CHECKING:
         CreateAssistantDraftDtoModel_Openai,
         CreateAssistantDraftDtoModel_Openrouter,
         CreateAssistantDraftDtoModel_PerplexityAi,
+        CreateAssistantDraftDtoModel_Phonic,
+        CreateAssistantDraftDtoModel_RimeAi,
         CreateAssistantDraftDtoModel_TogetherAi,
         CreateAssistantDraftDtoModel_Vapi,
         CreateAssistantDraftDtoModel_Xai,
@@ -1500,6 +1746,7 @@ if typing.TYPE_CHECKING:
         CreateAssistantDraftDtoTranscriber_Gladia,
         CreateAssistantDraftDtoTranscriber_Google,
         CreateAssistantDraftDtoTranscriber_Openai,
+        CreateAssistantDraftDtoTranscriber_Reson8,
         CreateAssistantDraftDtoTranscriber_Soniox,
         CreateAssistantDraftDtoTranscriber_Speechmatics,
         CreateAssistantDraftDtoTranscriber_Talkscriber,
@@ -1509,6 +1756,7 @@ if typing.TYPE_CHECKING:
     from .create_assistant_draft_dto_voice import (
         CreateAssistantDraftDtoVoice,
         CreateAssistantDraftDtoVoice_11Labs,
+        CreateAssistantDraftDtoVoice_AssemblyAi,
         CreateAssistantDraftDtoVoice_Azure,
         CreateAssistantDraftDtoVoice_Cartesia,
         CreateAssistantDraftDtoVoice_CustomVoice,
@@ -1524,7 +1772,6 @@ if typing.TYPE_CHECKING:
         CreateAssistantDraftDtoVoice_RimeAi,
         CreateAssistantDraftDtoVoice_Sesame,
         CreateAssistantDraftDtoVoice_SmallestAi,
-        CreateAssistantDraftDtoVoice_Tavus,
         CreateAssistantDraftDtoVoice_Vapi,
         CreateAssistantDraftDtoVoice_Wellsaid,
         CreateAssistantDraftDtoVoice_Xai,
@@ -1562,6 +1809,7 @@ if typing.TYPE_CHECKING:
         CreateAssistantDtoCredentialsItem_GoogleCalendarOauth2Authorization,
         CreateAssistantDtoCredentialsItem_GoogleCalendarOauth2Client,
         CreateAssistantDtoCredentialsItem_GoogleSheetsOauth2Authorization,
+        CreateAssistantDtoCredentialsItem_GoogleVertex,
         CreateAssistantDtoCredentialsItem_Groq,
         CreateAssistantDtoCredentialsItem_Hume,
         CreateAssistantDtoCredentialsItem_InflectionAi,
@@ -1577,6 +1825,7 @@ if typing.TYPE_CHECKING:
         CreateAssistantDtoCredentialsItem_Openrouter,
         CreateAssistantDtoCredentialsItem_PerplexityAi,
         CreateAssistantDtoCredentialsItem_Playht,
+        CreateAssistantDtoCredentialsItem_Reson8,
         CreateAssistantDtoCredentialsItem_RimeAi,
         CreateAssistantDtoCredentialsItem_Runpod,
         CreateAssistantDtoCredentialsItem_S3,
@@ -1613,6 +1862,8 @@ if typing.TYPE_CHECKING:
         CreateAssistantDtoModel_Openai,
         CreateAssistantDtoModel_Openrouter,
         CreateAssistantDtoModel_PerplexityAi,
+        CreateAssistantDtoModel_Phonic,
+        CreateAssistantDtoModel_RimeAi,
         CreateAssistantDtoModel_TogetherAi,
         CreateAssistantDtoModel_Vapi,
         CreateAssistantDtoModel_Xai,
@@ -1629,6 +1880,7 @@ if typing.TYPE_CHECKING:
         CreateAssistantDtoTranscriber_Gladia,
         CreateAssistantDtoTranscriber_Google,
         CreateAssistantDtoTranscriber_Openai,
+        CreateAssistantDtoTranscriber_Reson8,
         CreateAssistantDtoTranscriber_Soniox,
         CreateAssistantDtoTranscriber_Speechmatics,
         CreateAssistantDtoTranscriber_Talkscriber,
@@ -1638,6 +1890,7 @@ if typing.TYPE_CHECKING:
     from .create_assistant_dto_voice import (
         CreateAssistantDtoVoice,
         CreateAssistantDtoVoice_11Labs,
+        CreateAssistantDtoVoice_AssemblyAi,
         CreateAssistantDtoVoice_Azure,
         CreateAssistantDtoVoice_Cartesia,
         CreateAssistantDtoVoice_CustomVoice,
@@ -1653,7 +1906,6 @@ if typing.TYPE_CHECKING:
         CreateAssistantDtoVoice_RimeAi,
         CreateAssistantDtoVoice_Sesame,
         CreateAssistantDtoVoice_SmallestAi,
-        CreateAssistantDtoVoice_Tavus,
         CreateAssistantDtoVoice_Vapi,
         CreateAssistantDtoVoice_Wellsaid,
         CreateAssistantDtoVoice_Xai,
@@ -1840,7 +2092,17 @@ if typing.TYPE_CHECKING:
         CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestResponseDelayed,
         CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestStart,
     )
+    from .create_google_vertex_credential_dto import CreateGoogleVertexCredentialDto
     from .create_groq_credential_dto import CreateGroqCredentialDto
+    from .create_guardrail_pack_dto import CreateGuardrailPackDto
+    from .create_guardrail_rule_dto import CreateGuardrailRuleDto
+    from .create_guardrail_rule_dto_action import CreateGuardrailRuleDtoAction
+    from .create_guardrail_rule_dto_action_zero import (
+        CreateGuardrailRuleDtoActionZero,
+        CreateGuardrailRuleDtoActionZero_Fixed,
+        CreateGuardrailRuleDtoActionZero_Redirect,
+    )
+    from .create_guardrail_rule_dto_sensitivity import CreateGuardrailRuleDtoSensitivity
     from .create_handoff_tool_dto import CreateHandoffToolDto
     from .create_handoff_tool_dto_destinations_item import (
         CreateHandoffToolDtoDestinationsItem,
@@ -1922,6 +2184,7 @@ if typing.TYPE_CHECKING:
         CreateQueryToolDtoMessagesItem_RequestResponseDelayed,
         CreateQueryToolDtoMessagesItem_RequestStart,
     )
+    from .create_reson_8_credential_dto import CreateReson8CredentialDto
     from .create_rime_ai_credential_dto import CreateRimeAiCredentialDto
     from .create_runpod_credential_dto import CreateRunpodCredentialDto
     from .create_s_3_compatible_credential_dto import CreateS3CompatibleCredentialDto
@@ -1956,6 +2219,7 @@ if typing.TYPE_CHECKING:
         CreateSipRequestToolDtoMessagesItem_RequestStart,
     )
     from .create_sip_request_tool_dto_verb import CreateSipRequestToolDtoVerb
+    from .create_skill_dto import CreateSkillDto
     from .create_slack_o_auth_2_authorization_credential_dto import CreateSlackOAuth2AuthorizationCredentialDto
     from .create_slack_send_message_tool_dto import CreateSlackSendMessageToolDto
     from .create_slack_send_message_tool_dto_messages_item import (
@@ -2140,6 +2404,7 @@ if typing.TYPE_CHECKING:
         CreateVonagePhoneNumberDtoHooksItem_CallRinging,
     )
     from .create_web_call_dto import CreateWebCallDto
+    from .create_web_call_dto_video_recording_start_mode import CreateWebCallDtoVideoRecordingStartMode
     from .create_web_chat_dto import CreateWebChatDto
     from .create_web_chat_dto_input import CreateWebChatDtoInput
     from .create_web_chat_dto_input_one_item import CreateWebChatDtoInputOneItem
@@ -2182,6 +2447,7 @@ if typing.TYPE_CHECKING:
         CreateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Authorization,
         CreateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Client,
         CreateWorkflowDtoCredentialsItem_GoogleSheetsOauth2Authorization,
+        CreateWorkflowDtoCredentialsItem_GoogleVertex,
         CreateWorkflowDtoCredentialsItem_Groq,
         CreateWorkflowDtoCredentialsItem_Hume,
         CreateWorkflowDtoCredentialsItem_InflectionAi,
@@ -2197,6 +2463,7 @@ if typing.TYPE_CHECKING:
         CreateWorkflowDtoCredentialsItem_Openrouter,
         CreateWorkflowDtoCredentialsItem_PerplexityAi,
         CreateWorkflowDtoCredentialsItem_Playht,
+        CreateWorkflowDtoCredentialsItem_Reson8,
         CreateWorkflowDtoCredentialsItem_RimeAi,
         CreateWorkflowDtoCredentialsItem_Runpod,
         CreateWorkflowDtoCredentialsItem_S3,
@@ -2240,6 +2507,7 @@ if typing.TYPE_CHECKING:
         CreateWorkflowDtoTranscriber_Gladia,
         CreateWorkflowDtoTranscriber_Google,
         CreateWorkflowDtoTranscriber_Openai,
+        CreateWorkflowDtoTranscriber_Reson8,
         CreateWorkflowDtoTranscriber_Soniox,
         CreateWorkflowDtoTranscriber_Speechmatics,
         CreateWorkflowDtoTranscriber_Talkscriber,
@@ -2249,6 +2517,7 @@ if typing.TYPE_CHECKING:
     from .create_workflow_dto_voice import (
         CreateWorkflowDtoVoice,
         CreateWorkflowDtoVoice_11Labs,
+        CreateWorkflowDtoVoice_AssemblyAi,
         CreateWorkflowDtoVoice_Azure,
         CreateWorkflowDtoVoice_Cartesia,
         CreateWorkflowDtoVoice_CustomVoice,
@@ -2264,7 +2533,6 @@ if typing.TYPE_CHECKING:
         CreateWorkflowDtoVoice_RimeAi,
         CreateWorkflowDtoVoice_Sesame,
         CreateWorkflowDtoVoice_SmallestAi,
-        CreateWorkflowDtoVoice_Tavus,
         CreateWorkflowDtoVoice_Vapi,
         CreateWorkflowDtoVoice_Wellsaid,
         CreateWorkflowDtoVoice_Xai,
@@ -2423,11 +2691,11 @@ if typing.TYPE_CHECKING:
         ElevenLabsPronunciationDictionaryPermissionOnResource,
     )
     from .eleven_labs_transcriber import ElevenLabsTranscriber
+    from .eleven_labs_transcriber_commit_strategy import ElevenLabsTranscriberCommitStrategy
     from .eleven_labs_transcriber_language import ElevenLabsTranscriberLanguage
+    from .eleven_labs_transcriber_languages_item import ElevenLabsTranscriberLanguagesItem
     from .eleven_labs_transcriber_model import ElevenLabsTranscriberModel
     from .eleven_labs_voice import ElevenLabsVoice
-    from .eleven_labs_voice_id import ElevenLabsVoiceId
-    from .eleven_labs_voice_id_enum import ElevenLabsVoiceIdEnum
     from .eleven_labs_voice_model import ElevenLabsVoiceModel
     from .email_credential import EmailCredential
     from .email_credential_provider import EmailCredentialProvider
@@ -2445,6 +2713,7 @@ if typing.TYPE_CHECKING:
     from .eval import Eval
     from .eval_anthropic_model import EvalAnthropicModel
     from .eval_anthropic_model_model import EvalAnthropicModelModel
+    from .eval_anthropic_model_reasoning_effort import EvalAnthropicModelReasoningEffort
     from .eval_custom_model import EvalCustomModel
     from .eval_google_model import EvalGoogleModel
     from .eval_google_model_model import EvalGoogleModelModel
@@ -2480,6 +2749,7 @@ if typing.TYPE_CHECKING:
     from .eval_user_editable_type import EvalUserEditableType
     from .evaluation_plan_item import EvaluationPlanItem
     from .evaluation_plan_item_comparator import EvaluationPlanItemComparator
+    from .evaluation_plan_item_metric import EvaluationPlanItemMetric
     from .evaluation_plan_item_value import EvaluationPlanItemValue
     from .events_table_boolean_condition import EventsTableBooleanCondition
     from .events_table_boolean_condition_operator import EventsTableBooleanConditionOperator
@@ -2498,12 +2768,14 @@ if typing.TYPE_CHECKING:
     from .export_session_dto_format import ExportSessionDtoFormat
     from .export_session_dto_sort_by import ExportSessionDtoSortBy
     from .export_session_dto_sort_order import ExportSessionDtoSortOrder
-    from .failed_edge_condition import FailedEdgeCondition
     from .fallback_assembly_ai_transcriber import FallbackAssemblyAiTranscriber
     from .fallback_assembly_ai_transcriber_language import FallbackAssemblyAiTranscriberLanguage
     from .fallback_assembly_ai_transcriber_language_codes_item import FallbackAssemblyAiTranscriberLanguageCodesItem
     from .fallback_assembly_ai_transcriber_mode import FallbackAssemblyAiTranscriberMode
     from .fallback_assembly_ai_transcriber_speech_model import FallbackAssemblyAiTranscriberSpeechModel
+    from .fallback_assembly_ai_voice import FallbackAssemblyAiVoice
+    from .fallback_assembly_ai_voice_language import FallbackAssemblyAiVoiceLanguage
+    from .fallback_assembly_ai_voice_model import FallbackAssemblyAiVoiceModel
     from .fallback_azure_speech_transcriber import FallbackAzureSpeechTranscriber
     from .fallback_azure_speech_transcriber_language import FallbackAzureSpeechTranscriberLanguage
     from .fallback_azure_speech_transcriber_segmentation_strategy import (
@@ -2521,18 +2793,16 @@ if typing.TYPE_CHECKING:
     from .fallback_custom_transcriber import FallbackCustomTranscriber
     from .fallback_custom_voice import FallbackCustomVoice
     from .fallback_deepgram_transcriber import FallbackDeepgramTranscriber
-    from .fallback_deepgram_transcriber_language import FallbackDeepgramTranscriberLanguage
-    from .fallback_deepgram_transcriber_model import FallbackDeepgramTranscriberModel
     from .fallback_deepgram_transcriber_redaction_item import FallbackDeepgramTranscriberRedactionItem
     from .fallback_deepgram_voice import FallbackDeepgramVoice
     from .fallback_deepgram_voice_id import FallbackDeepgramVoiceId
     from .fallback_deepgram_voice_model import FallbackDeepgramVoiceModel
     from .fallback_eleven_labs_transcriber import FallbackElevenLabsTranscriber
+    from .fallback_eleven_labs_transcriber_commit_strategy import FallbackElevenLabsTranscriberCommitStrategy
     from .fallback_eleven_labs_transcriber_language import FallbackElevenLabsTranscriberLanguage
+    from .fallback_eleven_labs_transcriber_languages_item import FallbackElevenLabsTranscriberLanguagesItem
     from .fallback_eleven_labs_transcriber_model import FallbackElevenLabsTranscriberModel
     from .fallback_eleven_labs_voice import FallbackElevenLabsVoice
-    from .fallback_eleven_labs_voice_id import FallbackElevenLabsVoiceId
-    from .fallback_eleven_labs_voice_id_enum import FallbackElevenLabsVoiceIdEnum
     from .fallback_eleven_labs_voice_model import FallbackElevenLabsVoiceModel
     from .fallback_gladia_transcriber import FallbackGladiaTranscriber
     from .fallback_gladia_transcriber_language import FallbackGladiaTranscriberLanguage
@@ -2549,9 +2819,8 @@ if typing.TYPE_CHECKING:
     from .fallback_inworld_voice_language_code import FallbackInworldVoiceLanguageCode
     from .fallback_inworld_voice_model import FallbackInworldVoiceModel
     from .fallback_inworld_voice_voice_id import FallbackInworldVoiceVoiceId
+    from .fallback_inworld_voice_voice_id_zero import FallbackInworldVoiceVoiceIdZero
     from .fallback_lmnt_voice import FallbackLmntVoice
-    from .fallback_lmnt_voice_id import FallbackLmntVoiceId
-    from .fallback_lmnt_voice_id_enum import FallbackLmntVoiceIdEnum
     from .fallback_lmnt_voice_language import FallbackLmntVoiceLanguage
     from .fallback_microsoft_voice import FallbackMicrosoftVoice
     from .fallback_microsoft_voice_role import FallbackMicrosoftVoiceRole
@@ -2563,7 +2832,6 @@ if typing.TYPE_CHECKING:
     from .fallback_minimax_voice_provider import FallbackMinimaxVoiceProvider
     from .fallback_minimax_voice_region import FallbackMinimaxVoiceRegion
     from .fallback_minimax_voice_subtitle_type import FallbackMinimaxVoiceSubtitleType
-    from .fallback_neets_voice import FallbackNeetsVoice
     from .fallback_neuphonic_voice import FallbackNeuphonicVoice
     from .fallback_neuphonic_voice_model import FallbackNeuphonicVoiceModel
     from .fallback_open_ai_transcriber import FallbackOpenAiTranscriber
@@ -2577,6 +2845,7 @@ if typing.TYPE_CHECKING:
     from .fallback_plan_voices_item import (
         FallbackPlanVoicesItem,
         FallbackPlanVoicesItem_11Labs,
+        FallbackPlanVoicesItem_AssemblyAi,
         FallbackPlanVoicesItem_Azure,
         FallbackPlanVoicesItem_Cartesia,
         FallbackPlanVoicesItem_CustomVoice,
@@ -2591,27 +2860,25 @@ if typing.TYPE_CHECKING:
         FallbackPlanVoicesItem_RimeAi,
         FallbackPlanVoicesItem_Sesame,
         FallbackPlanVoicesItem_SmallestAi,
-        FallbackPlanVoicesItem_Tavus,
         FallbackPlanVoicesItem_Vapi,
         FallbackPlanVoicesItem_Wellsaid,
         FallbackPlanVoicesItem_Xai,
     )
     from .fallback_play_ht_voice import FallbackPlayHtVoice
     from .fallback_play_ht_voice_emotion import FallbackPlayHtVoiceEmotion
-    from .fallback_play_ht_voice_id import FallbackPlayHtVoiceId
-    from .fallback_play_ht_voice_id_enum import FallbackPlayHtVoiceIdEnum
     from .fallback_play_ht_voice_language import FallbackPlayHtVoiceLanguage
     from .fallback_play_ht_voice_model import FallbackPlayHtVoiceModel
+    from .fallback_reson_8_transcriber import FallbackReson8Transcriber
+    from .fallback_reson_8_transcriber_filler_mode import FallbackReson8TranscriberFillerMode
+    from .fallback_reson_8_transcriber_model import FallbackReson8TranscriberModel
     from .fallback_rime_ai_voice import FallbackRimeAiVoice
-    from .fallback_rime_ai_voice_id import FallbackRimeAiVoiceId
-    from .fallback_rime_ai_voice_id_enum import FallbackRimeAiVoiceIdEnum
     from .fallback_rime_ai_voice_language import FallbackRimeAiVoiceLanguage
     from .fallback_rime_ai_voice_model import FallbackRimeAiVoiceModel
     from .fallback_sesame_voice import FallbackSesameVoice
     from .fallback_sesame_voice_model import FallbackSesameVoiceModel
+    from .fallback_sesame_voice_voice_id import FallbackSesameVoiceVoiceId
+    from .fallback_sesame_voice_voice_id_zero import FallbackSesameVoiceVoiceIdZero
     from .fallback_smallest_ai_voice import FallbackSmallestAiVoice
-    from .fallback_smallest_ai_voice_id import FallbackSmallestAiVoiceId
-    from .fallback_smallest_ai_voice_id_enum import FallbackSmallestAiVoiceIdEnum
     from .fallback_smallest_ai_voice_model import FallbackSmallestAiVoiceModel
     from .fallback_soniox_transcriber import FallbackSonioxTranscriber
     from .fallback_soniox_transcriber_language import FallbackSonioxTranscriberLanguage
@@ -2627,8 +2894,6 @@ if typing.TYPE_CHECKING:
     from .fallback_talkscriber_transcriber_language import FallbackTalkscriberTranscriberLanguage
     from .fallback_talkscriber_transcriber_model import FallbackTalkscriberTranscriberModel
     from .fallback_tavus_voice import FallbackTavusVoice
-    from .fallback_tavus_voice_voice_id import FallbackTavusVoiceVoiceId
-    from .fallback_tavus_voice_voice_id_zero import FallbackTavusVoiceVoiceIdZero
     from .fallback_transcriber_plan import FallbackTranscriberPlan
     from .fallback_transcriber_plan_transcribers_item import (
         FallbackTranscriberPlanTranscribersItem,
@@ -2641,6 +2906,7 @@ if typing.TYPE_CHECKING:
         FallbackTranscriberPlanTranscribersItem_Gladia,
         FallbackTranscriberPlanTranscribersItem_Google,
         FallbackTranscriberPlanTranscribersItem_Openai,
+        FallbackTranscriberPlanTranscribersItem_Reson8,
         FallbackTranscriberPlanTranscribersItem_Soniox,
         FallbackTranscriberPlanTranscribersItem_Speechmatics,
         FallbackTranscriberPlanTranscribersItem_Talkscriber,
@@ -2649,6 +2915,8 @@ if typing.TYPE_CHECKING:
     from .fallback_vapi_voice import FallbackVapiVoice
     from .fallback_vapi_voice_language import FallbackVapiVoiceLanguage
     from .fallback_vapi_voice_version import FallbackVapiVoiceVersion
+    from .fallback_vapi_voice_voice_id import FallbackVapiVoiceVoiceId
+    from .fallback_vapi_voice_voice_id_zero import FallbackVapiVoiceVoiceIdZero
     from .fallback_well_said_voice import FallbackWellSaidVoice
     from .fallback_well_said_voice_model import FallbackWellSaidVoiceModel
     from .fallback_xai_transcriber import FallbackXaiTranscriber
@@ -2657,6 +2925,7 @@ if typing.TYPE_CHECKING:
     from .fallback_xai_voice import FallbackXaiVoice
     from .fallback_xai_voice_language import FallbackXaiVoiceLanguage
     from .fallback_xai_voice_voice_id import FallbackXaiVoiceVoiceId
+    from .fallback_xai_voice_voice_id_zero import FallbackXaiVoiceVoiceIdZero
     from .file import File
     from .file_object import FileObject
     from .file_paginated_response import FilePaginatedResponse
@@ -2688,7 +2957,6 @@ if typing.TYPE_CHECKING:
     )
     from .fourier_denoising_plan import FourierDenoisingPlan
     from .function_call import FunctionCall
-    from .function_call_assistant_hook_action import FunctionCallAssistantHookAction
     from .function_call_hook_action import FunctionCallHookAction
     from .function_call_hook_action_messages_item import (
         FunctionCallHookActionMessagesItem,
@@ -2724,6 +2992,7 @@ if typing.TYPE_CHECKING:
     )
     from .gemini_multimodal_live_speech_config import GeminiMultimodalLiveSpeechConfig
     from .gemini_multimodal_live_voice_config import GeminiMultimodalLiveVoiceConfig
+    from .generate_scenarios_dto import GenerateScenariosDto
     from .generate_scenarios_response import GenerateScenariosResponse
     from .generated_scenario import GeneratedScenario
     from .generated_scenario_category import GeneratedScenarioCategory
@@ -2743,6 +3012,8 @@ if typing.TYPE_CHECKING:
     from .get_traffic_allocation_latest_dto import GetTrafficAllocationLatestDto
     from .get_traffic_allocation_paginated_dto import GetTrafficAllocationPaginatedDto
     from .get_traffic_allocation_paginated_dto_sort_order import GetTrafficAllocationPaginatedDtoSortOrder
+    from .get_traffic_tab_metrics_dto import GetTrafficTabMetricsDto
+    from .get_traffic_tab_metrics_dto_bucket import GetTrafficTabMetricsDtoBucket
     from .ghl_tool import GhlTool
     from .ghl_tool_messages_item import (
         GhlToolMessagesItem,
@@ -2857,6 +3128,13 @@ if typing.TYPE_CHECKING:
     from .go_high_level_credential_provider import GoHighLevelCredentialProvider
     from .go_high_level_mcp_credential import GoHighLevelMcpCredential
     from .go_high_level_mcp_credential_provider import GoHighLevelMcpCredentialProvider
+    from .goal_evaluation_current_batch_request_dto import GoalEvaluationCurrentBatchRequestDto
+    from .goal_evaluation_current_batch_response_dto import GoalEvaluationCurrentBatchResponseDto
+    from .goal_evaluation_current_call_request_dto import GoalEvaluationCurrentCallRequestDto
+    from .goal_evaluation_current_call_response_dto import GoalEvaluationCurrentCallResponseDto
+    from .goal_evaluation_current_dto import GoalEvaluationCurrentDto
+    from .goal_evaluation_current_dto_goal_outcome import GoalEvaluationCurrentDtoGoalOutcome
+    from .goal_evaluation_current_dto_processing_state import GoalEvaluationCurrentDtoProcessingState
     from .google_calendar_check_availability_tool import GoogleCalendarCheckAvailabilityTool
     from .google_calendar_check_availability_tool_messages_item import (
         GoogleCalendarCheckAvailabilityToolMessagesItem,
@@ -2944,9 +3222,19 @@ if typing.TYPE_CHECKING:
     from .google_transcriber import GoogleTranscriber
     from .google_transcriber_language import GoogleTranscriberLanguage
     from .google_transcriber_model import GoogleTranscriberModel
+    from .google_vertex_credential import GoogleVertexCredential
+    from .google_vertex_credential_provider import GoogleVertexCredentialProvider
     from .google_voicemail_detection_plan import GoogleVoicemailDetectionPlan
     from .google_voicemail_detection_plan_provider import GoogleVoicemailDetectionPlanProvider
     from .google_voicemail_detection_plan_type import GoogleVoicemailDetectionPlanType
+    from .gpt_live_handoff_latency import GptLiveHandoffLatency
+    from .gpt_live_handoff_latency_outcome import GptLiveHandoffLatencyOutcome
+    from .gpt_live_latency_metrics import GptLiveLatencyMetrics
+    from .gpt_live_reasoner_step_latency import GptLiveReasonerStepLatency
+    from .gpt_live_reasoner_step_latency_outcome import GptLiveReasonerStepLatencyOutcome
+    from .gpt_live_tool_latency import GptLiveToolLatency
+    from .gpt_live_tool_latency_outcome import GptLiveToolLatencyOutcome
+    from .gpt_live_turn_latency import GptLiveTurnLatency
     from .groq_credential import GroqCredential
     from .groq_credential_provider import GroqCredentialProvider
     from .groq_model import GroqModel
@@ -2985,6 +3273,41 @@ if typing.TYPE_CHECKING:
         GroupConditionConditionsItem_Regex,
     )
     from .group_condition_operator import GroupConditionOperator
+    from .guardrail_authoring import GuardrailAuthoring
+    from .guardrail_authoring_mode import GuardrailAuthoringMode
+    from .guardrail_escalate_action import GuardrailEscalateAction
+    from .guardrail_escalate_action_type import GuardrailEscalateActionType
+    from .guardrail_fixed_response_action import GuardrailFixedResponseAction
+    from .guardrail_fixed_response_action_type import GuardrailFixedResponseActionType
+    from .guardrail_pack import GuardrailPack
+    from .guardrail_pack_conflict_response_dto import GuardrailPackConflictResponseDto
+    from .guardrail_pack_conflict_response_dto_error import GuardrailPackConflictResponseDtoError
+    from .guardrail_pack_impact import GuardrailPackImpact
+    from .guardrail_pack_snapshot import GuardrailPackSnapshot
+    from .guardrail_packs_page import GuardrailPacksPage
+    from .guardrail_redirect_action import GuardrailRedirectAction
+    from .guardrail_redirect_action_type import GuardrailRedirectActionType
+    from .guardrail_rule import GuardrailRule
+    from .guardrail_rule_action import GuardrailRuleAction
+    from .guardrail_rule_action_zero import (
+        GuardrailRuleActionZero,
+        GuardrailRuleActionZero_Fixed,
+        GuardrailRuleActionZero_Redirect,
+    )
+    from .guardrail_rule_conflict_response_dto import GuardrailRuleConflictResponseDto
+    from .guardrail_rule_conflict_response_dto_error import GuardrailRuleConflictResponseDtoError
+    from .guardrail_rule_impact import GuardrailRuleImpact
+    from .guardrail_rule_sensitivity import GuardrailRuleSensitivity
+    from .guardrail_rule_snapshot import GuardrailRuleSnapshot
+    from .guardrail_rule_snapshot_action import GuardrailRuleSnapshotAction
+    from .guardrail_rule_snapshot_action_zero import (
+        GuardrailRuleSnapshotActionZero,
+        GuardrailRuleSnapshotActionZero_Fixed,
+        GuardrailRuleSnapshotActionZero_Redirect,
+    )
+    from .guardrail_rule_snapshot_sensitivity import GuardrailRuleSnapshotSensitivity
+    from .guardrail_rule_usage import GuardrailRuleUsage
+    from .guardrail_rules_page import GuardrailRulesPage
     from .handoff_destination_assistant import HandoffDestinationAssistant
     from .handoff_destination_assistant_context_engineering_plan import (
         HandoffDestinationAssistantContextEngineeringPlan,
@@ -3100,6 +3423,7 @@ if typing.TYPE_CHECKING:
     from .inworld_voice_language_code import InworldVoiceLanguageCode
     from .inworld_voice_model import InworldVoiceModel
     from .inworld_voice_voice_id import InworldVoiceVoiceId
+    from .inworld_voice_voice_id_zero import InworldVoiceVoiceIdZero
     from .json_query_on_call_table_with_number_type_column import JsonQueryOnCallTableWithNumberTypeColumn
     from .json_query_on_call_table_with_number_type_column_column import JsonQueryOnCallTableWithNumberTypeColumnColumn
     from .json_query_on_call_table_with_number_type_column_filters_item import (
@@ -3162,14 +3486,12 @@ if typing.TYPE_CHECKING:
         KnowledgeBaseToolMessagesItem_RequestResponseDelayed,
         KnowledgeBaseToolMessagesItem_RequestStart,
     )
-    from .knowledge_base_v_2 import KnowledgeBaseV2
-    from .knowledge_base_v_2_file import KnowledgeBaseV2File
-    from .knowledge_base_v_2_file_status import KnowledgeBaseV2FileStatus
-    from .knowledge_base_v_2_with_files import KnowledgeBaseV2WithFiles
     from .langfuse_credential import LangfuseCredential
     from .langfuse_credential_provider import LangfuseCredentialProvider
     from .langfuse_observability_plan import LangfuseObservabilityPlan
     from .langfuse_observability_plan_provider import LangfuseObservabilityPlanProvider
+    from .langfuse_server_probe_dto import LangfuseServerProbeDto
+    from .langfuse_server_probe_response import LangfuseServerProbeResponse
     from .latency_evaluation_result import LatencyEvaluationResult
     from .latency_evaluation_result_aggregation import LatencyEvaluationResultAggregation
     from .latency_evaluation_result_metric import LatencyEvaluationResultMetric
@@ -3193,10 +3515,7 @@ if typing.TYPE_CHECKING:
     from .lmnt_credential import LmntCredential
     from .lmnt_credential_provider import LmntCredentialProvider
     from .lmnt_voice import LmntVoice
-    from .lmnt_voice_id import LmntVoiceId
-    from .lmnt_voice_id_enum import LmntVoiceIdEnum
     from .lmnt_voice_language import LmntVoiceLanguage
-    from .logic_edge_condition import LogicEdgeCondition
     from .make_credential import MakeCredential
     from .make_credential_provider import MakeCredentialProvider
     from .make_tool import MakeTool
@@ -3283,13 +3602,13 @@ if typing.TYPE_CHECKING:
     from .mistral_credential import MistralCredential
     from .mistral_credential_provider import MistralCredentialProvider
     from .model_cost import ModelCost
+    from .model_cost_service_tier_breakdown import ModelCostServiceTierBreakdown
     from .model_deprecation_notice import ModelDeprecationNotice
     from .model_deprecation_notice_replacement_status import ModelDeprecationNoticeReplacementStatus
     from .monitor import Monitor
     from .monitor_plan import MonitorPlan
     from .monitor_result import MonitorResult
     from .mono import Mono
-    from .neets_voice import NeetsVoice
     from .neuphonic_credential import NeuphonicCredential
     from .neuphonic_credential_provider import NeuphonicCredentialProvider
     from .neuphonic_voice import NeuphonicVoice
@@ -3481,6 +3800,34 @@ if typing.TYPE_CHECKING:
         PhoneNumberPaginatedResponseResultsItem_Vapi,
         PhoneNumberPaginatedResponseResultsItem_Vonage,
     )
+    from .phonic_model import PhonicModel
+    from .phonic_model_model import PhonicModelModel
+    from .phonic_model_tools_item import (
+        PhonicModelToolsItem,
+        PhonicModelToolsItem_ApiRequest,
+        PhonicModelToolsItem_Bash,
+        PhonicModelToolsItem_Code,
+        PhonicModelToolsItem_Computer,
+        PhonicModelToolsItem_Dtmf,
+        PhonicModelToolsItem_EndCall,
+        PhonicModelToolsItem_Function,
+        PhonicModelToolsItem_GohighlevelCalendarAvailabilityCheck,
+        PhonicModelToolsItem_GohighlevelCalendarEventCreate,
+        PhonicModelToolsItem_GohighlevelContactCreate,
+        PhonicModelToolsItem_GohighlevelContactGet,
+        PhonicModelToolsItem_GoogleCalendarAvailabilityCheck,
+        PhonicModelToolsItem_GoogleCalendarEventCreate,
+        PhonicModelToolsItem_GoogleSheetsRowAppend,
+        PhonicModelToolsItem_Handoff,
+        PhonicModelToolsItem_Mcp,
+        PhonicModelToolsItem_Query,
+        PhonicModelToolsItem_SipRequest,
+        PhonicModelToolsItem_SlackMessageSend,
+        PhonicModelToolsItem_Sms,
+        PhonicModelToolsItem_TextEditor,
+        PhonicModelToolsItem_TransferCall,
+        PhonicModelToolsItem_Voicemail,
+    )
     from .pie_insight import PieInsight
     from .pie_insight_from_call_table import PieInsightFromCallTable
     from .pie_insight_from_call_table_group_by import PieInsightFromCallTableGroupBy
@@ -3492,12 +3839,14 @@ if typing.TYPE_CHECKING:
     from .play_ht_credential_provider import PlayHtCredentialProvider
     from .play_ht_voice import PlayHtVoice
     from .play_ht_voice_emotion import PlayHtVoiceEmotion
-    from .play_ht_voice_id import PlayHtVoiceId
-    from .play_ht_voice_id_enum import PlayHtVoiceIdEnum
     from .play_ht_voice_language import PlayHtVoiceLanguage
     from .play_ht_voice_model import PlayHtVoiceModel
     from .prompt_injection_security_filter import PromptInjectionSecurityFilter
     from .prompt_injection_security_filter_type import PromptInjectionSecurityFilterType
+    from .provider_failed_details import ProviderFailedDetails
+    from .provider_failed_details_reason import ProviderFailedDetailsReason
+    from .provider_failed_fallback import ProviderFailedFallback
+    from .provider_failed_fallback_source import ProviderFailedFallbackSource
     from .provider_resource import ProviderResource
     from .provider_resource_paginated_response import ProviderResourcePaginatedResponse
     from .provider_resource_provider import ProviderResourceProvider
@@ -3526,6 +3875,7 @@ if typing.TYPE_CHECKING:
     from .recording_consent_plan_stay_on_line_voice import (
         RecordingConsentPlanStayOnLineVoice,
         RecordingConsentPlanStayOnLineVoice_11Labs,
+        RecordingConsentPlanStayOnLineVoice_AssemblyAi,
         RecordingConsentPlanStayOnLineVoice_Azure,
         RecordingConsentPlanStayOnLineVoice_Cartesia,
         RecordingConsentPlanStayOnLineVoice_CustomVoice,
@@ -3541,7 +3891,6 @@ if typing.TYPE_CHECKING:
         RecordingConsentPlanStayOnLineVoice_RimeAi,
         RecordingConsentPlanStayOnLineVoice_Sesame,
         RecordingConsentPlanStayOnLineVoice_SmallestAi,
-        RecordingConsentPlanStayOnLineVoice_Tavus,
         RecordingConsentPlanStayOnLineVoice_Vapi,
         RecordingConsentPlanStayOnLineVoice_Wellsaid,
         RecordingConsentPlanStayOnLineVoice_Xai,
@@ -3551,6 +3900,7 @@ if typing.TYPE_CHECKING:
     from .recording_consent_plan_verbal_voice import (
         RecordingConsentPlanVerbalVoice,
         RecordingConsentPlanVerbalVoice_11Labs,
+        RecordingConsentPlanVerbalVoice_AssemblyAi,
         RecordingConsentPlanVerbalVoice_Azure,
         RecordingConsentPlanVerbalVoice_Cartesia,
         RecordingConsentPlanVerbalVoice_CustomVoice,
@@ -3566,7 +3916,6 @@ if typing.TYPE_CHECKING:
         RecordingConsentPlanVerbalVoice_RimeAi,
         RecordingConsentPlanVerbalVoice_Sesame,
         RecordingConsentPlanVerbalVoice_SmallestAi,
-        RecordingConsentPlanVerbalVoice_Tavus,
         RecordingConsentPlanVerbalVoice_Vapi,
         RecordingConsentPlanVerbalVoice_Wellsaid,
         RecordingConsentPlanVerbalVoice_Xai,
@@ -3595,6 +3944,11 @@ if typing.TYPE_CHECKING:
     from .relay_target_options import RelayTargetOptions
     from .relay_target_options_type import RelayTargetOptionsType
     from .relay_target_squad import RelayTargetSquad
+    from .reson_8_credential import Reson8Credential
+    from .reson_8_credential_provider import Reson8CredentialProvider
+    from .reson_8_transcriber import Reson8Transcriber
+    from .reson_8_transcriber_filler_mode import Reson8TranscriberFillerMode
+    from .reson_8_transcriber_model import Reson8TranscriberModel
     from .response_completed_event import ResponseCompletedEvent
     from .response_completed_event_type import ResponseCompletedEventType
     from .response_error_event import ResponseErrorEvent
@@ -3615,9 +3969,35 @@ if typing.TYPE_CHECKING:
     from .revoke_invitation_response_dto import RevokeInvitationResponseDto
     from .rime_ai_credential import RimeAiCredential
     from .rime_ai_credential_provider import RimeAiCredentialProvider
+    from .rime_ai_model import RimeAiModel
+    from .rime_ai_model_model import RimeAiModelModel
+    from .rime_ai_model_tools_item import (
+        RimeAiModelToolsItem,
+        RimeAiModelToolsItem_ApiRequest,
+        RimeAiModelToolsItem_Bash,
+        RimeAiModelToolsItem_Code,
+        RimeAiModelToolsItem_Computer,
+        RimeAiModelToolsItem_Dtmf,
+        RimeAiModelToolsItem_EndCall,
+        RimeAiModelToolsItem_Function,
+        RimeAiModelToolsItem_GohighlevelCalendarAvailabilityCheck,
+        RimeAiModelToolsItem_GohighlevelCalendarEventCreate,
+        RimeAiModelToolsItem_GohighlevelContactCreate,
+        RimeAiModelToolsItem_GohighlevelContactGet,
+        RimeAiModelToolsItem_GoogleCalendarAvailabilityCheck,
+        RimeAiModelToolsItem_GoogleCalendarEventCreate,
+        RimeAiModelToolsItem_GoogleSheetsRowAppend,
+        RimeAiModelToolsItem_Handoff,
+        RimeAiModelToolsItem_Mcp,
+        RimeAiModelToolsItem_Query,
+        RimeAiModelToolsItem_SipRequest,
+        RimeAiModelToolsItem_SlackMessageSend,
+        RimeAiModelToolsItem_Sms,
+        RimeAiModelToolsItem_TextEditor,
+        RimeAiModelToolsItem_TransferCall,
+        RimeAiModelToolsItem_Voicemail,
+    )
     from .rime_ai_voice import RimeAiVoice
-    from .rime_ai_voice_id import RimeAiVoiceId
-    from .rime_ai_voice_id_enum import RimeAiVoiceIdEnum
     from .rime_ai_voice_language import RimeAiVoiceLanguage
     from .rime_ai_voice_model import RimeAiVoiceModel
     from .runpod_credential import RunpodCredential
@@ -3627,13 +4007,20 @@ if typing.TYPE_CHECKING:
     from .s_3_compatible_storage_credential_provider import S3CompatibleStorageCredentialProvider
     from .s_3_credential import S3Credential
     from .s_3_credential_provider import S3CredentialProvider
-    from .say_assistant_hook_action import SayAssistantHookAction
+    from .save_guardrail_pack_dto import SaveGuardrailPackDto
+    from .save_guardrail_rule_dto import SaveGuardrailRuleDto
+    from .save_guardrail_rule_dto_action import SaveGuardrailRuleDtoAction
+    from .save_guardrail_rule_dto_action_zero import (
+        SaveGuardrailRuleDtoActionZero,
+        SaveGuardrailRuleDtoActionZero_Fixed,
+        SaveGuardrailRuleDtoActionZero_Redirect,
+    )
+    from .save_guardrail_rule_dto_sensitivity import SaveGuardrailRuleDtoSensitivity
     from .say_hook_action import SayHookAction
     from .say_hook_action_exact import SayHookActionExact
     from .say_hook_action_prompt import SayHookActionPrompt
     from .say_hook_action_prompt_one_item import SayHookActionPromptOneItem
     from .say_phone_number_hook_action import SayPhoneNumberHookAction
-    from .sbc_configuration import SbcConfiguration
     from .scenario import Scenario
     from .scenario_hooks_item import (
         ScenarioHooksItem,
@@ -3856,6 +4243,17 @@ if typing.TYPE_CHECKING:
     )
     from .server_message_phone_call_control_request import ServerMessagePhoneCallControlRequest
     from .server_message_phone_call_control_type import ServerMessagePhoneCallControlType
+    from .server_message_provider_failed import ServerMessageProviderFailed
+    from .server_message_provider_failed_component import ServerMessageProviderFailedComponent
+    from .server_message_provider_failed_phone_number import (
+        ServerMessageProviderFailedPhoneNumber,
+        ServerMessageProviderFailedPhoneNumber_ByoPhoneNumber,
+        ServerMessageProviderFailedPhoneNumber_Telnyx,
+        ServerMessageProviderFailedPhoneNumber_Twilio,
+        ServerMessageProviderFailedPhoneNumber_Vapi,
+        ServerMessageProviderFailedPhoneNumber_Vonage,
+    )
+    from .server_message_provider_failed_type import ServerMessageProviderFailedType
     from .server_message_response import ServerMessageResponse
     from .server_message_response_assistant_request import ServerMessageResponseAssistantRequest
     from .server_message_response_assistant_request_destination import (
@@ -4033,8 +4431,12 @@ if typing.TYPE_CHECKING:
         ServerMessageVoiceRequestPhoneNumber_Vonage,
     )
     from .server_message_voice_request_type import ServerMessageVoiceRequestType
+    from .service_unavailable_error_body import ServiceUnavailableErrorBody
+    from .service_unavailable_error_body_error import ServiceUnavailableErrorBodyError
     from .sesame_voice import SesameVoice
     from .sesame_voice_model import SesameVoiceModel
+    from .sesame_voice_voice_id import SesameVoiceVoiceId
+    from .sesame_voice_voice_id_zero import SesameVoiceVoiceIdZero
     from .session import Session
     from .session_cost import SessionCost
     from .session_costs_item import (
@@ -4055,6 +4457,22 @@ if typing.TYPE_CHECKING:
     from .simulation_hook_include import SimulationHookInclude
     from .simulation_hook_webhook_action import SimulationHookWebhookAction
     from .simulation_hook_webhook_action_type import SimulationHookWebhookActionType
+    from .simulation_onboarding_coverage_gap_dto import SimulationOnboardingCoverageGapDto
+    from .simulation_onboarding_coverage_gap_dto_reason import SimulationOnboardingCoverageGapDtoReason
+    from .simulation_onboarding_error_dto import SimulationOnboardingErrorDto
+    from .simulation_onboarding_error_dto_code import SimulationOnboardingErrorDtoCode
+    from .simulation_onboarding_open_question_dto import SimulationOnboardingOpenQuestionDto
+    from .simulation_onboarding_requirement_dto import SimulationOnboardingRequirementDto
+    from .simulation_onboarding_requirement_dto_tag import SimulationOnboardingRequirementDtoTag
+    from .simulation_onboarding_requirements_draft_dto import SimulationOnboardingRequirementsDraftDto
+    from .simulation_onboarding_suite_coverage_dto import SimulationOnboardingSuiteCoverageDto
+    from .simulation_onboarding_suite_docs_dto import SimulationOnboardingSuiteDocsDto
+    from .simulation_onboarding_suite_edit_dto import SimulationOnboardingSuiteEditDto
+    from .simulation_onboarding_suite_ref_dto import SimulationOnboardingSuiteRefDto
+    from .simulation_onboarding_suite_simulation_dto import SimulationOnboardingSuiteSimulationDto
+    from .simulation_onboarding_suite_view_dto import SimulationOnboardingSuiteViewDto
+    from .simulation_onboarding_tool_gap_dto import SimulationOnboardingToolGapDto
+    from .simulation_onboarding_tool_gap_dto_reason import SimulationOnboardingToolGapDtoReason
     from .simulation_run import SimulationRun
     from .simulation_run_configuration import SimulationRunConfiguration
     from .simulation_run_item import SimulationRunItem
@@ -4070,7 +4488,15 @@ if typing.TYPE_CHECKING:
     from .simulation_run_item_improvements import SimulationRunItemImprovements
     from .simulation_run_item_metadata import SimulationRunItemMetadata
     from .simulation_run_item_results import SimulationRunItemResults
+    from .simulation_run_item_results_skipped_structured_outputs_value import (
+        SimulationRunItemResultsSkippedStructuredOutputsValue,
+    )
+    from .simulation_run_item_results_skipped_structured_outputs_value_reason import (
+        SimulationRunItemResultsSkippedStructuredOutputsValueReason,
+    )
+    from .simulation_run_item_results_structured_outputs_value import SimulationRunItemResultsStructuredOutputsValue
     from .simulation_run_item_status import SimulationRunItemStatus
+    from .simulation_run_items_paginated_response import SimulationRunItemsPaginatedResponse
     from .simulation_run_list_item import SimulationRunListItem
     from .simulation_run_list_item_simulations_item import (
         SimulationRunListItemSimulationsItem,
@@ -4105,6 +4531,7 @@ if typing.TYPE_CHECKING:
     from .simulation_suite import SimulationSuite
     from .simulation_suite_target_assignment import SimulationSuiteTargetAssignment
     from .simulation_suite_target_assignment_target_type import SimulationSuiteTargetAssignmentTargetType
+    from .simulation_suites_paginated_response import SimulationSuitesPaginatedResponse
     from .sip_authentication import SipAuthentication
     from .sip_request_tool import SipRequestTool
     from .sip_request_tool_body import SipRequestToolBody
@@ -4120,6 +4547,13 @@ if typing.TYPE_CHECKING:
     from .sip_trunk_gateway_outbound_protocol import SipTrunkGatewayOutboundProtocol
     from .sip_trunk_outbound_authentication_plan import SipTrunkOutboundAuthenticationPlan
     from .sip_trunk_outbound_sip_register_plan import SipTrunkOutboundSipRegisterPlan
+    from .skill import Skill
+    from .skill_paginated_response import SkillPaginatedResponse
+    from .skill_usage_assistant_dto import SkillUsageAssistantDto
+    from .skill_usage_response_dto import SkillUsageResponseDto
+    from .skill_version import SkillVersion
+    from .skill_version_paginated_metadata import SkillVersionPaginatedMetadata
+    from .skill_version_paginated_response import SkillVersionPaginatedResponse
     from .skipped_structured_output import SkippedStructuredOutput
     from .skipped_structured_output_unmet_condition import (
         SkippedStructuredOutputUnmetCondition,
@@ -4142,8 +4576,6 @@ if typing.TYPE_CHECKING:
     from .smallest_ai_credential import SmallestAiCredential
     from .smallest_ai_credential_provider import SmallestAiCredentialProvider
     from .smallest_ai_voice import SmallestAiVoice
-    from .smallest_ai_voice_id import SmallestAiVoiceId
-    from .smallest_ai_voice_id_enum import SmallestAiVoiceIdEnum
     from .smallest_ai_voice_model import SmallestAiVoiceModel
     from .smart_denoising_plan import SmartDenoisingPlan
     from .sms_tool import SmsTool
@@ -4245,8 +4677,6 @@ if typing.TYPE_CHECKING:
     from .tavus_credential import TavusCredential
     from .tavus_credential_provider import TavusCredentialProvider
     from .tavus_voice import TavusVoice
-    from .tavus_voice_voice_id import TavusVoiceVoiceId
-    from .tavus_voice_voice_id_zero import TavusVoiceVoiceIdZero
     from .telnyx_phone_number import TelnyxPhoneNumber
     from .telnyx_phone_number_fallback_destination import (
         TelnyxPhoneNumberFallbackDestination,
@@ -4501,15 +4931,40 @@ if typing.TYPE_CHECKING:
     from .traffic_allocation import TrafficAllocation
     from .traffic_allocation_actor_type import TrafficAllocationActorType
     from .traffic_allocation_allocation_intent import TrafficAllocationAllocationIntent
+    from .traffic_allocation_identity_source import TrafficAllocationIdentitySource
+    from .traffic_allocation_identity_source_type import TrafficAllocationIdentitySourceType
     from .traffic_allocation_latest_response_dto import TrafficAllocationLatestResponseDto
     from .traffic_allocation_paginated_response import TrafficAllocationPaginatedResponse
     from .traffic_allocation_stale_conflict_response_dto import TrafficAllocationStaleConflictResponseDto
-    from .traffic_allocation_stale_conflict_response_dto_error import TrafficAllocationStaleConflictResponseDtoError
     from .traffic_allocation_target import TrafficAllocationTarget
     from .traffic_allocation_version_conflict_response_dto import TrafficAllocationVersionConflictResponseDto
     from .traffic_allocation_version_conflict_response_dto_error import TrafficAllocationVersionConflictResponseDtoError
+    from .traffic_tab_cost_breakdown_per_minute_dto import TrafficTabCostBreakdownPerMinuteDto
+    from .traffic_tab_cost_per_minute_dto import TrafficTabCostPerMinuteDto
+    from .traffic_tab_duration_seconds_dto import TrafficTabDurationSecondsDto
+    from .traffic_tab_ended_reason_count_dto import TrafficTabEndedReasonCountDto
+    from .traffic_tab_latency_ms_dto import TrafficTabLatencyMsDto
+    from .traffic_tab_latency_stats_dto import TrafficTabLatencyStatsDto
+    from .traffic_tab_metrics_dto import TrafficTabMetricsDto
+    from .traffic_tab_metrics_window_dto import TrafficTabMetricsWindowDto
+    from .traffic_tab_metrics_window_dto_bucket import TrafficTabMetricsWindowDtoBucket
+    from .traffic_tab_structured_output_dto import TrafficTabStructuredOutputDto
+    from .traffic_tab_structured_output_dto_type import TrafficTabStructuredOutputDtoType
+    from .traffic_tab_structured_output_numeric_dto import TrafficTabStructuredOutputNumericDto
+    from .traffic_tab_structured_output_value_count_dto import TrafficTabStructuredOutputValueCountDto
+    from .traffic_tab_timeseries_point_dto import TrafficTabTimeseriesPointDto
+    from .traffic_tab_version_metrics_dto import TrafficTabVersionMetricsDto
     from .transcriber_cost import TranscriberCost
+    from .transcript_answer_key import TranscriptAnswerKey
+    from .transcript_evaluation_result import TranscriptEvaluationResult
+    from .transcript_key_value import TranscriptKeyValue
+    from .transcript_key_value_result import TranscriptKeyValueResult
+    from .transcript_key_value_result_verdict import TranscriptKeyValueResultVerdict
+    from .transcript_metric_evaluation_result import TranscriptMetricEvaluationResult
+    from .transcript_metric_evaluation_result_comparator import TranscriptMetricEvaluationResultComparator
+    from .transcript_metric_evaluation_result_metric import TranscriptMetricEvaluationResultMetric
     from .transcript_plan import TranscriptPlan
+    from .transcript_replay import TranscriptReplay
     from .transcript_word_confidence import TranscriptWordConfidence
     from .transcription_endpointing_plan import TranscriptionEndpointingPlan
     from .transfer_artifact import TransferArtifact
@@ -4525,7 +4980,7 @@ if typing.TYPE_CHECKING:
     from .transfer_assistant_background_sound import TransferAssistantBackgroundSound
     from .transfer_assistant_background_sound_zero import TransferAssistantBackgroundSoundZero
     from .transfer_assistant_first_message_mode import TransferAssistantFirstMessageMode
-    from .transfer_assistant_hook_action import TransferAssistantHookAction
+    from .transfer_assistant_hooks_item import TransferAssistantHooksItem
     from .transfer_assistant_model import TransferAssistantModel
     from .transfer_assistant_model_provider import TransferAssistantModelProvider
     from .transfer_assistant_transcriber import (
@@ -4539,6 +4994,7 @@ if typing.TYPE_CHECKING:
         TransferAssistantTranscriber_Gladia,
         TransferAssistantTranscriber_Google,
         TransferAssistantTranscriber_Openai,
+        TransferAssistantTranscriber_Reson8,
         TransferAssistantTranscriber_Soniox,
         TransferAssistantTranscriber_Speechmatics,
         TransferAssistantTranscriber_Talkscriber,
@@ -4548,6 +5004,7 @@ if typing.TYPE_CHECKING:
     from .transfer_assistant_voice import (
         TransferAssistantVoice,
         TransferAssistantVoice_11Labs,
+        TransferAssistantVoice_AssemblyAi,
         TransferAssistantVoice_Azure,
         TransferAssistantVoice_Cartesia,
         TransferAssistantVoice_CustomVoice,
@@ -4563,7 +5020,6 @@ if typing.TYPE_CHECKING:
         TransferAssistantVoice_RimeAi,
         TransferAssistantVoice_Sesame,
         TransferAssistantVoice_SmallestAi,
-        TransferAssistantVoice_Tavus,
         TransferAssistantVoice_Vapi,
         TransferAssistantVoice_Wellsaid,
         TransferAssistantVoice_Xai,
@@ -4632,6 +5088,140 @@ if typing.TYPE_CHECKING:
         TransferSuccessfulToolUserEditableMessagesItem_RequestStart,
     )
     from .transfer_successful_tool_user_editable_type import TransferSuccessfulToolUserEditableType
+    from .transient_assistant_dto import TransientAssistantDto
+    from .transient_assistant_dto_background_sound import TransientAssistantDtoBackgroundSound
+    from .transient_assistant_dto_background_sound_zero import TransientAssistantDtoBackgroundSoundZero
+    from .transient_assistant_dto_client_messages_item import TransientAssistantDtoClientMessagesItem
+    from .transient_assistant_dto_credentials_item import (
+        TransientAssistantDtoCredentialsItem,
+        TransientAssistantDtoCredentialsItem_11Labs,
+        TransientAssistantDtoCredentialsItem_Anthropic,
+        TransientAssistantDtoCredentialsItem_AnthropicBedrock,
+        TransientAssistantDtoCredentialsItem_Anyscale,
+        TransientAssistantDtoCredentialsItem_AssemblyAi,
+        TransientAssistantDtoCredentialsItem_Azure,
+        TransientAssistantDtoCredentialsItem_AzureOpenai,
+        TransientAssistantDtoCredentialsItem_ByoSipTrunk,
+        TransientAssistantDtoCredentialsItem_Cartesia,
+        TransientAssistantDtoCredentialsItem_Cerebras,
+        TransientAssistantDtoCredentialsItem_Cloudflare,
+        TransientAssistantDtoCredentialsItem_CustomCredential,
+        TransientAssistantDtoCredentialsItem_CustomLlm,
+        TransientAssistantDtoCredentialsItem_DeepSeek,
+        TransientAssistantDtoCredentialsItem_Deepgram,
+        TransientAssistantDtoCredentialsItem_Deepinfra,
+        TransientAssistantDtoCredentialsItem_Email,
+        TransientAssistantDtoCredentialsItem_Gcp,
+        TransientAssistantDtoCredentialsItem_GhlOauth2Authorization,
+        TransientAssistantDtoCredentialsItem_Gladia,
+        TransientAssistantDtoCredentialsItem_Gohighlevel,
+        TransientAssistantDtoCredentialsItem_Google,
+        TransientAssistantDtoCredentialsItem_GoogleCalendarOauth2Authorization,
+        TransientAssistantDtoCredentialsItem_GoogleCalendarOauth2Client,
+        TransientAssistantDtoCredentialsItem_GoogleSheetsOauth2Authorization,
+        TransientAssistantDtoCredentialsItem_GoogleVertex,
+        TransientAssistantDtoCredentialsItem_Groq,
+        TransientAssistantDtoCredentialsItem_Hume,
+        TransientAssistantDtoCredentialsItem_InflectionAi,
+        TransientAssistantDtoCredentialsItem_Inworld,
+        TransientAssistantDtoCredentialsItem_Langfuse,
+        TransientAssistantDtoCredentialsItem_Lmnt,
+        TransientAssistantDtoCredentialsItem_Make,
+        TransientAssistantDtoCredentialsItem_Microsoft,
+        TransientAssistantDtoCredentialsItem_Minimax,
+        TransientAssistantDtoCredentialsItem_Mistral,
+        TransientAssistantDtoCredentialsItem_Neuphonic,
+        TransientAssistantDtoCredentialsItem_Openai,
+        TransientAssistantDtoCredentialsItem_Openrouter,
+        TransientAssistantDtoCredentialsItem_PerplexityAi,
+        TransientAssistantDtoCredentialsItem_Playht,
+        TransientAssistantDtoCredentialsItem_Reson8,
+        TransientAssistantDtoCredentialsItem_RimeAi,
+        TransientAssistantDtoCredentialsItem_Runpod,
+        TransientAssistantDtoCredentialsItem_S3,
+        TransientAssistantDtoCredentialsItem_S3Compatible,
+        TransientAssistantDtoCredentialsItem_SlackOauth2Authorization,
+        TransientAssistantDtoCredentialsItem_SlackWebhook,
+        TransientAssistantDtoCredentialsItem_SmallestAi,
+        TransientAssistantDtoCredentialsItem_Soniox,
+        TransientAssistantDtoCredentialsItem_Speechmatics,
+        TransientAssistantDtoCredentialsItem_Supabase,
+        TransientAssistantDtoCredentialsItem_Tavus,
+        TransientAssistantDtoCredentialsItem_TogetherAi,
+        TransientAssistantDtoCredentialsItem_Twilio,
+        TransientAssistantDtoCredentialsItem_Vonage,
+        TransientAssistantDtoCredentialsItem_Webhook,
+        TransientAssistantDtoCredentialsItem_Wellsaid,
+        TransientAssistantDtoCredentialsItem_Xai,
+    )
+    from .transient_assistant_dto_first_message_mode import TransientAssistantDtoFirstMessageMode
+    from .transient_assistant_dto_hooks_item import TransientAssistantDtoHooksItem
+    from .transient_assistant_dto_model import (
+        TransientAssistantDtoModel,
+        TransientAssistantDtoModel_Anthropic,
+        TransientAssistantDtoModel_AnthropicBedrock,
+        TransientAssistantDtoModel_Anyscale,
+        TransientAssistantDtoModel_Cerebras,
+        TransientAssistantDtoModel_CustomLlm,
+        TransientAssistantDtoModel_DeepSeek,
+        TransientAssistantDtoModel_Deepinfra,
+        TransientAssistantDtoModel_Google,
+        TransientAssistantDtoModel_Groq,
+        TransientAssistantDtoModel_InflectionAi,
+        TransientAssistantDtoModel_Minimax,
+        TransientAssistantDtoModel_Openai,
+        TransientAssistantDtoModel_Openrouter,
+        TransientAssistantDtoModel_PerplexityAi,
+        TransientAssistantDtoModel_Phonic,
+        TransientAssistantDtoModel_RimeAi,
+        TransientAssistantDtoModel_TogetherAi,
+        TransientAssistantDtoModel_Vapi,
+        TransientAssistantDtoModel_Xai,
+    )
+    from .transient_assistant_dto_server_messages_item import TransientAssistantDtoServerMessagesItem
+    from .transient_assistant_dto_transcriber import (
+        TransientAssistantDtoTranscriber,
+        TransientAssistantDtoTranscriber_11Labs,
+        TransientAssistantDtoTranscriber_AssemblyAi,
+        TransientAssistantDtoTranscriber_Azure,
+        TransientAssistantDtoTranscriber_Cartesia,
+        TransientAssistantDtoTranscriber_CustomTranscriber,
+        TransientAssistantDtoTranscriber_Deepgram,
+        TransientAssistantDtoTranscriber_Gladia,
+        TransientAssistantDtoTranscriber_Google,
+        TransientAssistantDtoTranscriber_Openai,
+        TransientAssistantDtoTranscriber_Reson8,
+        TransientAssistantDtoTranscriber_Soniox,
+        TransientAssistantDtoTranscriber_Speechmatics,
+        TransientAssistantDtoTranscriber_Talkscriber,
+        TransientAssistantDtoTranscriber_Vapi,
+        TransientAssistantDtoTranscriber_Xai,
+    )
+    from .transient_assistant_dto_voice import (
+        TransientAssistantDtoVoice,
+        TransientAssistantDtoVoice_11Labs,
+        TransientAssistantDtoVoice_AssemblyAi,
+        TransientAssistantDtoVoice_Azure,
+        TransientAssistantDtoVoice_Cartesia,
+        TransientAssistantDtoVoice_CustomVoice,
+        TransientAssistantDtoVoice_Deepgram,
+        TransientAssistantDtoVoice_Hume,
+        TransientAssistantDtoVoice_Inworld,
+        TransientAssistantDtoVoice_Lmnt,
+        TransientAssistantDtoVoice_Microsoft,
+        TransientAssistantDtoVoice_Minimax,
+        TransientAssistantDtoVoice_Neuphonic,
+        TransientAssistantDtoVoice_Openai,
+        TransientAssistantDtoVoice_Playht,
+        TransientAssistantDtoVoice_RimeAi,
+        TransientAssistantDtoVoice_Sesame,
+        TransientAssistantDtoVoice_SmallestAi,
+        TransientAssistantDtoVoice_Vapi,
+        TransientAssistantDtoVoice_Wellsaid,
+        TransientAssistantDtoVoice_Xai,
+    )
+    from .transient_assistant_dto_voicemail_detection import TransientAssistantDtoVoicemailDetection
+    from .transient_assistant_dto_voicemail_detection_zero import TransientAssistantDtoVoicemailDetectionZero
     from .transient_twilio_phone_number import TransientTwilioPhoneNumber
     from .transient_twilio_phone_number_fallback_destination import (
         TransientTwilioPhoneNumberFallbackDestination,
@@ -4649,6 +5239,7 @@ if typing.TYPE_CHECKING:
     from .transport_cost import TransportCost
     from .transport_cost_provider import TransportCostProvider
     from .turn_latency import TurnLatency
+    from .turn_latency_unmeasured_item import TurnLatencyUnmeasuredItem
     from .twilio_credential import TwilioCredential
     from .twilio_credential_provider import TwilioCredentialProvider
     from .twilio_phone_number import TwilioPhoneNumber
@@ -4728,6 +5319,7 @@ if typing.TYPE_CHECKING:
         UpdateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Authorization,
         UpdateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Client,
         UpdateAssistantDraftDtoCredentialsItem_GoogleSheetsOauth2Authorization,
+        UpdateAssistantDraftDtoCredentialsItem_GoogleVertex,
         UpdateAssistantDraftDtoCredentialsItem_Groq,
         UpdateAssistantDraftDtoCredentialsItem_Hume,
         UpdateAssistantDraftDtoCredentialsItem_InflectionAi,
@@ -4743,6 +5335,7 @@ if typing.TYPE_CHECKING:
         UpdateAssistantDraftDtoCredentialsItem_Openrouter,
         UpdateAssistantDraftDtoCredentialsItem_PerplexityAi,
         UpdateAssistantDraftDtoCredentialsItem_Playht,
+        UpdateAssistantDraftDtoCredentialsItem_Reson8,
         UpdateAssistantDraftDtoCredentialsItem_RimeAi,
         UpdateAssistantDraftDtoCredentialsItem_Runpod,
         UpdateAssistantDraftDtoCredentialsItem_S3,
@@ -4779,6 +5372,8 @@ if typing.TYPE_CHECKING:
         UpdateAssistantDraftDtoModel_Openai,
         UpdateAssistantDraftDtoModel_Openrouter,
         UpdateAssistantDraftDtoModel_PerplexityAi,
+        UpdateAssistantDraftDtoModel_Phonic,
+        UpdateAssistantDraftDtoModel_RimeAi,
         UpdateAssistantDraftDtoModel_TogetherAi,
         UpdateAssistantDraftDtoModel_Vapi,
         UpdateAssistantDraftDtoModel_Xai,
@@ -4795,6 +5390,7 @@ if typing.TYPE_CHECKING:
         UpdateAssistantDraftDtoTranscriber_Gladia,
         UpdateAssistantDraftDtoTranscriber_Google,
         UpdateAssistantDraftDtoTranscriber_Openai,
+        UpdateAssistantDraftDtoTranscriber_Reson8,
         UpdateAssistantDraftDtoTranscriber_Soniox,
         UpdateAssistantDraftDtoTranscriber_Speechmatics,
         UpdateAssistantDraftDtoTranscriber_Talkscriber,
@@ -4804,6 +5400,7 @@ if typing.TYPE_CHECKING:
     from .update_assistant_draft_dto_voice import (
         UpdateAssistantDraftDtoVoice,
         UpdateAssistantDraftDtoVoice_11Labs,
+        UpdateAssistantDraftDtoVoice_AssemblyAi,
         UpdateAssistantDraftDtoVoice_Azure,
         UpdateAssistantDraftDtoVoice_Cartesia,
         UpdateAssistantDraftDtoVoice_CustomVoice,
@@ -4819,7 +5416,6 @@ if typing.TYPE_CHECKING:
         UpdateAssistantDraftDtoVoice_RimeAi,
         UpdateAssistantDraftDtoVoice_Sesame,
         UpdateAssistantDraftDtoVoice_SmallestAi,
-        UpdateAssistantDraftDtoVoice_Tavus,
         UpdateAssistantDraftDtoVoice_Vapi,
         UpdateAssistantDraftDtoVoice_Wellsaid,
         UpdateAssistantDraftDtoVoice_Xai,
@@ -5028,6 +5624,8 @@ if typing.TYPE_CHECKING:
         UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestResponseDelayed,
         UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestStart,
     )
+    from .update_google_vertex_credential_dto import UpdateGoogleVertexCredentialDto
+    from .update_google_vertex_credential_dto_provider import UpdateGoogleVertexCredentialDtoProvider
     from .update_groq_credential_dto import UpdateGroqCredentialDto
     from .update_groq_credential_dto_provider import UpdateGroqCredentialDtoProvider
     from .update_handoff_tool_dto import UpdateHandoffToolDto
@@ -5120,6 +5718,8 @@ if typing.TYPE_CHECKING:
         UpdateQueryToolDtoMessagesItem_RequestResponseDelayed,
         UpdateQueryToolDtoMessagesItem_RequestStart,
     )
+    from .update_reson_8_credential_dto import UpdateReson8CredentialDto
+    from .update_reson_8_credential_dto_provider import UpdateReson8CredentialDtoProvider
     from .update_rime_ai_credential_dto import UpdateRimeAiCredentialDto
     from .update_rime_ai_credential_dto_provider import UpdateRimeAiCredentialDtoProvider
     from .update_runpod_credential_dto import UpdateRunpodCredentialDto
@@ -5139,6 +5739,8 @@ if typing.TYPE_CHECKING:
         UpdateSipRequestToolDtoMessagesItem_RequestStart,
     )
     from .update_sip_request_tool_dto_verb import UpdateSipRequestToolDtoVerb
+    from .update_skill_dto import UpdateSkillDto
+    from .update_skill_version_metadata_dto import UpdateSkillVersionMetadataDto
     from .update_slack_o_auth_2_authorization_credential_dto import UpdateSlackOAuth2AuthorizationCredentialDto
     from .update_slack_o_auth_2_authorization_credential_dto_provider import (
         UpdateSlackOAuth2AuthorizationCredentialDtoProvider,
@@ -5353,6 +5955,7 @@ if typing.TYPE_CHECKING:
         UpdateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Authorization,
         UpdateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Client,
         UpdateWorkflowDtoCredentialsItem_GoogleSheetsOauth2Authorization,
+        UpdateWorkflowDtoCredentialsItem_GoogleVertex,
         UpdateWorkflowDtoCredentialsItem_Groq,
         UpdateWorkflowDtoCredentialsItem_Hume,
         UpdateWorkflowDtoCredentialsItem_InflectionAi,
@@ -5368,6 +5971,7 @@ if typing.TYPE_CHECKING:
         UpdateWorkflowDtoCredentialsItem_Openrouter,
         UpdateWorkflowDtoCredentialsItem_PerplexityAi,
         UpdateWorkflowDtoCredentialsItem_Playht,
+        UpdateWorkflowDtoCredentialsItem_Reson8,
         UpdateWorkflowDtoCredentialsItem_RimeAi,
         UpdateWorkflowDtoCredentialsItem_Runpod,
         UpdateWorkflowDtoCredentialsItem_S3,
@@ -5411,6 +6015,7 @@ if typing.TYPE_CHECKING:
         UpdateWorkflowDtoTranscriber_Gladia,
         UpdateWorkflowDtoTranscriber_Google,
         UpdateWorkflowDtoTranscriber_Openai,
+        UpdateWorkflowDtoTranscriber_Reson8,
         UpdateWorkflowDtoTranscriber_Soniox,
         UpdateWorkflowDtoTranscriber_Speechmatics,
         UpdateWorkflowDtoTranscriber_Talkscriber,
@@ -5420,6 +6025,7 @@ if typing.TYPE_CHECKING:
     from .update_workflow_dto_voice import (
         UpdateWorkflowDtoVoice,
         UpdateWorkflowDtoVoice_11Labs,
+        UpdateWorkflowDtoVoice_AssemblyAi,
         UpdateWorkflowDtoVoice_Azure,
         UpdateWorkflowDtoVoice_Cartesia,
         UpdateWorkflowDtoVoice_CustomVoice,
@@ -5435,7 +6041,6 @@ if typing.TYPE_CHECKING:
         UpdateWorkflowDtoVoice_RimeAi,
         UpdateWorkflowDtoVoice_Sesame,
         UpdateWorkflowDtoVoice_SmallestAi,
-        UpdateWorkflowDtoVoice_Tavus,
         UpdateWorkflowDtoVoice_Vapi,
         UpdateWorkflowDtoVoice_Wellsaid,
         UpdateWorkflowDtoVoice_Xai,
@@ -5444,10 +6049,13 @@ if typing.TYPE_CHECKING:
     from .update_workflow_dto_voicemail_detection_zero import UpdateWorkflowDtoVoicemailDetectionZero
     from .update_x_ai_credential_dto import UpdateXAiCredentialDto
     from .update_x_ai_credential_dto_provider import UpdateXAiCredentialDtoProvider
-    from .user import User
     from .user_message import UserMessage
     from .user_message_confidence_source import UserMessageConfidenceSource
     from .user_message_metadata import UserMessageMetadata
+    from .user_with_role import UserWithRole
+    from .user_with_role_role import UserWithRoleRole
+    from .user_with_role_role_zero import UserWithRoleRoleZero
+    from .validate_background_sound_url_dto import ValidateBackgroundSoundUrlDto
     from .vapi_cost import VapiCost
     from .vapi_cost_sub_type import VapiCostSubType
     from .vapi_model import VapiModel
@@ -5477,7 +6085,6 @@ if typing.TYPE_CHECKING:
         VapiModelToolsItem_TransferCall,
         VapiModelToolsItem_Voicemail,
     )
-    from .vapi_model_version import VapiModelVersion
     from .vapi_phone_number import VapiPhoneNumber
     from .vapi_phone_number_fallback_destination import (
         VapiPhoneNumberFallbackDestination,
@@ -5507,6 +6114,8 @@ if typing.TYPE_CHECKING:
     from .vapi_voice_clone_dto import VapiVoiceCloneDto
     from .vapi_voice_language import VapiVoiceLanguage
     from .vapi_voice_version import VapiVoiceVersion
+    from .vapi_voice_voice_id import VapiVoiceVoiceId
+    from .vapi_voice_voice_id_zero import VapiVoiceVoiceIdZero
     from .vapi_voicemail_detection_plan import VapiVoicemailDetectionPlan
     from .vapi_voicemail_detection_plan_provider import VapiVoicemailDetectionPlanProvider
     from .vapi_voicemail_detection_plan_type import VapiVoicemailDetectionPlanType
@@ -5601,6 +6210,7 @@ if typing.TYPE_CHECKING:
         WorkflowCredentialsItem_GoogleCalendarOauth2Authorization,
         WorkflowCredentialsItem_GoogleCalendarOauth2Client,
         WorkflowCredentialsItem_GoogleSheetsOauth2Authorization,
+        WorkflowCredentialsItem_GoogleVertex,
         WorkflowCredentialsItem_Groq,
         WorkflowCredentialsItem_Hume,
         WorkflowCredentialsItem_InflectionAi,
@@ -5616,6 +6226,7 @@ if typing.TYPE_CHECKING:
         WorkflowCredentialsItem_Openrouter,
         WorkflowCredentialsItem_PerplexityAi,
         WorkflowCredentialsItem_Playht,
+        WorkflowCredentialsItem_Reson8,
         WorkflowCredentialsItem_RimeAi,
         WorkflowCredentialsItem_Runpod,
         WorkflowCredentialsItem_S3,
@@ -5650,6 +6261,7 @@ if typing.TYPE_CHECKING:
     from .workflow_nodes_item import WorkflowNodesItem, WorkflowNodesItem_Conversation, WorkflowNodesItem_Tool
     from .workflow_open_ai_model import WorkflowOpenAiModel
     from .workflow_open_ai_model_model import WorkflowOpenAiModelModel
+    from .workflow_open_ai_model_reasoning_effort import WorkflowOpenAiModelReasoningEffort
     from .workflow_overrides import WorkflowOverrides
     from .workflow_transcriber import (
         WorkflowTranscriber,
@@ -5662,6 +6274,7 @@ if typing.TYPE_CHECKING:
         WorkflowTranscriber_Gladia,
         WorkflowTranscriber_Google,
         WorkflowTranscriber_Openai,
+        WorkflowTranscriber_Reson8,
         WorkflowTranscriber_Soniox,
         WorkflowTranscriber_Speechmatics,
         WorkflowTranscriber_Talkscriber,
@@ -5698,6 +6311,7 @@ if typing.TYPE_CHECKING:
         WorkflowUserEditableCredentialsItem_GoogleCalendarOauth2Authorization,
         WorkflowUserEditableCredentialsItem_GoogleCalendarOauth2Client,
         WorkflowUserEditableCredentialsItem_GoogleSheetsOauth2Authorization,
+        WorkflowUserEditableCredentialsItem_GoogleVertex,
         WorkflowUserEditableCredentialsItem_Groq,
         WorkflowUserEditableCredentialsItem_Hume,
         WorkflowUserEditableCredentialsItem_InflectionAi,
@@ -5713,6 +6327,7 @@ if typing.TYPE_CHECKING:
         WorkflowUserEditableCredentialsItem_Openrouter,
         WorkflowUserEditableCredentialsItem_PerplexityAi,
         WorkflowUserEditableCredentialsItem_Playht,
+        WorkflowUserEditableCredentialsItem_Reson8,
         WorkflowUserEditableCredentialsItem_RimeAi,
         WorkflowUserEditableCredentialsItem_Runpod,
         WorkflowUserEditableCredentialsItem_S3,
@@ -5756,6 +6371,7 @@ if typing.TYPE_CHECKING:
         WorkflowUserEditableTranscriber_Gladia,
         WorkflowUserEditableTranscriber_Google,
         WorkflowUserEditableTranscriber_Openai,
+        WorkflowUserEditableTranscriber_Reson8,
         WorkflowUserEditableTranscriber_Soniox,
         WorkflowUserEditableTranscriber_Speechmatics,
         WorkflowUserEditableTranscriber_Talkscriber,
@@ -5765,6 +6381,7 @@ if typing.TYPE_CHECKING:
     from .workflow_user_editable_voice import (
         WorkflowUserEditableVoice,
         WorkflowUserEditableVoice_11Labs,
+        WorkflowUserEditableVoice_AssemblyAi,
         WorkflowUserEditableVoice_Azure,
         WorkflowUserEditableVoice_Cartesia,
         WorkflowUserEditableVoice_CustomVoice,
@@ -5780,7 +6397,6 @@ if typing.TYPE_CHECKING:
         WorkflowUserEditableVoice_RimeAi,
         WorkflowUserEditableVoice_Sesame,
         WorkflowUserEditableVoice_SmallestAi,
-        WorkflowUserEditableVoice_Tavus,
         WorkflowUserEditableVoice_Vapi,
         WorkflowUserEditableVoice_Wellsaid,
         WorkflowUserEditableVoice_Xai,
@@ -5790,6 +6406,7 @@ if typing.TYPE_CHECKING:
     from .workflow_voice import (
         WorkflowVoice,
         WorkflowVoice_11Labs,
+        WorkflowVoice_AssemblyAi,
         WorkflowVoice_Azure,
         WorkflowVoice_Cartesia,
         WorkflowVoice_CustomVoice,
@@ -5805,7 +6422,6 @@ if typing.TYPE_CHECKING:
         WorkflowVoice_RimeAi,
         WorkflowVoice_Sesame,
         WorkflowVoice_SmallestAi,
-        WorkflowVoice_Tavus,
         WorkflowVoice_Vapi,
         WorkflowVoice_Wellsaid,
         WorkflowVoice_Xai,
@@ -5848,6 +6464,7 @@ if typing.TYPE_CHECKING:
     from .xai_voice import XaiVoice
     from .xai_voice_language import XaiVoiceLanguage
     from .xai_voice_voice_id import XaiVoiceVoiceId
+    from .xai_voice_voice_id_zero import XaiVoiceVoiceIdZero
     from .xss_security_filter import XssSecurityFilter
     from .xss_security_filter_type import XssSecurityFilterType
 _dynamic_imports: typing.Dict[str, str] = {
@@ -5875,6 +6492,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AnthropicBedrockModel": ".anthropic_bedrock_model",
     "AnthropicBedrockModelFallbackModelsItem": ".anthropic_bedrock_model_fallback_models_item",
     "AnthropicBedrockModelModel": ".anthropic_bedrock_model_model",
+    "AnthropicBedrockModelReasoningEffort": ".anthropic_bedrock_model_reasoning_effort",
     "AnthropicBedrockModelToolsItem": ".anthropic_bedrock_model_tools_item",
     "AnthropicBedrockModelToolsItem_ApiRequest": ".anthropic_bedrock_model_tools_item",
     "AnthropicBedrockModelToolsItem_Bash": ".anthropic_bedrock_model_tools_item",
@@ -5903,6 +6521,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AnthropicCredentialProvider": ".anthropic_credential_provider",
     "AnthropicModel": ".anthropic_model",
     "AnthropicModelModel": ".anthropic_model_model",
+    "AnthropicModelReasoningEffort": ".anthropic_model_reasoning_effort",
     "AnthropicModelToolsItem": ".anthropic_model_tools_item",
     "AnthropicModelToolsItem_ApiRequest": ".anthropic_model_tools_item",
     "AnthropicModelToolsItem_Bash": ".anthropic_model_tools_item",
@@ -5967,6 +6586,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ArtifactMessagesItem": ".artifact_messages_item",
     "ArtifactPlan": ".artifact_plan",
     "ArtifactPlanRecordingFormat": ".artifact_plan_recording_format",
+    "ArtifactPlanVideoRecordingResolution": ".artifact_plan_video_recording_resolution",
     "AssemblyAiCredential": ".assembly_ai_credential",
     "AssemblyAiCredentialProvider": ".assembly_ai_credential_provider",
     "AssemblyAiTranscriber": ".assembly_ai_transcriber",
@@ -5974,6 +6594,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssemblyAiTranscriberLanguageCodesItem": ".assembly_ai_transcriber_language_codes_item",
     "AssemblyAiTranscriberMode": ".assembly_ai_transcriber_mode",
     "AssemblyAiTranscriberSpeechModel": ".assembly_ai_transcriber_speech_model",
+    "AssemblyAiVoice": ".assembly_ai_voice",
+    "AssemblyAiVoiceLanguage": ".assembly_ai_voice_language",
+    "AssemblyAiVoiceModel": ".assembly_ai_voice_model",
     "Assistant": ".assistant",
     "AssistantActivation": ".assistant_activation",
     "AssistantBackgroundSound": ".assistant_background_sound",
@@ -6005,6 +6628,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantCredentialsItem_GoogleCalendarOauth2Authorization": ".assistant_credentials_item",
     "AssistantCredentialsItem_GoogleCalendarOauth2Client": ".assistant_credentials_item",
     "AssistantCredentialsItem_GoogleSheetsOauth2Authorization": ".assistant_credentials_item",
+    "AssistantCredentialsItem_GoogleVertex": ".assistant_credentials_item",
     "AssistantCredentialsItem_Groq": ".assistant_credentials_item",
     "AssistantCredentialsItem_Hume": ".assistant_credentials_item",
     "AssistantCredentialsItem_InflectionAi": ".assistant_credentials_item",
@@ -6020,6 +6644,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantCredentialsItem_Openrouter": ".assistant_credentials_item",
     "AssistantCredentialsItem_PerplexityAi": ".assistant_credentials_item",
     "AssistantCredentialsItem_Playht": ".assistant_credentials_item",
+    "AssistantCredentialsItem_Reson8": ".assistant_credentials_item",
     "AssistantCredentialsItem_RimeAi": ".assistant_credentials_item",
     "AssistantCredentialsItem_Runpod": ".assistant_credentials_item",
     "AssistantCredentialsItem_S3": ".assistant_credentials_item",
@@ -6069,6 +6694,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantDraftCredentialsItem_GoogleCalendarOauth2Authorization": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_GoogleCalendarOauth2Client": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_GoogleSheetsOauth2Authorization": ".assistant_draft_credentials_item",
+    "AssistantDraftCredentialsItem_GoogleVertex": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_Groq": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_Hume": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_InflectionAi": ".assistant_draft_credentials_item",
@@ -6084,6 +6710,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantDraftCredentialsItem_Openrouter": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_PerplexityAi": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_Playht": ".assistant_draft_credentials_item",
+    "AssistantDraftCredentialsItem_Reson8": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_RimeAi": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_Runpod": ".assistant_draft_credentials_item",
     "AssistantDraftCredentialsItem_S3": ".assistant_draft_credentials_item",
@@ -6118,6 +6745,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantDraftModel_Openai": ".assistant_draft_model",
     "AssistantDraftModel_Openrouter": ".assistant_draft_model",
     "AssistantDraftModel_PerplexityAi": ".assistant_draft_model",
+    "AssistantDraftModel_Phonic": ".assistant_draft_model",
+    "AssistantDraftModel_RimeAi": ".assistant_draft_model",
     "AssistantDraftModel_TogetherAi": ".assistant_draft_model",
     "AssistantDraftModel_Vapi": ".assistant_draft_model",
     "AssistantDraftModel_Xai": ".assistant_draft_model",
@@ -6134,6 +6763,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantDraftTranscriber_Gladia": ".assistant_draft_transcriber",
     "AssistantDraftTranscriber_Google": ".assistant_draft_transcriber",
     "AssistantDraftTranscriber_Openai": ".assistant_draft_transcriber",
+    "AssistantDraftTranscriber_Reson8": ".assistant_draft_transcriber",
     "AssistantDraftTranscriber_Soniox": ".assistant_draft_transcriber",
     "AssistantDraftTranscriber_Speechmatics": ".assistant_draft_transcriber",
     "AssistantDraftTranscriber_Talkscriber": ".assistant_draft_transcriber",
@@ -6141,6 +6771,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantDraftTranscriber_Xai": ".assistant_draft_transcriber",
     "AssistantDraftVoice": ".assistant_draft_voice",
     "AssistantDraftVoice_11Labs": ".assistant_draft_voice",
+    "AssistantDraftVoice_AssemblyAi": ".assistant_draft_voice",
     "AssistantDraftVoice_Azure": ".assistant_draft_voice",
     "AssistantDraftVoice_Cartesia": ".assistant_draft_voice",
     "AssistantDraftVoice_CustomVoice": ".assistant_draft_voice",
@@ -6156,17 +6787,23 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantDraftVoice_RimeAi": ".assistant_draft_voice",
     "AssistantDraftVoice_Sesame": ".assistant_draft_voice",
     "AssistantDraftVoice_SmallestAi": ".assistant_draft_voice",
-    "AssistantDraftVoice_Tavus": ".assistant_draft_voice",
     "AssistantDraftVoice_Vapi": ".assistant_draft_voice",
     "AssistantDraftVoice_Wellsaid": ".assistant_draft_voice",
     "AssistantDraftVoice_Xai": ".assistant_draft_voice",
     "AssistantDraftVoicemailDetection": ".assistant_draft_voicemail_detection",
     "AssistantDraftVoicemailDetectionZero": ".assistant_draft_voicemail_detection_zero",
+    "AssistantFallbackWarning": ".assistant_fallback_warning",
+    "AssistantFallbackWarningCode": ".assistant_fallback_warning_code",
     "AssistantFirstMessageMode": ".assistant_first_message_mode",
-    "AssistantHookAssistantSpeechInterrupted": ".assistant_hook_assistant_speech_interrupted",
-    "AssistantHookCallEnding": ".assistant_hook_call_ending",
-    "AssistantHookCustomerSpeechInterrupted": ".assistant_hook_customer_speech_interrupted",
+    "AssistantGoalCreateDto": ".assistant_goal_create_dto",
+    "AssistantGoalDto": ".assistant_goal_dto",
+    "AssistantGoalErrorDto": ".assistant_goal_error_dto",
+    "AssistantGoalErrorDtoMessage": ".assistant_goal_error_dto_message",
+    "AssistantGoalSetDto": ".assistant_goal_set_dto",
     "AssistantHooksItem": ".assistant_hooks_item",
+    "AssistantManagedConflictResponseDto": ".assistant_managed_conflict_response_dto",
+    "AssistantManagedConflictResponseDtoError": ".assistant_managed_conflict_response_dto_error",
+    "AssistantManagedVapiAgentsDto": ".assistant_managed_vapi_agents_dto",
     "AssistantMessage": ".assistant_message",
     "AssistantMessageEvaluationContinuePlan": ".assistant_message_evaluation_continue_plan",
     "AssistantMessageJudgePlanAi": ".assistant_message_judge_plan_ai",
@@ -6194,6 +6831,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantModel_Openai": ".assistant_model",
     "AssistantModel_Openrouter": ".assistant_model",
     "AssistantModel_PerplexityAi": ".assistant_model",
+    "AssistantModel_Phonic": ".assistant_model",
+    "AssistantModel_RimeAi": ".assistant_model",
     "AssistantModel_TogetherAi": ".assistant_model",
     "AssistantModel_Vapi": ".assistant_model",
     "AssistantModel_Xai": ".assistant_model",
@@ -6227,6 +6866,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesCredentialsItem_GoogleCalendarOauth2Authorization": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_GoogleCalendarOauth2Client": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_GoogleSheetsOauth2Authorization": ".assistant_overrides_credentials_item",
+    "AssistantOverridesCredentialsItem_GoogleVertex": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_Groq": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_Hume": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_InflectionAi": ".assistant_overrides_credentials_item",
@@ -6242,6 +6882,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesCredentialsItem_Openrouter": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_PerplexityAi": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_Playht": ".assistant_overrides_credentials_item",
+    "AssistantOverridesCredentialsItem_Reson8": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_RimeAi": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_Runpod": ".assistant_overrides_credentials_item",
     "AssistantOverridesCredentialsItem_S3": ".assistant_overrides_credentials_item",
@@ -6276,6 +6917,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesModel_Openai": ".assistant_overrides_model",
     "AssistantOverridesModel_Openrouter": ".assistant_overrides_model",
     "AssistantOverridesModel_PerplexityAi": ".assistant_overrides_model",
+    "AssistantOverridesModel_Phonic": ".assistant_overrides_model",
+    "AssistantOverridesModel_RimeAi": ".assistant_overrides_model",
     "AssistantOverridesModel_TogetherAi": ".assistant_overrides_model",
     "AssistantOverridesModel_Vapi": ".assistant_overrides_model",
     "AssistantOverridesModel_Xai": ".assistant_overrides_model",
@@ -6314,6 +6957,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesTranscriber_Gladia": ".assistant_overrides_transcriber",
     "AssistantOverridesTranscriber_Google": ".assistant_overrides_transcriber",
     "AssistantOverridesTranscriber_Openai": ".assistant_overrides_transcriber",
+    "AssistantOverridesTranscriber_Reson8": ".assistant_overrides_transcriber",
     "AssistantOverridesTranscriber_Soniox": ".assistant_overrides_transcriber",
     "AssistantOverridesTranscriber_Speechmatics": ".assistant_overrides_transcriber",
     "AssistantOverridesTranscriber_Talkscriber": ".assistant_overrides_transcriber",
@@ -6321,6 +6965,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesTranscriber_Xai": ".assistant_overrides_transcriber",
     "AssistantOverridesVoice": ".assistant_overrides_voice",
     "AssistantOverridesVoice_11Labs": ".assistant_overrides_voice",
+    "AssistantOverridesVoice_AssemblyAi": ".assistant_overrides_voice",
     "AssistantOverridesVoice_Azure": ".assistant_overrides_voice",
     "AssistantOverridesVoice_Cartesia": ".assistant_overrides_voice",
     "AssistantOverridesVoice_CustomVoice": ".assistant_overrides_voice",
@@ -6336,7 +6981,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesVoice_RimeAi": ".assistant_overrides_voice",
     "AssistantOverridesVoice_Sesame": ".assistant_overrides_voice",
     "AssistantOverridesVoice_SmallestAi": ".assistant_overrides_voice",
-    "AssistantOverridesVoice_Tavus": ".assistant_overrides_voice",
     "AssistantOverridesVoice_Vapi": ".assistant_overrides_voice",
     "AssistantOverridesVoice_Wellsaid": ".assistant_overrides_voice",
     "AssistantOverridesVoice_Xai": ".assistant_overrides_voice",
@@ -6344,7 +6988,132 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantOverridesVoicemailDetectionZero": ".assistant_overrides_voicemail_detection_zero",
     "AssistantPaginatedResponse": ".assistant_paginated_response",
     "AssistantPinnedConflictResponseDto": ".assistant_pinned_conflict_response_dto",
-    "AssistantPinnedConflictResponseDtoError": ".assistant_pinned_conflict_response_dto_error",
+    "AssistantSaveResponse": ".assistant_save_response",
+    "AssistantSaveResponseBackgroundSound": ".assistant_save_response_background_sound",
+    "AssistantSaveResponseBackgroundSoundZero": ".assistant_save_response_background_sound_zero",
+    "AssistantSaveResponseClientMessagesItem": ".assistant_save_response_client_messages_item",
+    "AssistantSaveResponseCredentialsItem": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_11Labs": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Anthropic": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_AnthropicBedrock": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Anyscale": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_AssemblyAi": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Azure": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_AzureOpenai": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_ByoSipTrunk": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Cartesia": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Cerebras": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Cloudflare": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_CustomCredential": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_CustomLlm": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_DeepSeek": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Deepgram": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Deepinfra": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Email": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Gcp": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_GhlOauth2Authorization": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Gladia": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Gohighlevel": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Google": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_GoogleCalendarOauth2Authorization": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_GoogleCalendarOauth2Client": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_GoogleSheetsOauth2Authorization": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_GoogleVertex": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Groq": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Hume": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_InflectionAi": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Inworld": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Langfuse": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Lmnt": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Make": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Microsoft": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Minimax": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Mistral": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Neuphonic": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Openai": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Openrouter": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_PerplexityAi": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Playht": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Reson8": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_RimeAi": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Runpod": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_S3": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_S3Compatible": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_SlackOauth2Authorization": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_SlackWebhook": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_SmallestAi": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Soniox": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Speechmatics": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Supabase": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Tavus": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_TogetherAi": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Twilio": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Vonage": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Webhook": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Wellsaid": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseCredentialsItem_Xai": ".assistant_save_response_credentials_item",
+    "AssistantSaveResponseFirstMessageMode": ".assistant_save_response_first_message_mode",
+    "AssistantSaveResponseHooksItem": ".assistant_save_response_hooks_item",
+    "AssistantSaveResponseModel": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Anthropic": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_AnthropicBedrock": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Anyscale": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Cerebras": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_CustomLlm": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_DeepSeek": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Deepinfra": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Google": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Groq": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_InflectionAi": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Minimax": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Openai": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Openrouter": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_PerplexityAi": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Phonic": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_RimeAi": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_TogetherAi": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Vapi": ".assistant_save_response_model",
+    "AssistantSaveResponseModel_Xai": ".assistant_save_response_model",
+    "AssistantSaveResponseServerMessagesItem": ".assistant_save_response_server_messages_item",
+    "AssistantSaveResponseTranscriber": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_11Labs": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_AssemblyAi": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Azure": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Cartesia": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_CustomTranscriber": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Deepgram": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Gladia": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Google": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Openai": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Reson8": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Soniox": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Speechmatics": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Talkscriber": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Vapi": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseTranscriber_Xai": ".assistant_save_response_transcriber",
+    "AssistantSaveResponseVoice": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_11Labs": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_AssemblyAi": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Azure": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Cartesia": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_CustomVoice": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Deepgram": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Hume": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Inworld": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Lmnt": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Microsoft": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Minimax": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Neuphonic": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Openai": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Playht": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_RimeAi": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Sesame": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_SmallestAi": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Vapi": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Wellsaid": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoice_Xai": ".assistant_save_response_voice",
+    "AssistantSaveResponseVoicemailDetection": ".assistant_save_response_voicemail_detection",
+    "AssistantSaveResponseVoicemailDetectionZero": ".assistant_save_response_voicemail_detection_zero",
     "AssistantServerMessagesItem": ".assistant_server_messages_item",
     "AssistantSpeechWordAlignmentTiming": ".assistant_speech_word_alignment_timing",
     "AssistantSpeechWordProgressTiming": ".assistant_speech_word_progress_timing",
@@ -6359,12 +7128,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantTranscriber_Gladia": ".assistant_transcriber",
     "AssistantTranscriber_Google": ".assistant_transcriber",
     "AssistantTranscriber_Openai": ".assistant_transcriber",
+    "AssistantTranscriber_Reson8": ".assistant_transcriber",
     "AssistantTranscriber_Soniox": ".assistant_transcriber",
     "AssistantTranscriber_Speechmatics": ".assistant_transcriber",
     "AssistantTranscriber_Talkscriber": ".assistant_transcriber",
     "AssistantTranscriber_Vapi": ".assistant_transcriber",
     "AssistantTranscriber_Xai": ".assistant_transcriber",
-    "AssistantUserEditable": ".assistant_user_editable",
     "AssistantVersion": ".assistant_version",
     "AssistantVersionBackgroundSound": ".assistant_version_background_sound",
     "AssistantVersionBackgroundSoundZero": ".assistant_version_background_sound_zero",
@@ -6395,6 +7164,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionCredentialsItem_GoogleCalendarOauth2Authorization": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_GoogleCalendarOauth2Client": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_GoogleSheetsOauth2Authorization": ".assistant_version_credentials_item",
+    "AssistantVersionCredentialsItem_GoogleVertex": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_Groq": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_Hume": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_InflectionAi": ".assistant_version_credentials_item",
@@ -6410,6 +7180,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionCredentialsItem_Openrouter": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_PerplexityAi": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_Playht": ".assistant_version_credentials_item",
+    "AssistantVersionCredentialsItem_Reson8": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_RimeAi": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_Runpod": ".assistant_version_credentials_item",
     "AssistantVersionCredentialsItem_S3": ".assistant_version_credentials_item",
@@ -6444,6 +7215,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionModel_Openai": ".assistant_version_model",
     "AssistantVersionModel_Openrouter": ".assistant_version_model",
     "AssistantVersionModel_PerplexityAi": ".assistant_version_model",
+    "AssistantVersionModel_Phonic": ".assistant_version_model",
+    "AssistantVersionModel_RimeAi": ".assistant_version_model",
     "AssistantVersionModel_TogetherAi": ".assistant_version_model",
     "AssistantVersionModel_Vapi": ".assistant_version_model",
     "AssistantVersionModel_Xai": ".assistant_version_model",
@@ -6460,6 +7233,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionTranscriber_Gladia": ".assistant_version_transcriber",
     "AssistantVersionTranscriber_Google": ".assistant_version_transcriber",
     "AssistantVersionTranscriber_Openai": ".assistant_version_transcriber",
+    "AssistantVersionTranscriber_Reson8": ".assistant_version_transcriber",
     "AssistantVersionTranscriber_Soniox": ".assistant_version_transcriber",
     "AssistantVersionTranscriber_Speechmatics": ".assistant_version_transcriber",
     "AssistantVersionTranscriber_Talkscriber": ".assistant_version_transcriber",
@@ -6467,6 +7241,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionTranscriber_Xai": ".assistant_version_transcriber",
     "AssistantVersionVoice": ".assistant_version_voice",
     "AssistantVersionVoice_11Labs": ".assistant_version_voice",
+    "AssistantVersionVoice_AssemblyAi": ".assistant_version_voice",
     "AssistantVersionVoice_Azure": ".assistant_version_voice",
     "AssistantVersionVoice_Cartesia": ".assistant_version_voice",
     "AssistantVersionVoice_CustomVoice": ".assistant_version_voice",
@@ -6482,7 +7257,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionVoice_RimeAi": ".assistant_version_voice",
     "AssistantVersionVoice_Sesame": ".assistant_version_voice",
     "AssistantVersionVoice_SmallestAi": ".assistant_version_voice",
-    "AssistantVersionVoice_Tavus": ".assistant_version_voice",
     "AssistantVersionVoice_Vapi": ".assistant_version_voice",
     "AssistantVersionVoice_Wellsaid": ".assistant_version_voice",
     "AssistantVersionVoice_Xai": ".assistant_version_voice",
@@ -6490,6 +7264,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVersionVoicemailDetectionZero": ".assistant_version_voicemail_detection_zero",
     "AssistantVoice": ".assistant_voice",
     "AssistantVoice_11Labs": ".assistant_voice",
+    "AssistantVoice_AssemblyAi": ".assistant_voice",
     "AssistantVoice_Azure": ".assistant_voice",
     "AssistantVoice_Cartesia": ".assistant_voice",
     "AssistantVoice_CustomVoice": ".assistant_voice",
@@ -6505,7 +7280,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssistantVoice_RimeAi": ".assistant_voice",
     "AssistantVoice_Sesame": ".assistant_voice",
     "AssistantVoice_SmallestAi": ".assistant_voice",
-    "AssistantVoice_Tavus": ".assistant_voice",
     "AssistantVoice_Vapi": ".assistant_voice",
     "AssistantVoice_Wellsaid": ".assistant_voice",
     "AssistantVoice_Xai": ".assistant_voice",
@@ -6530,16 +7304,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AzureOpenAiCredentialModelsItem": ".azure_open_ai_credential_models_item",
     "AzureOpenAiCredentialProvider": ".azure_open_ai_credential_provider",
     "AzureOpenAiCredentialRegion": ".azure_open_ai_credential_region",
+    "AzureOpenAiDeployment": ".azure_open_ai_deployment",
+    "AzureOpenAiDeploymentModel": ".azure_open_ai_deployment_model",
     "AzureSpeechTranscriber": ".azure_speech_transcriber",
     "AzureSpeechTranscriberLanguage": ".azure_speech_transcriber_language",
     "AzureSpeechTranscriberSegmentationStrategy": ".azure_speech_transcriber_segmentation_strategy",
     "AzureVoice": ".azure_voice",
-    "AzureVoiceId": ".azure_voice_id",
-    "AzureVoiceIdEnum": ".azure_voice_id_enum",
     "BackgroundSoundUrlValidationResult": ".background_sound_url_validation_result",
     "BackgroundSoundUrlValidationResultReason": ".background_sound_url_validation_result_reason",
     "BackgroundSpeechDenoisingPlan": ".background_speech_denoising_plan",
     "BackoffPlan": ".backoff_plan",
+    "BackoffPlanType": ".backoff_plan_type",
+    "BadRequestErrorBody": ".bad_request_error_body",
+    "BadRequestErrorBodyCode": ".bad_request_error_body_code",
+    "BadRequestErrorBodyMessage": ".bad_request_error_body_message",
     "BarInsight": ".bar_insight",
     "BarInsightFromCallTable": ".bar_insight_from_call_table",
     "BarInsightFromCallTableGroupBy": ".bar_insight_from_call_table_group_by",
@@ -6609,6 +7387,60 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CallDestination_Number": ".call_destination",
     "CallDestination_Sip": ".call_destination",
     "CallEndedReason": ".call_ended_reason",
+    "CallHealthDashboardAffectedCallDto": ".call_health_dashboard_affected_call_dto",
+    "CallHealthDashboardAffectedCallDtoCallAvailability": ".call_health_dashboard_affected_call_dto_call_availability",
+    "CallHealthDashboardAffectedCallsResponseDto": ".call_health_dashboard_affected_calls_response_dto",
+    "CallHealthDashboardApiErrorDto": ".call_health_dashboard_api_error_dto",
+    "CallHealthDashboardAssignmentCoverageDto": ".call_health_dashboard_assignment_coverage_dto",
+    "CallHealthDashboardAssistantGoalsDto": ".call_health_dashboard_assistant_goals_dto",
+    "CallHealthDashboardAssistantGoalsResponseDto": ".call_health_dashboard_assistant_goals_response_dto",
+    "CallHealthDashboardAssistantListResponseDto": ".call_health_dashboard_assistant_list_response_dto",
+    "CallHealthDashboardAssistantOverviewDto": ".call_health_dashboard_assistant_overview_dto",
+    "CallHealthDashboardAssistantReferenceDto": ".call_health_dashboard_assistant_reference_dto",
+    "CallHealthDashboardAssistantSummaryResponseDto": ".call_health_dashboard_assistant_summary_response_dto",
+    "CallHealthDashboardCallIssueDto": ".call_health_dashboard_call_issue_dto",
+    "CallHealthDashboardCallIssueDtoStatus": ".call_health_dashboard_call_issue_dto_status",
+    "CallHealthDashboardCallResponseDto": ".call_health_dashboard_call_response_dto",
+    "CallHealthDashboardCallResponseDtoAssessmentState": ".call_health_dashboard_call_response_dto_assessment_state",
+    "CallHealthDashboardClassificationCoverageDto": ".call_health_dashboard_classification_coverage_dto",
+    "CallHealthDashboardCoverageDto": ".call_health_dashboard_coverage_dto",
+    "CallHealthDashboardDiscoveryCoverageDto": ".call_health_dashboard_discovery_coverage_dto",
+    "CallHealthDashboardFacetsDto": ".call_health_dashboard_facets_dto",
+    "CallHealthDashboardFacetsDtoStatusesItem": ".call_health_dashboard_facets_dto_statuses_item",
+    "CallHealthDashboardGoalCallDto": ".call_health_dashboard_goal_call_dto",
+    "CallHealthDashboardGoalCallDtoGoalOutcome": ".call_health_dashboard_goal_call_dto_goal_outcome",
+    "CallHealthDashboardGoalCallDtoProcessingState": ".call_health_dashboard_goal_call_dto_processing_state",
+    "CallHealthDashboardGoalCallIssueDto": ".call_health_dashboard_goal_call_issue_dto",
+    "CallHealthDashboardGoalCallsResponseDto": ".call_health_dashboard_goal_calls_response_dto",
+    "CallHealthDashboardGoalDailyDto": ".call_health_dashboard_goal_daily_dto",
+    "CallHealthDashboardGoalDefinitionDto": ".call_health_dashboard_goal_definition_dto",
+    "CallHealthDashboardGoalGapsDto": ".call_health_dashboard_goal_gaps_dto",
+    "CallHealthDashboardGoalOptionDto": ".call_health_dashboard_goal_option_dto",
+    "CallHealthDashboardGoalSummaryDto": ".call_health_dashboard_goal_summary_dto",
+    "CallHealthDashboardGoalVersionSummaryDto": ".call_health_dashboard_goal_version_summary_dto",
+    "CallHealthDashboardIntakeCoverageDto": ".call_health_dashboard_intake_coverage_dto",
+    "CallHealthDashboardIntakeCoverageDtoDeliveryMode": ".call_health_dashboard_intake_coverage_dto_delivery_mode",
+    "CallHealthDashboardIntakeCoverageDtoEndToEndCoverage": ".call_health_dashboard_intake_coverage_dto_end_to_end_coverage",
+    "CallHealthDashboardIssueActivityDto": ".call_health_dashboard_issue_activity_dto",
+    "CallHealthDashboardIssueActivityDtoAction": ".call_health_dashboard_issue_activity_dto_action",
+    "CallHealthDashboardIssueActivityListResponseDto": ".call_health_dashboard_issue_activity_list_response_dto",
+    "CallHealthDashboardIssueCoverageDto": ".call_health_dashboard_issue_coverage_dto",
+    "CallHealthDashboardIssueCoverageDtoState": ".call_health_dashboard_issue_coverage_dto_state",
+    "CallHealthDashboardIssueDailyDto": ".call_health_dashboard_issue_daily_dto",
+    "CallHealthDashboardIssueDefinitionDto": ".call_health_dashboard_issue_definition_dto",
+    "CallHealthDashboardIssueDetailResponseDto": ".call_health_dashboard_issue_detail_response_dto",
+    "CallHealthDashboardIssueListResponseDto": ".call_health_dashboard_issue_list_response_dto",
+    "CallHealthDashboardIssueReferenceDto": ".call_health_dashboard_issue_reference_dto",
+    "CallHealthDashboardIssueReferenceDtoStatus": ".call_health_dashboard_issue_reference_dto_status",
+    "CallHealthDashboardIssueSummaryDto": ".call_health_dashboard_issue_summary_dto",
+    "CallHealthDashboardIssueSummaryDtoStatus": ".call_health_dashboard_issue_summary_dto_status",
+    "CallHealthDashboardIssueVersionDto": ".call_health_dashboard_issue_version_dto",
+    "CallHealthDashboardSeriesPageDto": ".call_health_dashboard_series_page_dto",
+    "CallHealthDashboardSweepCoverageDto": ".call_health_dashboard_sweep_coverage_dto",
+    "CallHealthDashboardSweepCoverageDtoState": ".call_health_dashboard_sweep_coverage_dto_state",
+    "CallHealthDashboardTriageRequestDto": ".call_health_dashboard_triage_request_dto",
+    "CallHealthDashboardTriageRequestDtoAction": ".call_health_dashboard_triage_request_dto_action",
+    "CallHealthDashboardWindowDto": ".call_health_dashboard_window_dto",
     "CallHookAssistantSpeechInterrupted": ".call_hook_assistant_speech_interrupted",
     "CallHookAssistantSpeechInterruptedDoItem": ".call_hook_assistant_speech_interrupted_do_item",
     "CallHookAssistantSpeechInterruptedDoItem_MessageAdd": ".call_hook_assistant_speech_interrupted_do_item",
@@ -6833,6 +7665,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientMessageConversationUpdatePhoneNumber_Vapi": ".client_message_conversation_update_phone_number",
     "ClientMessageConversationUpdatePhoneNumber_Vonage": ".client_message_conversation_update_phone_number",
     "ClientMessageConversationUpdateType": ".client_message_conversation_update_type",
+    "ClientMessageGuardrailEvent": ".client_message_guardrail_event",
+    "ClientMessageGuardrailEventPhoneNumber": ".client_message_guardrail_event_phone_number",
+    "ClientMessageGuardrailEventPhoneNumber_ByoPhoneNumber": ".client_message_guardrail_event_phone_number",
+    "ClientMessageGuardrailEventPhoneNumber_Telnyx": ".client_message_guardrail_event_phone_number",
+    "ClientMessageGuardrailEventPhoneNumber_Twilio": ".client_message_guardrail_event_phone_number",
+    "ClientMessageGuardrailEventPhoneNumber_Vapi": ".client_message_guardrail_event_phone_number",
+    "ClientMessageGuardrailEventPhoneNumber_Vonage": ".client_message_guardrail_event_phone_number",
+    "ClientMessageGuardrailEventType": ".client_message_guardrail_event_type",
     "ClientMessageHang": ".client_message_hang",
     "ClientMessageHangPhoneNumber": ".client_message_hang_phone_number",
     "ClientMessageHangPhoneNumber_ByoPhoneNumber": ".client_message_hang_phone_number",
@@ -7055,6 +7895,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationNodeTranscriber_Gladia": ".conversation_node_transcriber",
     "ConversationNodeTranscriber_Google": ".conversation_node_transcriber",
     "ConversationNodeTranscriber_Openai": ".conversation_node_transcriber",
+    "ConversationNodeTranscriber_Reson8": ".conversation_node_transcriber",
     "ConversationNodeTranscriber_Soniox": ".conversation_node_transcriber",
     "ConversationNodeTranscriber_Speechmatics": ".conversation_node_transcriber",
     "ConversationNodeTranscriber_Talkscriber": ".conversation_node_transcriber",
@@ -7062,6 +7903,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationNodeTranscriber_Xai": ".conversation_node_transcriber",
     "ConversationNodeVoice": ".conversation_node_voice",
     "ConversationNodeVoice_11Labs": ".conversation_node_voice",
+    "ConversationNodeVoice_AssemblyAi": ".conversation_node_voice",
     "ConversationNodeVoice_Azure": ".conversation_node_voice",
     "ConversationNodeVoice_Cartesia": ".conversation_node_voice",
     "ConversationNodeVoice_CustomVoice": ".conversation_node_voice",
@@ -7077,7 +7919,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationNodeVoice_RimeAi": ".conversation_node_voice",
     "ConversationNodeVoice_Sesame": ".conversation_node_voice",
     "ConversationNodeVoice_SmallestAi": ".conversation_node_voice",
-    "ConversationNodeVoice_Tavus": ".conversation_node_voice",
     "ConversationNodeVoice_Vapi": ".conversation_node_voice",
     "ConversationNodeVoice_Wellsaid": ".conversation_node_voice",
     "ConversationNodeVoice_Xai": ".conversation_node_voice",
@@ -7127,6 +7968,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Authorization": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Client": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_GoogleSheetsOauth2Authorization": ".create_assistant_draft_dto_credentials_item",
+    "CreateAssistantDraftDtoCredentialsItem_GoogleVertex": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_Groq": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_Hume": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_InflectionAi": ".create_assistant_draft_dto_credentials_item",
@@ -7142,6 +7984,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDraftDtoCredentialsItem_Openrouter": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_PerplexityAi": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_Playht": ".create_assistant_draft_dto_credentials_item",
+    "CreateAssistantDraftDtoCredentialsItem_Reson8": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_RimeAi": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_Runpod": ".create_assistant_draft_dto_credentials_item",
     "CreateAssistantDraftDtoCredentialsItem_S3": ".create_assistant_draft_dto_credentials_item",
@@ -7176,6 +8019,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDraftDtoModel_Openai": ".create_assistant_draft_dto_model",
     "CreateAssistantDraftDtoModel_Openrouter": ".create_assistant_draft_dto_model",
     "CreateAssistantDraftDtoModel_PerplexityAi": ".create_assistant_draft_dto_model",
+    "CreateAssistantDraftDtoModel_Phonic": ".create_assistant_draft_dto_model",
+    "CreateAssistantDraftDtoModel_RimeAi": ".create_assistant_draft_dto_model",
     "CreateAssistantDraftDtoModel_TogetherAi": ".create_assistant_draft_dto_model",
     "CreateAssistantDraftDtoModel_Vapi": ".create_assistant_draft_dto_model",
     "CreateAssistantDraftDtoModel_Xai": ".create_assistant_draft_dto_model",
@@ -7190,6 +8035,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDraftDtoTranscriber_Gladia": ".create_assistant_draft_dto_transcriber",
     "CreateAssistantDraftDtoTranscriber_Google": ".create_assistant_draft_dto_transcriber",
     "CreateAssistantDraftDtoTranscriber_Openai": ".create_assistant_draft_dto_transcriber",
+    "CreateAssistantDraftDtoTranscriber_Reson8": ".create_assistant_draft_dto_transcriber",
     "CreateAssistantDraftDtoTranscriber_Soniox": ".create_assistant_draft_dto_transcriber",
     "CreateAssistantDraftDtoTranscriber_Speechmatics": ".create_assistant_draft_dto_transcriber",
     "CreateAssistantDraftDtoTranscriber_Talkscriber": ".create_assistant_draft_dto_transcriber",
@@ -7197,6 +8043,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDraftDtoTranscriber_Xai": ".create_assistant_draft_dto_transcriber",
     "CreateAssistantDraftDtoVoice": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_11Labs": ".create_assistant_draft_dto_voice",
+    "CreateAssistantDraftDtoVoice_AssemblyAi": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_Azure": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_Cartesia": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_CustomVoice": ".create_assistant_draft_dto_voice",
@@ -7212,7 +8059,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDraftDtoVoice_RimeAi": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_Sesame": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_SmallestAi": ".create_assistant_draft_dto_voice",
-    "CreateAssistantDraftDtoVoice_Tavus": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_Vapi": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_Wellsaid": ".create_assistant_draft_dto_voice",
     "CreateAssistantDraftDtoVoice_Xai": ".create_assistant_draft_dto_voice",
@@ -7248,6 +8094,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDtoCredentialsItem_GoogleCalendarOauth2Authorization": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_GoogleCalendarOauth2Client": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_GoogleSheetsOauth2Authorization": ".create_assistant_dto_credentials_item",
+    "CreateAssistantDtoCredentialsItem_GoogleVertex": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_Groq": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_Hume": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_InflectionAi": ".create_assistant_dto_credentials_item",
@@ -7263,6 +8110,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDtoCredentialsItem_Openrouter": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_PerplexityAi": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_Playht": ".create_assistant_dto_credentials_item",
+    "CreateAssistantDtoCredentialsItem_Reson8": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_RimeAi": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_Runpod": ".create_assistant_dto_credentials_item",
     "CreateAssistantDtoCredentialsItem_S3": ".create_assistant_dto_credentials_item",
@@ -7297,6 +8145,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDtoModel_Openai": ".create_assistant_dto_model",
     "CreateAssistantDtoModel_Openrouter": ".create_assistant_dto_model",
     "CreateAssistantDtoModel_PerplexityAi": ".create_assistant_dto_model",
+    "CreateAssistantDtoModel_Phonic": ".create_assistant_dto_model",
+    "CreateAssistantDtoModel_RimeAi": ".create_assistant_dto_model",
     "CreateAssistantDtoModel_TogetherAi": ".create_assistant_dto_model",
     "CreateAssistantDtoModel_Vapi": ".create_assistant_dto_model",
     "CreateAssistantDtoModel_Xai": ".create_assistant_dto_model",
@@ -7311,6 +8161,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDtoTranscriber_Gladia": ".create_assistant_dto_transcriber",
     "CreateAssistantDtoTranscriber_Google": ".create_assistant_dto_transcriber",
     "CreateAssistantDtoTranscriber_Openai": ".create_assistant_dto_transcriber",
+    "CreateAssistantDtoTranscriber_Reson8": ".create_assistant_dto_transcriber",
     "CreateAssistantDtoTranscriber_Soniox": ".create_assistant_dto_transcriber",
     "CreateAssistantDtoTranscriber_Speechmatics": ".create_assistant_dto_transcriber",
     "CreateAssistantDtoTranscriber_Talkscriber": ".create_assistant_dto_transcriber",
@@ -7318,6 +8169,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDtoTranscriber_Xai": ".create_assistant_dto_transcriber",
     "CreateAssistantDtoVoice": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_11Labs": ".create_assistant_dto_voice",
+    "CreateAssistantDtoVoice_AssemblyAi": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_Azure": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_Cartesia": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_CustomVoice": ".create_assistant_dto_voice",
@@ -7333,7 +8185,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAssistantDtoVoice_RimeAi": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_Sesame": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_SmallestAi": ".create_assistant_dto_voice",
-    "CreateAssistantDtoVoice_Tavus": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_Vapi": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_Wellsaid": ".create_assistant_dto_voice",
     "CreateAssistantDtoVoice_Xai": ".create_assistant_dto_voice",
@@ -7479,7 +8330,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestFailed": ".create_google_sheets_row_append_tool_dto_messages_item",
     "CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestResponseDelayed": ".create_google_sheets_row_append_tool_dto_messages_item",
     "CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestStart": ".create_google_sheets_row_append_tool_dto_messages_item",
+    "CreateGoogleVertexCredentialDto": ".create_google_vertex_credential_dto",
     "CreateGroqCredentialDto": ".create_groq_credential_dto",
+    "CreateGuardrailPackDto": ".create_guardrail_pack_dto",
+    "CreateGuardrailRuleDto": ".create_guardrail_rule_dto",
+    "CreateGuardrailRuleDtoAction": ".create_guardrail_rule_dto_action",
+    "CreateGuardrailRuleDtoActionZero": ".create_guardrail_rule_dto_action_zero",
+    "CreateGuardrailRuleDtoActionZero_Fixed": ".create_guardrail_rule_dto_action_zero",
+    "CreateGuardrailRuleDtoActionZero_Redirect": ".create_guardrail_rule_dto_action_zero",
+    "CreateGuardrailRuleDtoSensitivity": ".create_guardrail_rule_dto_sensitivity",
     "CreateHandoffToolDto": ".create_handoff_tool_dto",
     "CreateHandoffToolDtoDestinationsItem": ".create_handoff_tool_dto_destinations_item",
     "CreateHandoffToolDtoDestinationsItem_Assistant": ".create_handoff_tool_dto_destinations_item",
@@ -7547,6 +8406,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateQueryToolDtoMessagesItem_RequestFailed": ".create_query_tool_dto_messages_item",
     "CreateQueryToolDtoMessagesItem_RequestResponseDelayed": ".create_query_tool_dto_messages_item",
     "CreateQueryToolDtoMessagesItem_RequestStart": ".create_query_tool_dto_messages_item",
+    "CreateReson8CredentialDto": ".create_reson_8_credential_dto",
     "CreateRimeAiCredentialDto": ".create_rime_ai_credential_dto",
     "CreateRunpodCredentialDto": ".create_runpod_credential_dto",
     "CreateS3CompatibleCredentialDto": ".create_s_3_compatible_credential_dto",
@@ -7573,6 +8433,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateSipRequestToolDtoMessagesItem_RequestResponseDelayed": ".create_sip_request_tool_dto_messages_item",
     "CreateSipRequestToolDtoMessagesItem_RequestStart": ".create_sip_request_tool_dto_messages_item",
     "CreateSipRequestToolDtoVerb": ".create_sip_request_tool_dto_verb",
+    "CreateSkillDto": ".create_skill_dto",
     "CreateSlackOAuth2AuthorizationCredentialDto": ".create_slack_o_auth_2_authorization_credential_dto",
     "CreateSlackSendMessageToolDto": ".create_slack_send_message_tool_dto",
     "CreateSlackSendMessageToolDtoMessagesItem": ".create_slack_send_message_tool_dto_messages_item",
@@ -7719,6 +8580,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVonagePhoneNumberDtoHooksItem_CallEnding": ".create_vonage_phone_number_dto_hooks_item",
     "CreateVonagePhoneNumberDtoHooksItem_CallRinging": ".create_vonage_phone_number_dto_hooks_item",
     "CreateWebCallDto": ".create_web_call_dto",
+    "CreateWebCallDtoVideoRecordingStartMode": ".create_web_call_dto_video_recording_start_mode",
     "CreateWebChatDto": ".create_web_chat_dto",
     "CreateWebChatDtoInput": ".create_web_chat_dto_input",
     "CreateWebChatDtoInputOneItem": ".create_web_chat_dto_input_one_item",
@@ -7758,6 +8620,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Authorization": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Client": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_GoogleSheetsOauth2Authorization": ".create_workflow_dto_credentials_item",
+    "CreateWorkflowDtoCredentialsItem_GoogleVertex": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_Groq": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_Hume": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_InflectionAi": ".create_workflow_dto_credentials_item",
@@ -7773,6 +8636,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateWorkflowDtoCredentialsItem_Openrouter": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_PerplexityAi": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_Playht": ".create_workflow_dto_credentials_item",
+    "CreateWorkflowDtoCredentialsItem_Reson8": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_RimeAi": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_Runpod": ".create_workflow_dto_credentials_item",
     "CreateWorkflowDtoCredentialsItem_S3": ".create_workflow_dto_credentials_item",
@@ -7810,6 +8674,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateWorkflowDtoTranscriber_Gladia": ".create_workflow_dto_transcriber",
     "CreateWorkflowDtoTranscriber_Google": ".create_workflow_dto_transcriber",
     "CreateWorkflowDtoTranscriber_Openai": ".create_workflow_dto_transcriber",
+    "CreateWorkflowDtoTranscriber_Reson8": ".create_workflow_dto_transcriber",
     "CreateWorkflowDtoTranscriber_Soniox": ".create_workflow_dto_transcriber",
     "CreateWorkflowDtoTranscriber_Speechmatics": ".create_workflow_dto_transcriber",
     "CreateWorkflowDtoTranscriber_Talkscriber": ".create_workflow_dto_transcriber",
@@ -7817,6 +8682,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateWorkflowDtoTranscriber_Xai": ".create_workflow_dto_transcriber",
     "CreateWorkflowDtoVoice": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_11Labs": ".create_workflow_dto_voice",
+    "CreateWorkflowDtoVoice_AssemblyAi": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_Azure": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_Cartesia": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_CustomVoice": ".create_workflow_dto_voice",
@@ -7832,7 +8698,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateWorkflowDtoVoice_RimeAi": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_Sesame": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_SmallestAi": ".create_workflow_dto_voice",
-    "CreateWorkflowDtoVoice_Tavus": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_Vapi": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_Wellsaid": ".create_workflow_dto_voice",
     "CreateWorkflowDtoVoice_Xai": ".create_workflow_dto_voice",
@@ -7974,11 +8839,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ElevenLabsPronunciationDictionaryLocator": ".eleven_labs_pronunciation_dictionary_locator",
     "ElevenLabsPronunciationDictionaryPermissionOnResource": ".eleven_labs_pronunciation_dictionary_permission_on_resource",
     "ElevenLabsTranscriber": ".eleven_labs_transcriber",
+    "ElevenLabsTranscriberCommitStrategy": ".eleven_labs_transcriber_commit_strategy",
     "ElevenLabsTranscriberLanguage": ".eleven_labs_transcriber_language",
+    "ElevenLabsTranscriberLanguagesItem": ".eleven_labs_transcriber_languages_item",
     "ElevenLabsTranscriberModel": ".eleven_labs_transcriber_model",
     "ElevenLabsVoice": ".eleven_labs_voice",
-    "ElevenLabsVoiceId": ".eleven_labs_voice_id",
-    "ElevenLabsVoiceIdEnum": ".eleven_labs_voice_id_enum",
     "ElevenLabsVoiceModel": ".eleven_labs_voice_model",
     "EmailCredential": ".email_credential",
     "EmailCredentialProvider": ".email_credential_provider",
@@ -7994,6 +8859,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Eval": ".eval",
     "EvalAnthropicModel": ".eval_anthropic_model",
     "EvalAnthropicModelModel": ".eval_anthropic_model_model",
+    "EvalAnthropicModelReasoningEffort": ".eval_anthropic_model_reasoning_effort",
     "EvalCustomModel": ".eval_custom_model",
     "EvalGoogleModel": ".eval_google_model",
     "EvalGoogleModelModel": ".eval_google_model_model",
@@ -8029,6 +8895,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EvalUserEditableType": ".eval_user_editable_type",
     "EvaluationPlanItem": ".evaluation_plan_item",
     "EvaluationPlanItemComparator": ".evaluation_plan_item_comparator",
+    "EvaluationPlanItemMetric": ".evaluation_plan_item_metric",
     "EvaluationPlanItemValue": ".evaluation_plan_item_value",
     "EventsTableBooleanCondition": ".events_table_boolean_condition",
     "EventsTableBooleanConditionOperator": ".events_table_boolean_condition_operator",
@@ -8047,12 +8914,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExportSessionDtoFormat": ".export_session_dto_format",
     "ExportSessionDtoSortBy": ".export_session_dto_sort_by",
     "ExportSessionDtoSortOrder": ".export_session_dto_sort_order",
-    "FailedEdgeCondition": ".failed_edge_condition",
     "FallbackAssemblyAiTranscriber": ".fallback_assembly_ai_transcriber",
     "FallbackAssemblyAiTranscriberLanguage": ".fallback_assembly_ai_transcriber_language",
     "FallbackAssemblyAiTranscriberLanguageCodesItem": ".fallback_assembly_ai_transcriber_language_codes_item",
     "FallbackAssemblyAiTranscriberMode": ".fallback_assembly_ai_transcriber_mode",
     "FallbackAssemblyAiTranscriberSpeechModel": ".fallback_assembly_ai_transcriber_speech_model",
+    "FallbackAssemblyAiVoice": ".fallback_assembly_ai_voice",
+    "FallbackAssemblyAiVoiceLanguage": ".fallback_assembly_ai_voice_language",
+    "FallbackAssemblyAiVoiceModel": ".fallback_assembly_ai_voice_model",
     "FallbackAzureSpeechTranscriber": ".fallback_azure_speech_transcriber",
     "FallbackAzureSpeechTranscriberLanguage": ".fallback_azure_speech_transcriber_language",
     "FallbackAzureSpeechTranscriberSegmentationStrategy": ".fallback_azure_speech_transcriber_segmentation_strategy",
@@ -8068,18 +8937,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackCustomTranscriber": ".fallback_custom_transcriber",
     "FallbackCustomVoice": ".fallback_custom_voice",
     "FallbackDeepgramTranscriber": ".fallback_deepgram_transcriber",
-    "FallbackDeepgramTranscriberLanguage": ".fallback_deepgram_transcriber_language",
-    "FallbackDeepgramTranscriberModel": ".fallback_deepgram_transcriber_model",
     "FallbackDeepgramTranscriberRedactionItem": ".fallback_deepgram_transcriber_redaction_item",
     "FallbackDeepgramVoice": ".fallback_deepgram_voice",
     "FallbackDeepgramVoiceId": ".fallback_deepgram_voice_id",
     "FallbackDeepgramVoiceModel": ".fallback_deepgram_voice_model",
     "FallbackElevenLabsTranscriber": ".fallback_eleven_labs_transcriber",
+    "FallbackElevenLabsTranscriberCommitStrategy": ".fallback_eleven_labs_transcriber_commit_strategy",
     "FallbackElevenLabsTranscriberLanguage": ".fallback_eleven_labs_transcriber_language",
+    "FallbackElevenLabsTranscriberLanguagesItem": ".fallback_eleven_labs_transcriber_languages_item",
     "FallbackElevenLabsTranscriberModel": ".fallback_eleven_labs_transcriber_model",
     "FallbackElevenLabsVoice": ".fallback_eleven_labs_voice",
-    "FallbackElevenLabsVoiceId": ".fallback_eleven_labs_voice_id",
-    "FallbackElevenLabsVoiceIdEnum": ".fallback_eleven_labs_voice_id_enum",
     "FallbackElevenLabsVoiceModel": ".fallback_eleven_labs_voice_model",
     "FallbackGladiaTranscriber": ".fallback_gladia_transcriber",
     "FallbackGladiaTranscriberLanguage": ".fallback_gladia_transcriber_language",
@@ -8096,9 +8963,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackInworldVoiceLanguageCode": ".fallback_inworld_voice_language_code",
     "FallbackInworldVoiceModel": ".fallback_inworld_voice_model",
     "FallbackInworldVoiceVoiceId": ".fallback_inworld_voice_voice_id",
+    "FallbackInworldVoiceVoiceIdZero": ".fallback_inworld_voice_voice_id_zero",
     "FallbackLmntVoice": ".fallback_lmnt_voice",
-    "FallbackLmntVoiceId": ".fallback_lmnt_voice_id",
-    "FallbackLmntVoiceIdEnum": ".fallback_lmnt_voice_id_enum",
     "FallbackLmntVoiceLanguage": ".fallback_lmnt_voice_language",
     "FallbackMicrosoftVoice": ".fallback_microsoft_voice",
     "FallbackMicrosoftVoiceRole": ".fallback_microsoft_voice_role",
@@ -8110,7 +8976,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackMinimaxVoiceProvider": ".fallback_minimax_voice_provider",
     "FallbackMinimaxVoiceRegion": ".fallback_minimax_voice_region",
     "FallbackMinimaxVoiceSubtitleType": ".fallback_minimax_voice_subtitle_type",
-    "FallbackNeetsVoice": ".fallback_neets_voice",
     "FallbackNeuphonicVoice": ".fallback_neuphonic_voice",
     "FallbackNeuphonicVoiceModel": ".fallback_neuphonic_voice_model",
     "FallbackOpenAiTranscriber": ".fallback_open_ai_transcriber",
@@ -8123,6 +8988,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackPlan": ".fallback_plan",
     "FallbackPlanVoicesItem": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_11Labs": ".fallback_plan_voices_item",
+    "FallbackPlanVoicesItem_AssemblyAi": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_Azure": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_Cartesia": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_CustomVoice": ".fallback_plan_voices_item",
@@ -8137,26 +9003,24 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackPlanVoicesItem_RimeAi": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_Sesame": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_SmallestAi": ".fallback_plan_voices_item",
-    "FallbackPlanVoicesItem_Tavus": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_Vapi": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_Wellsaid": ".fallback_plan_voices_item",
     "FallbackPlanVoicesItem_Xai": ".fallback_plan_voices_item",
     "FallbackPlayHtVoice": ".fallback_play_ht_voice",
     "FallbackPlayHtVoiceEmotion": ".fallback_play_ht_voice_emotion",
-    "FallbackPlayHtVoiceId": ".fallback_play_ht_voice_id",
-    "FallbackPlayHtVoiceIdEnum": ".fallback_play_ht_voice_id_enum",
     "FallbackPlayHtVoiceLanguage": ".fallback_play_ht_voice_language",
     "FallbackPlayHtVoiceModel": ".fallback_play_ht_voice_model",
+    "FallbackReson8Transcriber": ".fallback_reson_8_transcriber",
+    "FallbackReson8TranscriberFillerMode": ".fallback_reson_8_transcriber_filler_mode",
+    "FallbackReson8TranscriberModel": ".fallback_reson_8_transcriber_model",
     "FallbackRimeAiVoice": ".fallback_rime_ai_voice",
-    "FallbackRimeAiVoiceId": ".fallback_rime_ai_voice_id",
-    "FallbackRimeAiVoiceIdEnum": ".fallback_rime_ai_voice_id_enum",
     "FallbackRimeAiVoiceLanguage": ".fallback_rime_ai_voice_language",
     "FallbackRimeAiVoiceModel": ".fallback_rime_ai_voice_model",
     "FallbackSesameVoice": ".fallback_sesame_voice",
     "FallbackSesameVoiceModel": ".fallback_sesame_voice_model",
+    "FallbackSesameVoiceVoiceId": ".fallback_sesame_voice_voice_id",
+    "FallbackSesameVoiceVoiceIdZero": ".fallback_sesame_voice_voice_id_zero",
     "FallbackSmallestAiVoice": ".fallback_smallest_ai_voice",
-    "FallbackSmallestAiVoiceId": ".fallback_smallest_ai_voice_id",
-    "FallbackSmallestAiVoiceIdEnum": ".fallback_smallest_ai_voice_id_enum",
     "FallbackSmallestAiVoiceModel": ".fallback_smallest_ai_voice_model",
     "FallbackSonioxTranscriber": ".fallback_soniox_transcriber",
     "FallbackSonioxTranscriberLanguage": ".fallback_soniox_transcriber_language",
@@ -8172,8 +9036,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackTalkscriberTranscriberLanguage": ".fallback_talkscriber_transcriber_language",
     "FallbackTalkscriberTranscriberModel": ".fallback_talkscriber_transcriber_model",
     "FallbackTavusVoice": ".fallback_tavus_voice",
-    "FallbackTavusVoiceVoiceId": ".fallback_tavus_voice_voice_id",
-    "FallbackTavusVoiceVoiceIdZero": ".fallback_tavus_voice_voice_id_zero",
     "FallbackTranscriberPlan": ".fallback_transcriber_plan",
     "FallbackTranscriberPlanTranscribersItem": ".fallback_transcriber_plan_transcribers_item",
     "FallbackTranscriberPlanTranscribersItem_11Labs": ".fallback_transcriber_plan_transcribers_item",
@@ -8185,6 +9047,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackTranscriberPlanTranscribersItem_Gladia": ".fallback_transcriber_plan_transcribers_item",
     "FallbackTranscriberPlanTranscribersItem_Google": ".fallback_transcriber_plan_transcribers_item",
     "FallbackTranscriberPlanTranscribersItem_Openai": ".fallback_transcriber_plan_transcribers_item",
+    "FallbackTranscriberPlanTranscribersItem_Reson8": ".fallback_transcriber_plan_transcribers_item",
     "FallbackTranscriberPlanTranscribersItem_Soniox": ".fallback_transcriber_plan_transcribers_item",
     "FallbackTranscriberPlanTranscribersItem_Speechmatics": ".fallback_transcriber_plan_transcribers_item",
     "FallbackTranscriberPlanTranscribersItem_Talkscriber": ".fallback_transcriber_plan_transcribers_item",
@@ -8192,6 +9055,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackVapiVoice": ".fallback_vapi_voice",
     "FallbackVapiVoiceLanguage": ".fallback_vapi_voice_language",
     "FallbackVapiVoiceVersion": ".fallback_vapi_voice_version",
+    "FallbackVapiVoiceVoiceId": ".fallback_vapi_voice_voice_id",
+    "FallbackVapiVoiceVoiceIdZero": ".fallback_vapi_voice_voice_id_zero",
     "FallbackWellSaidVoice": ".fallback_well_said_voice",
     "FallbackWellSaidVoiceModel": ".fallback_well_said_voice_model",
     "FallbackXaiTranscriber": ".fallback_xai_transcriber",
@@ -8200,6 +9065,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FallbackXaiVoice": ".fallback_xai_voice",
     "FallbackXaiVoiceLanguage": ".fallback_xai_voice_language",
     "FallbackXaiVoiceVoiceId": ".fallback_xai_voice_voice_id",
+    "FallbackXaiVoiceVoiceIdZero": ".fallback_xai_voice_voice_id_zero",
     "File": ".file",
     "FileObject": ".file_object",
     "FilePaginatedResponse": ".file_paginated_response",
@@ -8229,7 +9095,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormatPlanReplacementsItem_Regex": ".format_plan_replacements_item",
     "FourierDenoisingPlan": ".fourier_denoising_plan",
     "FunctionCall": ".function_call",
-    "FunctionCallAssistantHookAction": ".function_call_assistant_hook_action",
     "FunctionCallHookAction": ".function_call_hook_action",
     "FunctionCallHookActionMessagesItem": ".function_call_hook_action_messages_item",
     "FunctionCallHookActionMessagesItem_RequestComplete": ".function_call_hook_action_messages_item",
@@ -8257,6 +9122,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GeminiMultimodalLivePrebuiltVoiceConfigVoiceName": ".gemini_multimodal_live_prebuilt_voice_config_voice_name",
     "GeminiMultimodalLiveSpeechConfig": ".gemini_multimodal_live_speech_config",
     "GeminiMultimodalLiveVoiceConfig": ".gemini_multimodal_live_voice_config",
+    "GenerateScenariosDto": ".generate_scenarios_dto",
     "GenerateScenariosResponse": ".generate_scenarios_response",
     "GeneratedScenario": ".generated_scenario",
     "GeneratedScenarioCategory": ".generated_scenario_category",
@@ -8276,6 +9142,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetTrafficAllocationLatestDto": ".get_traffic_allocation_latest_dto",
     "GetTrafficAllocationPaginatedDto": ".get_traffic_allocation_paginated_dto",
     "GetTrafficAllocationPaginatedDtoSortOrder": ".get_traffic_allocation_paginated_dto_sort_order",
+    "GetTrafficTabMetricsDto": ".get_traffic_tab_metrics_dto",
+    "GetTrafficTabMetricsDtoBucket": ".get_traffic_tab_metrics_dto_bucket",
     "GhlTool": ".ghl_tool",
     "GhlToolMessagesItem": ".ghl_tool_messages_item",
     "GhlToolMessagesItem_RequestComplete": ".ghl_tool_messages_item",
@@ -8362,6 +9230,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GoHighLevelCredentialProvider": ".go_high_level_credential_provider",
     "GoHighLevelMcpCredential": ".go_high_level_mcp_credential",
     "GoHighLevelMcpCredentialProvider": ".go_high_level_mcp_credential_provider",
+    "GoalEvaluationCurrentBatchRequestDto": ".goal_evaluation_current_batch_request_dto",
+    "GoalEvaluationCurrentBatchResponseDto": ".goal_evaluation_current_batch_response_dto",
+    "GoalEvaluationCurrentCallRequestDto": ".goal_evaluation_current_call_request_dto",
+    "GoalEvaluationCurrentCallResponseDto": ".goal_evaluation_current_call_response_dto",
+    "GoalEvaluationCurrentDto": ".goal_evaluation_current_dto",
+    "GoalEvaluationCurrentDtoGoalOutcome": ".goal_evaluation_current_dto_goal_outcome",
+    "GoalEvaluationCurrentDtoProcessingState": ".goal_evaluation_current_dto_processing_state",
     "GoogleCalendarCheckAvailabilityTool": ".google_calendar_check_availability_tool",
     "GoogleCalendarCheckAvailabilityToolMessagesItem": ".google_calendar_check_availability_tool_messages_item",
     "GoogleCalendarCheckAvailabilityToolMessagesItem_RequestComplete": ".google_calendar_check_availability_tool_messages_item",
@@ -8433,9 +9308,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GoogleTranscriber": ".google_transcriber",
     "GoogleTranscriberLanguage": ".google_transcriber_language",
     "GoogleTranscriberModel": ".google_transcriber_model",
+    "GoogleVertexCredential": ".google_vertex_credential",
+    "GoogleVertexCredentialProvider": ".google_vertex_credential_provider",
     "GoogleVoicemailDetectionPlan": ".google_voicemail_detection_plan",
     "GoogleVoicemailDetectionPlanProvider": ".google_voicemail_detection_plan_provider",
     "GoogleVoicemailDetectionPlanType": ".google_voicemail_detection_plan_type",
+    "GptLiveHandoffLatency": ".gpt_live_handoff_latency",
+    "GptLiveHandoffLatencyOutcome": ".gpt_live_handoff_latency_outcome",
+    "GptLiveLatencyMetrics": ".gpt_live_latency_metrics",
+    "GptLiveReasonerStepLatency": ".gpt_live_reasoner_step_latency",
+    "GptLiveReasonerStepLatencyOutcome": ".gpt_live_reasoner_step_latency_outcome",
+    "GptLiveToolLatency": ".gpt_live_tool_latency",
+    "GptLiveToolLatencyOutcome": ".gpt_live_tool_latency_outcome",
+    "GptLiveTurnLatency": ".gpt_live_turn_latency",
     "GroqCredential": ".groq_credential",
     "GroqCredentialProvider": ".groq_credential_provider",
     "GroqModel": ".groq_model",
@@ -8470,6 +9355,37 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GroupConditionConditionsItem_Liquid": ".group_condition_conditions_item",
     "GroupConditionConditionsItem_Regex": ".group_condition_conditions_item",
     "GroupConditionOperator": ".group_condition_operator",
+    "GuardrailAuthoring": ".guardrail_authoring",
+    "GuardrailAuthoringMode": ".guardrail_authoring_mode",
+    "GuardrailEscalateAction": ".guardrail_escalate_action",
+    "GuardrailEscalateActionType": ".guardrail_escalate_action_type",
+    "GuardrailFixedResponseAction": ".guardrail_fixed_response_action",
+    "GuardrailFixedResponseActionType": ".guardrail_fixed_response_action_type",
+    "GuardrailPack": ".guardrail_pack",
+    "GuardrailPackConflictResponseDto": ".guardrail_pack_conflict_response_dto",
+    "GuardrailPackConflictResponseDtoError": ".guardrail_pack_conflict_response_dto_error",
+    "GuardrailPackImpact": ".guardrail_pack_impact",
+    "GuardrailPackSnapshot": ".guardrail_pack_snapshot",
+    "GuardrailPacksPage": ".guardrail_packs_page",
+    "GuardrailRedirectAction": ".guardrail_redirect_action",
+    "GuardrailRedirectActionType": ".guardrail_redirect_action_type",
+    "GuardrailRule": ".guardrail_rule",
+    "GuardrailRuleAction": ".guardrail_rule_action",
+    "GuardrailRuleActionZero": ".guardrail_rule_action_zero",
+    "GuardrailRuleActionZero_Fixed": ".guardrail_rule_action_zero",
+    "GuardrailRuleActionZero_Redirect": ".guardrail_rule_action_zero",
+    "GuardrailRuleConflictResponseDto": ".guardrail_rule_conflict_response_dto",
+    "GuardrailRuleConflictResponseDtoError": ".guardrail_rule_conflict_response_dto_error",
+    "GuardrailRuleImpact": ".guardrail_rule_impact",
+    "GuardrailRuleSensitivity": ".guardrail_rule_sensitivity",
+    "GuardrailRuleSnapshot": ".guardrail_rule_snapshot",
+    "GuardrailRuleSnapshotAction": ".guardrail_rule_snapshot_action",
+    "GuardrailRuleSnapshotActionZero": ".guardrail_rule_snapshot_action_zero",
+    "GuardrailRuleSnapshotActionZero_Fixed": ".guardrail_rule_snapshot_action_zero",
+    "GuardrailRuleSnapshotActionZero_Redirect": ".guardrail_rule_snapshot_action_zero",
+    "GuardrailRuleSnapshotSensitivity": ".guardrail_rule_snapshot_sensitivity",
+    "GuardrailRuleUsage": ".guardrail_rule_usage",
+    "GuardrailRulesPage": ".guardrail_rules_page",
     "HandoffDestinationAssistant": ".handoff_destination_assistant",
     "HandoffDestinationAssistantContextEngineeringPlan": ".handoff_destination_assistant_context_engineering_plan",
     "HandoffDestinationAssistantContextEngineeringPlan_All": ".handoff_destination_assistant_context_engineering_plan",
@@ -8567,6 +9483,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "InworldVoiceLanguageCode": ".inworld_voice_language_code",
     "InworldVoiceModel": ".inworld_voice_model",
     "InworldVoiceVoiceId": ".inworld_voice_voice_id",
+    "InworldVoiceVoiceIdZero": ".inworld_voice_voice_id_zero",
     "JsonQueryOnCallTableWithNumberTypeColumn": ".json_query_on_call_table_with_number_type_column",
     "JsonQueryOnCallTableWithNumberTypeColumnColumn": ".json_query_on_call_table_with_number_type_column_column",
     "JsonQueryOnCallTableWithNumberTypeColumnFiltersItem": ".json_query_on_call_table_with_number_type_column_filters_item",
@@ -8609,14 +9526,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "KnowledgeBaseToolMessagesItem_RequestFailed": ".knowledge_base_tool_messages_item",
     "KnowledgeBaseToolMessagesItem_RequestResponseDelayed": ".knowledge_base_tool_messages_item",
     "KnowledgeBaseToolMessagesItem_RequestStart": ".knowledge_base_tool_messages_item",
-    "KnowledgeBaseV2": ".knowledge_base_v_2",
-    "KnowledgeBaseV2File": ".knowledge_base_v_2_file",
-    "KnowledgeBaseV2FileStatus": ".knowledge_base_v_2_file_status",
-    "KnowledgeBaseV2WithFiles": ".knowledge_base_v_2_with_files",
     "LangfuseCredential": ".langfuse_credential",
     "LangfuseCredentialProvider": ".langfuse_credential_provider",
     "LangfuseObservabilityPlan": ".langfuse_observability_plan",
     "LangfuseObservabilityPlanProvider": ".langfuse_observability_plan_provider",
+    "LangfuseServerProbeDto": ".langfuse_server_probe_dto",
+    "LangfuseServerProbeResponse": ".langfuse_server_probe_response",
     "LatencyEvaluationResult": ".latency_evaluation_result",
     "LatencyEvaluationResultAggregation": ".latency_evaluation_result_aggregation",
     "LatencyEvaluationResultMetric": ".latency_evaluation_result_metric",
@@ -8640,10 +9555,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LmntCredential": ".lmnt_credential",
     "LmntCredentialProvider": ".lmnt_credential_provider",
     "LmntVoice": ".lmnt_voice",
-    "LmntVoiceId": ".lmnt_voice_id",
-    "LmntVoiceIdEnum": ".lmnt_voice_id_enum",
     "LmntVoiceLanguage": ".lmnt_voice_language",
-    "LogicEdgeCondition": ".logic_edge_condition",
     "MakeCredential": ".make_credential",
     "MakeCredentialProvider": ".make_credential_provider",
     "MakeTool": ".make_tool",
@@ -8720,13 +9632,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MistralCredential": ".mistral_credential",
     "MistralCredentialProvider": ".mistral_credential_provider",
     "ModelCost": ".model_cost",
+    "ModelCostServiceTierBreakdown": ".model_cost_service_tier_breakdown",
     "ModelDeprecationNotice": ".model_deprecation_notice",
     "ModelDeprecationNoticeReplacementStatus": ".model_deprecation_notice_replacement_status",
     "Monitor": ".monitor",
     "MonitorPlan": ".monitor_plan",
     "MonitorResult": ".monitor_result",
     "Mono": ".mono",
-    "NeetsVoice": ".neets_voice",
     "NeuphonicCredential": ".neuphonic_credential",
     "NeuphonicCredentialProvider": ".neuphonic_credential_provider",
     "NeuphonicVoice": ".neuphonic_voice",
@@ -8900,6 +9812,32 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PhoneNumberPaginatedResponseResultsItem_Twilio": ".phone_number_paginated_response_results_item",
     "PhoneNumberPaginatedResponseResultsItem_Vapi": ".phone_number_paginated_response_results_item",
     "PhoneNumberPaginatedResponseResultsItem_Vonage": ".phone_number_paginated_response_results_item",
+    "PhonicModel": ".phonic_model",
+    "PhonicModelModel": ".phonic_model_model",
+    "PhonicModelToolsItem": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_ApiRequest": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Bash": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Code": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Computer": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Dtmf": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_EndCall": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Function": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GohighlevelCalendarAvailabilityCheck": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GohighlevelCalendarEventCreate": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GohighlevelContactCreate": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GohighlevelContactGet": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GoogleCalendarAvailabilityCheck": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GoogleCalendarEventCreate": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_GoogleSheetsRowAppend": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Handoff": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Mcp": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Query": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_SipRequest": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_SlackMessageSend": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Sms": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_TextEditor": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_TransferCall": ".phonic_model_tools_item",
+    "PhonicModelToolsItem_Voicemail": ".phonic_model_tools_item",
     "PieInsight": ".pie_insight",
     "PieInsightFromCallTable": ".pie_insight_from_call_table",
     "PieInsightFromCallTableGroupBy": ".pie_insight_from_call_table_group_by",
@@ -8911,12 +9849,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlayHtCredentialProvider": ".play_ht_credential_provider",
     "PlayHtVoice": ".play_ht_voice",
     "PlayHtVoiceEmotion": ".play_ht_voice_emotion",
-    "PlayHtVoiceId": ".play_ht_voice_id",
-    "PlayHtVoiceIdEnum": ".play_ht_voice_id_enum",
     "PlayHtVoiceLanguage": ".play_ht_voice_language",
     "PlayHtVoiceModel": ".play_ht_voice_model",
     "PromptInjectionSecurityFilter": ".prompt_injection_security_filter",
     "PromptInjectionSecurityFilterType": ".prompt_injection_security_filter_type",
+    "ProviderFailedDetails": ".provider_failed_details",
+    "ProviderFailedDetailsReason": ".provider_failed_details_reason",
+    "ProviderFailedFallback": ".provider_failed_fallback",
+    "ProviderFailedFallbackSource": ".provider_failed_fallback_source",
     "ProviderResource": ".provider_resource",
     "ProviderResourcePaginatedResponse": ".provider_resource_paginated_response",
     "ProviderResourceProvider": ".provider_resource_provider",
@@ -8940,6 +9880,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecordingConsentPlanStayOnLineFirstMessageMode": ".recording_consent_plan_stay_on_line_first_message_mode",
     "RecordingConsentPlanStayOnLineVoice": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_11Labs": ".recording_consent_plan_stay_on_line_voice",
+    "RecordingConsentPlanStayOnLineVoice_AssemblyAi": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_Azure": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_Cartesia": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_CustomVoice": ".recording_consent_plan_stay_on_line_voice",
@@ -8955,7 +9896,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecordingConsentPlanStayOnLineVoice_RimeAi": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_Sesame": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_SmallestAi": ".recording_consent_plan_stay_on_line_voice",
-    "RecordingConsentPlanStayOnLineVoice_Tavus": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_Vapi": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_Wellsaid": ".recording_consent_plan_stay_on_line_voice",
     "RecordingConsentPlanStayOnLineVoice_Xai": ".recording_consent_plan_stay_on_line_voice",
@@ -8963,6 +9903,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecordingConsentPlanVerbalFirstMessageMode": ".recording_consent_plan_verbal_first_message_mode",
     "RecordingConsentPlanVerbalVoice": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_11Labs": ".recording_consent_plan_verbal_voice",
+    "RecordingConsentPlanVerbalVoice_AssemblyAi": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_Azure": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_Cartesia": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_CustomVoice": ".recording_consent_plan_verbal_voice",
@@ -8978,7 +9919,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecordingConsentPlanVerbalVoice_RimeAi": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_Sesame": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_SmallestAi": ".recording_consent_plan_verbal_voice",
-    "RecordingConsentPlanVerbalVoice_Tavus": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_Vapi": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_Wellsaid": ".recording_consent_plan_verbal_voice",
     "RecordingConsentPlanVerbalVoice_Xai": ".recording_consent_plan_verbal_voice",
@@ -9006,6 +9946,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RelayTargetOptions": ".relay_target_options",
     "RelayTargetOptionsType": ".relay_target_options_type",
     "RelayTargetSquad": ".relay_target_squad",
+    "Reson8Credential": ".reson_8_credential",
+    "Reson8CredentialProvider": ".reson_8_credential_provider",
+    "Reson8Transcriber": ".reson_8_transcriber",
+    "Reson8TranscriberFillerMode": ".reson_8_transcriber_filler_mode",
+    "Reson8TranscriberModel": ".reson_8_transcriber_model",
     "ResponseCompletedEvent": ".response_completed_event",
     "ResponseCompletedEventType": ".response_completed_event_type",
     "ResponseErrorEvent": ".response_error_event",
@@ -9026,9 +9971,33 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RevokeInvitationResponseDto": ".revoke_invitation_response_dto",
     "RimeAiCredential": ".rime_ai_credential",
     "RimeAiCredentialProvider": ".rime_ai_credential_provider",
+    "RimeAiModel": ".rime_ai_model",
+    "RimeAiModelModel": ".rime_ai_model_model",
+    "RimeAiModelToolsItem": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_ApiRequest": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Bash": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Code": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Computer": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Dtmf": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_EndCall": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Function": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GohighlevelCalendarAvailabilityCheck": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GohighlevelCalendarEventCreate": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GohighlevelContactCreate": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GohighlevelContactGet": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GoogleCalendarAvailabilityCheck": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GoogleCalendarEventCreate": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_GoogleSheetsRowAppend": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Handoff": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Mcp": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Query": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_SipRequest": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_SlackMessageSend": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Sms": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_TextEditor": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_TransferCall": ".rime_ai_model_tools_item",
+    "RimeAiModelToolsItem_Voicemail": ".rime_ai_model_tools_item",
     "RimeAiVoice": ".rime_ai_voice",
-    "RimeAiVoiceId": ".rime_ai_voice_id",
-    "RimeAiVoiceIdEnum": ".rime_ai_voice_id_enum",
     "RimeAiVoiceLanguage": ".rime_ai_voice_language",
     "RimeAiVoiceModel": ".rime_ai_voice_model",
     "RunpodCredential": ".runpod_credential",
@@ -9038,13 +10007,18 @@ _dynamic_imports: typing.Dict[str, str] = {
     "S3CompatibleStorageCredentialProvider": ".s_3_compatible_storage_credential_provider",
     "S3Credential": ".s_3_credential",
     "S3CredentialProvider": ".s_3_credential_provider",
-    "SayAssistantHookAction": ".say_assistant_hook_action",
+    "SaveGuardrailPackDto": ".save_guardrail_pack_dto",
+    "SaveGuardrailRuleDto": ".save_guardrail_rule_dto",
+    "SaveGuardrailRuleDtoAction": ".save_guardrail_rule_dto_action",
+    "SaveGuardrailRuleDtoActionZero": ".save_guardrail_rule_dto_action_zero",
+    "SaveGuardrailRuleDtoActionZero_Fixed": ".save_guardrail_rule_dto_action_zero",
+    "SaveGuardrailRuleDtoActionZero_Redirect": ".save_guardrail_rule_dto_action_zero",
+    "SaveGuardrailRuleDtoSensitivity": ".save_guardrail_rule_dto_sensitivity",
     "SayHookAction": ".say_hook_action",
     "SayHookActionExact": ".say_hook_action_exact",
     "SayHookActionPrompt": ".say_hook_action_prompt",
     "SayHookActionPromptOneItem": ".say_hook_action_prompt_one_item",
     "SayPhoneNumberHookAction": ".say_phone_number_hook_action",
-    "SbcConfiguration": ".sbc_configuration",
     "Scenario": ".scenario",
     "ScenarioHooksItem": ".scenario_hooks_item",
     "ScenarioHooksItem_SimulationRunEnded": ".scenario_hooks_item",
@@ -9223,6 +10197,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ServerMessagePhoneCallControlPhoneNumber_Vonage": ".server_message_phone_call_control_phone_number",
     "ServerMessagePhoneCallControlRequest": ".server_message_phone_call_control_request",
     "ServerMessagePhoneCallControlType": ".server_message_phone_call_control_type",
+    "ServerMessageProviderFailed": ".server_message_provider_failed",
+    "ServerMessageProviderFailedComponent": ".server_message_provider_failed_component",
+    "ServerMessageProviderFailedPhoneNumber": ".server_message_provider_failed_phone_number",
+    "ServerMessageProviderFailedPhoneNumber_ByoPhoneNumber": ".server_message_provider_failed_phone_number",
+    "ServerMessageProviderFailedPhoneNumber_Telnyx": ".server_message_provider_failed_phone_number",
+    "ServerMessageProviderFailedPhoneNumber_Twilio": ".server_message_provider_failed_phone_number",
+    "ServerMessageProviderFailedPhoneNumber_Vapi": ".server_message_provider_failed_phone_number",
+    "ServerMessageProviderFailedPhoneNumber_Vonage": ".server_message_provider_failed_phone_number",
+    "ServerMessageProviderFailedType": ".server_message_provider_failed_type",
     "ServerMessageResponse": ".server_message_response",
     "ServerMessageResponseAssistantRequest": ".server_message_response_assistant_request",
     "ServerMessageResponseAssistantRequestDestination": ".server_message_response_assistant_request_destination",
@@ -9364,8 +10347,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ServerMessageVoiceRequestPhoneNumber_Vapi": ".server_message_voice_request_phone_number",
     "ServerMessageVoiceRequestPhoneNumber_Vonage": ".server_message_voice_request_phone_number",
     "ServerMessageVoiceRequestType": ".server_message_voice_request_type",
+    "ServiceUnavailableErrorBody": ".service_unavailable_error_body",
+    "ServiceUnavailableErrorBodyError": ".service_unavailable_error_body_error",
     "SesameVoice": ".sesame_voice",
     "SesameVoiceModel": ".sesame_voice_model",
+    "SesameVoiceVoiceId": ".sesame_voice_voice_id",
+    "SesameVoiceVoiceIdZero": ".sesame_voice_voice_id_zero",
     "Session": ".session",
     "SessionCost": ".session_cost",
     "SessionCostsItem": ".session_costs_item",
@@ -9384,6 +10371,22 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SimulationHookInclude": ".simulation_hook_include",
     "SimulationHookWebhookAction": ".simulation_hook_webhook_action",
     "SimulationHookWebhookActionType": ".simulation_hook_webhook_action_type",
+    "SimulationOnboardingCoverageGapDto": ".simulation_onboarding_coverage_gap_dto",
+    "SimulationOnboardingCoverageGapDtoReason": ".simulation_onboarding_coverage_gap_dto_reason",
+    "SimulationOnboardingErrorDto": ".simulation_onboarding_error_dto",
+    "SimulationOnboardingErrorDtoCode": ".simulation_onboarding_error_dto_code",
+    "SimulationOnboardingOpenQuestionDto": ".simulation_onboarding_open_question_dto",
+    "SimulationOnboardingRequirementDto": ".simulation_onboarding_requirement_dto",
+    "SimulationOnboardingRequirementDtoTag": ".simulation_onboarding_requirement_dto_tag",
+    "SimulationOnboardingRequirementsDraftDto": ".simulation_onboarding_requirements_draft_dto",
+    "SimulationOnboardingSuiteCoverageDto": ".simulation_onboarding_suite_coverage_dto",
+    "SimulationOnboardingSuiteDocsDto": ".simulation_onboarding_suite_docs_dto",
+    "SimulationOnboardingSuiteEditDto": ".simulation_onboarding_suite_edit_dto",
+    "SimulationOnboardingSuiteRefDto": ".simulation_onboarding_suite_ref_dto",
+    "SimulationOnboardingSuiteSimulationDto": ".simulation_onboarding_suite_simulation_dto",
+    "SimulationOnboardingSuiteViewDto": ".simulation_onboarding_suite_view_dto",
+    "SimulationOnboardingToolGapDto": ".simulation_onboarding_tool_gap_dto",
+    "SimulationOnboardingToolGapDtoReason": ".simulation_onboarding_tool_gap_dto_reason",
     "SimulationRun": ".simulation_run",
     "SimulationRunConfiguration": ".simulation_run_configuration",
     "SimulationRunItem": ".simulation_run_item",
@@ -9397,7 +10400,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SimulationRunItemImprovements": ".simulation_run_item_improvements",
     "SimulationRunItemMetadata": ".simulation_run_item_metadata",
     "SimulationRunItemResults": ".simulation_run_item_results",
+    "SimulationRunItemResultsSkippedStructuredOutputsValue": ".simulation_run_item_results_skipped_structured_outputs_value",
+    "SimulationRunItemResultsSkippedStructuredOutputsValueReason": ".simulation_run_item_results_skipped_structured_outputs_value_reason",
+    "SimulationRunItemResultsStructuredOutputsValue": ".simulation_run_item_results_structured_outputs_value",
     "SimulationRunItemStatus": ".simulation_run_item_status",
+    "SimulationRunItemsPaginatedResponse": ".simulation_run_items_paginated_response",
     "SimulationRunListItem": ".simulation_run_list_item",
     "SimulationRunListItemSimulationsItem": ".simulation_run_list_item_simulations_item",
     "SimulationRunListItemSimulationsItem_Simulation": ".simulation_run_list_item_simulations_item",
@@ -9428,6 +10435,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SimulationSuite": ".simulation_suite",
     "SimulationSuiteTargetAssignment": ".simulation_suite_target_assignment",
     "SimulationSuiteTargetAssignmentTargetType": ".simulation_suite_target_assignment_target_type",
+    "SimulationSuitesPaginatedResponse": ".simulation_suites_paginated_response",
     "SipAuthentication": ".sip_authentication",
     "SipRequestTool": ".sip_request_tool",
     "SipRequestToolBody": ".sip_request_tool_body",
@@ -9441,6 +10449,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SipTrunkGatewayOutboundProtocol": ".sip_trunk_gateway_outbound_protocol",
     "SipTrunkOutboundAuthenticationPlan": ".sip_trunk_outbound_authentication_plan",
     "SipTrunkOutboundSipRegisterPlan": ".sip_trunk_outbound_sip_register_plan",
+    "Skill": ".skill",
+    "SkillPaginatedResponse": ".skill_paginated_response",
+    "SkillUsageAssistantDto": ".skill_usage_assistant_dto",
+    "SkillUsageResponseDto": ".skill_usage_response_dto",
+    "SkillVersion": ".skill_version",
+    "SkillVersionPaginatedMetadata": ".skill_version_paginated_metadata",
+    "SkillVersionPaginatedResponse": ".skill_version_paginated_response",
     "SkippedStructuredOutput": ".skipped_structured_output",
     "SkippedStructuredOutputUnmetCondition": ".skipped_structured_output_unmet_condition",
     "SkippedStructuredOutputUnmetCondition_EndedReason": ".skipped_structured_output_unmet_condition",
@@ -9459,8 +10474,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SmallestAiCredential": ".smallest_ai_credential",
     "SmallestAiCredentialProvider": ".smallest_ai_credential_provider",
     "SmallestAiVoice": ".smallest_ai_voice",
-    "SmallestAiVoiceId": ".smallest_ai_voice_id",
-    "SmallestAiVoiceIdEnum": ".smallest_ai_voice_id_enum",
     "SmallestAiVoiceModel": ".smallest_ai_voice_model",
     "SmartDenoisingPlan": ".smart_denoising_plan",
     "SmsTool": ".sms_tool",
@@ -9554,8 +10567,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TavusCredential": ".tavus_credential",
     "TavusCredentialProvider": ".tavus_credential_provider",
     "TavusVoice": ".tavus_voice",
-    "TavusVoiceVoiceId": ".tavus_voice_voice_id",
-    "TavusVoiceVoiceIdZero": ".tavus_voice_voice_id_zero",
     "TelnyxPhoneNumber": ".telnyx_phone_number",
     "TelnyxPhoneNumberFallbackDestination": ".telnyx_phone_number_fallback_destination",
     "TelnyxPhoneNumberFallbackDestination_Number": ".telnyx_phone_number_fallback_destination",
@@ -9784,15 +10795,40 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TrafficAllocation": ".traffic_allocation",
     "TrafficAllocationActorType": ".traffic_allocation_actor_type",
     "TrafficAllocationAllocationIntent": ".traffic_allocation_allocation_intent",
+    "TrafficAllocationIdentitySource": ".traffic_allocation_identity_source",
+    "TrafficAllocationIdentitySourceType": ".traffic_allocation_identity_source_type",
     "TrafficAllocationLatestResponseDto": ".traffic_allocation_latest_response_dto",
     "TrafficAllocationPaginatedResponse": ".traffic_allocation_paginated_response",
     "TrafficAllocationStaleConflictResponseDto": ".traffic_allocation_stale_conflict_response_dto",
-    "TrafficAllocationStaleConflictResponseDtoError": ".traffic_allocation_stale_conflict_response_dto_error",
     "TrafficAllocationTarget": ".traffic_allocation_target",
     "TrafficAllocationVersionConflictResponseDto": ".traffic_allocation_version_conflict_response_dto",
     "TrafficAllocationVersionConflictResponseDtoError": ".traffic_allocation_version_conflict_response_dto_error",
+    "TrafficTabCostBreakdownPerMinuteDto": ".traffic_tab_cost_breakdown_per_minute_dto",
+    "TrafficTabCostPerMinuteDto": ".traffic_tab_cost_per_minute_dto",
+    "TrafficTabDurationSecondsDto": ".traffic_tab_duration_seconds_dto",
+    "TrafficTabEndedReasonCountDto": ".traffic_tab_ended_reason_count_dto",
+    "TrafficTabLatencyMsDto": ".traffic_tab_latency_ms_dto",
+    "TrafficTabLatencyStatsDto": ".traffic_tab_latency_stats_dto",
+    "TrafficTabMetricsDto": ".traffic_tab_metrics_dto",
+    "TrafficTabMetricsWindowDto": ".traffic_tab_metrics_window_dto",
+    "TrafficTabMetricsWindowDtoBucket": ".traffic_tab_metrics_window_dto_bucket",
+    "TrafficTabStructuredOutputDto": ".traffic_tab_structured_output_dto",
+    "TrafficTabStructuredOutputDtoType": ".traffic_tab_structured_output_dto_type",
+    "TrafficTabStructuredOutputNumericDto": ".traffic_tab_structured_output_numeric_dto",
+    "TrafficTabStructuredOutputValueCountDto": ".traffic_tab_structured_output_value_count_dto",
+    "TrafficTabTimeseriesPointDto": ".traffic_tab_timeseries_point_dto",
+    "TrafficTabVersionMetricsDto": ".traffic_tab_version_metrics_dto",
     "TranscriberCost": ".transcriber_cost",
+    "TranscriptAnswerKey": ".transcript_answer_key",
+    "TranscriptEvaluationResult": ".transcript_evaluation_result",
+    "TranscriptKeyValue": ".transcript_key_value",
+    "TranscriptKeyValueResult": ".transcript_key_value_result",
+    "TranscriptKeyValueResultVerdict": ".transcript_key_value_result_verdict",
+    "TranscriptMetricEvaluationResult": ".transcript_metric_evaluation_result",
+    "TranscriptMetricEvaluationResultComparator": ".transcript_metric_evaluation_result_comparator",
+    "TranscriptMetricEvaluationResultMetric": ".transcript_metric_evaluation_result_metric",
     "TranscriptPlan": ".transcript_plan",
+    "TranscriptReplay": ".transcript_replay",
     "TranscriptWordConfidence": ".transcript_word_confidence",
     "TranscriptionEndpointingPlan": ".transcription_endpointing_plan",
     "TransferArtifact": ".transfer_artifact",
@@ -9806,7 +10842,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferAssistantBackgroundSound": ".transfer_assistant_background_sound",
     "TransferAssistantBackgroundSoundZero": ".transfer_assistant_background_sound_zero",
     "TransferAssistantFirstMessageMode": ".transfer_assistant_first_message_mode",
-    "TransferAssistantHookAction": ".transfer_assistant_hook_action",
+    "TransferAssistantHooksItem": ".transfer_assistant_hooks_item",
     "TransferAssistantModel": ".transfer_assistant_model",
     "TransferAssistantModelProvider": ".transfer_assistant_model_provider",
     "TransferAssistantTranscriber": ".transfer_assistant_transcriber",
@@ -9819,6 +10855,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferAssistantTranscriber_Gladia": ".transfer_assistant_transcriber",
     "TransferAssistantTranscriber_Google": ".transfer_assistant_transcriber",
     "TransferAssistantTranscriber_Openai": ".transfer_assistant_transcriber",
+    "TransferAssistantTranscriber_Reson8": ".transfer_assistant_transcriber",
     "TransferAssistantTranscriber_Soniox": ".transfer_assistant_transcriber",
     "TransferAssistantTranscriber_Speechmatics": ".transfer_assistant_transcriber",
     "TransferAssistantTranscriber_Talkscriber": ".transfer_assistant_transcriber",
@@ -9826,6 +10863,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferAssistantTranscriber_Xai": ".transfer_assistant_transcriber",
     "TransferAssistantVoice": ".transfer_assistant_voice",
     "TransferAssistantVoice_11Labs": ".transfer_assistant_voice",
+    "TransferAssistantVoice_AssemblyAi": ".transfer_assistant_voice",
     "TransferAssistantVoice_Azure": ".transfer_assistant_voice",
     "TransferAssistantVoice_Cartesia": ".transfer_assistant_voice",
     "TransferAssistantVoice_CustomVoice": ".transfer_assistant_voice",
@@ -9841,7 +10879,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferAssistantVoice_RimeAi": ".transfer_assistant_voice",
     "TransferAssistantVoice_Sesame": ".transfer_assistant_voice",
     "TransferAssistantVoice_SmallestAi": ".transfer_assistant_voice",
-    "TransferAssistantVoice_Tavus": ".transfer_assistant_voice",
     "TransferAssistantVoice_Vapi": ".transfer_assistant_voice",
     "TransferAssistantVoice_Wellsaid": ".transfer_assistant_voice",
     "TransferAssistantVoice_Xai": ".transfer_assistant_voice",
@@ -9895,6 +10932,132 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferSuccessfulToolUserEditableMessagesItem_RequestResponseDelayed": ".transfer_successful_tool_user_editable_messages_item",
     "TransferSuccessfulToolUserEditableMessagesItem_RequestStart": ".transfer_successful_tool_user_editable_messages_item",
     "TransferSuccessfulToolUserEditableType": ".transfer_successful_tool_user_editable_type",
+    "TransientAssistantDto": ".transient_assistant_dto",
+    "TransientAssistantDtoBackgroundSound": ".transient_assistant_dto_background_sound",
+    "TransientAssistantDtoBackgroundSoundZero": ".transient_assistant_dto_background_sound_zero",
+    "TransientAssistantDtoClientMessagesItem": ".transient_assistant_dto_client_messages_item",
+    "TransientAssistantDtoCredentialsItem": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_11Labs": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Anthropic": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_AnthropicBedrock": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Anyscale": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_AssemblyAi": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Azure": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_AzureOpenai": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_ByoSipTrunk": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Cartesia": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Cerebras": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Cloudflare": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_CustomCredential": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_CustomLlm": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_DeepSeek": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Deepgram": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Deepinfra": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Email": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Gcp": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_GhlOauth2Authorization": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Gladia": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Gohighlevel": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Google": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_GoogleCalendarOauth2Authorization": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_GoogleCalendarOauth2Client": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_GoogleSheetsOauth2Authorization": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_GoogleVertex": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Groq": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Hume": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_InflectionAi": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Inworld": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Langfuse": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Lmnt": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Make": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Microsoft": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Minimax": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Mistral": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Neuphonic": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Openai": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Openrouter": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_PerplexityAi": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Playht": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Reson8": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_RimeAi": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Runpod": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_S3": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_S3Compatible": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_SlackOauth2Authorization": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_SlackWebhook": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_SmallestAi": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Soniox": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Speechmatics": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Supabase": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Tavus": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_TogetherAi": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Twilio": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Vonage": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Webhook": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Wellsaid": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoCredentialsItem_Xai": ".transient_assistant_dto_credentials_item",
+    "TransientAssistantDtoFirstMessageMode": ".transient_assistant_dto_first_message_mode",
+    "TransientAssistantDtoHooksItem": ".transient_assistant_dto_hooks_item",
+    "TransientAssistantDtoModel": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Anthropic": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_AnthropicBedrock": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Anyscale": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Cerebras": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_CustomLlm": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_DeepSeek": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Deepinfra": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Google": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Groq": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_InflectionAi": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Minimax": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Openai": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Openrouter": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_PerplexityAi": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Phonic": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_RimeAi": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_TogetherAi": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Vapi": ".transient_assistant_dto_model",
+    "TransientAssistantDtoModel_Xai": ".transient_assistant_dto_model",
+    "TransientAssistantDtoServerMessagesItem": ".transient_assistant_dto_server_messages_item",
+    "TransientAssistantDtoTranscriber": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_11Labs": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_AssemblyAi": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Azure": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Cartesia": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_CustomTranscriber": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Deepgram": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Gladia": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Google": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Openai": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Reson8": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Soniox": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Speechmatics": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Talkscriber": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Vapi": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoTranscriber_Xai": ".transient_assistant_dto_transcriber",
+    "TransientAssistantDtoVoice": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_11Labs": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_AssemblyAi": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Azure": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Cartesia": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_CustomVoice": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Deepgram": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Hume": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Inworld": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Lmnt": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Microsoft": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Minimax": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Neuphonic": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Openai": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Playht": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_RimeAi": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Sesame": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_SmallestAi": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Vapi": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Wellsaid": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoice_Xai": ".transient_assistant_dto_voice",
+    "TransientAssistantDtoVoicemailDetection": ".transient_assistant_dto_voicemail_detection",
+    "TransientAssistantDtoVoicemailDetectionZero": ".transient_assistant_dto_voicemail_detection_zero",
     "TransientTwilioPhoneNumber": ".transient_twilio_phone_number",
     "TransientTwilioPhoneNumberFallbackDestination": ".transient_twilio_phone_number_fallback_destination",
     "TransientTwilioPhoneNumberFallbackDestination_Number": ".transient_twilio_phone_number_fallback_destination",
@@ -9908,6 +11071,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransportCost": ".transport_cost",
     "TransportCostProvider": ".transport_cost_provider",
     "TurnLatency": ".turn_latency",
+    "TurnLatencyUnmeasuredItem": ".turn_latency_unmeasured_item",
     "TwilioCredential": ".twilio_credential",
     "TwilioCredentialProvider": ".twilio_credential_provider",
     "TwilioPhoneNumber": ".twilio_phone_number",
@@ -9976,6 +11140,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Authorization": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Client": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_GoogleSheetsOauth2Authorization": ".update_assistant_draft_dto_credentials_item",
+    "UpdateAssistantDraftDtoCredentialsItem_GoogleVertex": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_Groq": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_Hume": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_InflectionAi": ".update_assistant_draft_dto_credentials_item",
@@ -9991,6 +11156,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAssistantDraftDtoCredentialsItem_Openrouter": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_PerplexityAi": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_Playht": ".update_assistant_draft_dto_credentials_item",
+    "UpdateAssistantDraftDtoCredentialsItem_Reson8": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_RimeAi": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_Runpod": ".update_assistant_draft_dto_credentials_item",
     "UpdateAssistantDraftDtoCredentialsItem_S3": ".update_assistant_draft_dto_credentials_item",
@@ -10025,6 +11191,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAssistantDraftDtoModel_Openai": ".update_assistant_draft_dto_model",
     "UpdateAssistantDraftDtoModel_Openrouter": ".update_assistant_draft_dto_model",
     "UpdateAssistantDraftDtoModel_PerplexityAi": ".update_assistant_draft_dto_model",
+    "UpdateAssistantDraftDtoModel_Phonic": ".update_assistant_draft_dto_model",
+    "UpdateAssistantDraftDtoModel_RimeAi": ".update_assistant_draft_dto_model",
     "UpdateAssistantDraftDtoModel_TogetherAi": ".update_assistant_draft_dto_model",
     "UpdateAssistantDraftDtoModel_Vapi": ".update_assistant_draft_dto_model",
     "UpdateAssistantDraftDtoModel_Xai": ".update_assistant_draft_dto_model",
@@ -10039,6 +11207,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAssistantDraftDtoTranscriber_Gladia": ".update_assistant_draft_dto_transcriber",
     "UpdateAssistantDraftDtoTranscriber_Google": ".update_assistant_draft_dto_transcriber",
     "UpdateAssistantDraftDtoTranscriber_Openai": ".update_assistant_draft_dto_transcriber",
+    "UpdateAssistantDraftDtoTranscriber_Reson8": ".update_assistant_draft_dto_transcriber",
     "UpdateAssistantDraftDtoTranscriber_Soniox": ".update_assistant_draft_dto_transcriber",
     "UpdateAssistantDraftDtoTranscriber_Speechmatics": ".update_assistant_draft_dto_transcriber",
     "UpdateAssistantDraftDtoTranscriber_Talkscriber": ".update_assistant_draft_dto_transcriber",
@@ -10046,6 +11215,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAssistantDraftDtoTranscriber_Xai": ".update_assistant_draft_dto_transcriber",
     "UpdateAssistantDraftDtoVoice": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_11Labs": ".update_assistant_draft_dto_voice",
+    "UpdateAssistantDraftDtoVoice_AssemblyAi": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_Azure": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_Cartesia": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_CustomVoice": ".update_assistant_draft_dto_voice",
@@ -10061,7 +11231,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAssistantDraftDtoVoice_RimeAi": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_Sesame": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_SmallestAi": ".update_assistant_draft_dto_voice",
-    "UpdateAssistantDraftDtoVoice_Tavus": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_Vapi": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_Wellsaid": ".update_assistant_draft_dto_voice",
     "UpdateAssistantDraftDtoVoice_Xai": ".update_assistant_draft_dto_voice",
@@ -10223,6 +11392,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestFailed": ".update_google_sheets_row_append_tool_dto_messages_item",
     "UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestResponseDelayed": ".update_google_sheets_row_append_tool_dto_messages_item",
     "UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestStart": ".update_google_sheets_row_append_tool_dto_messages_item",
+    "UpdateGoogleVertexCredentialDto": ".update_google_vertex_credential_dto",
+    "UpdateGoogleVertexCredentialDtoProvider": ".update_google_vertex_credential_dto_provider",
     "UpdateGroqCredentialDto": ".update_groq_credential_dto",
     "UpdateGroqCredentialDtoProvider": ".update_groq_credential_dto_provider",
     "UpdateHandoffToolDto": ".update_handoff_tool_dto",
@@ -10301,6 +11472,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateQueryToolDtoMessagesItem_RequestFailed": ".update_query_tool_dto_messages_item",
     "UpdateQueryToolDtoMessagesItem_RequestResponseDelayed": ".update_query_tool_dto_messages_item",
     "UpdateQueryToolDtoMessagesItem_RequestStart": ".update_query_tool_dto_messages_item",
+    "UpdateReson8CredentialDto": ".update_reson_8_credential_dto",
+    "UpdateReson8CredentialDtoProvider": ".update_reson_8_credential_dto_provider",
     "UpdateRimeAiCredentialDto": ".update_rime_ai_credential_dto",
     "UpdateRimeAiCredentialDtoProvider": ".update_rime_ai_credential_dto_provider",
     "UpdateRunpodCredentialDto": ".update_runpod_credential_dto",
@@ -10318,6 +11491,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateSipRequestToolDtoMessagesItem_RequestResponseDelayed": ".update_sip_request_tool_dto_messages_item",
     "UpdateSipRequestToolDtoMessagesItem_RequestStart": ".update_sip_request_tool_dto_messages_item",
     "UpdateSipRequestToolDtoVerb": ".update_sip_request_tool_dto_verb",
+    "UpdateSkillDto": ".update_skill_dto",
+    "UpdateSkillVersionMetadataDto": ".update_skill_version_metadata_dto",
     "UpdateSlackOAuth2AuthorizationCredentialDto": ".update_slack_o_auth_2_authorization_credential_dto",
     "UpdateSlackOAuth2AuthorizationCredentialDtoProvider": ".update_slack_o_auth_2_authorization_credential_dto_provider",
     "UpdateSlackSendMessageToolDto": ".update_slack_send_message_tool_dto",
@@ -10493,6 +11668,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Authorization": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Client": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_GoogleSheetsOauth2Authorization": ".update_workflow_dto_credentials_item",
+    "UpdateWorkflowDtoCredentialsItem_GoogleVertex": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_Groq": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_Hume": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_InflectionAi": ".update_workflow_dto_credentials_item",
@@ -10508,6 +11684,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateWorkflowDtoCredentialsItem_Openrouter": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_PerplexityAi": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_Playht": ".update_workflow_dto_credentials_item",
+    "UpdateWorkflowDtoCredentialsItem_Reson8": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_RimeAi": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_Runpod": ".update_workflow_dto_credentials_item",
     "UpdateWorkflowDtoCredentialsItem_S3": ".update_workflow_dto_credentials_item",
@@ -10545,6 +11722,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateWorkflowDtoTranscriber_Gladia": ".update_workflow_dto_transcriber",
     "UpdateWorkflowDtoTranscriber_Google": ".update_workflow_dto_transcriber",
     "UpdateWorkflowDtoTranscriber_Openai": ".update_workflow_dto_transcriber",
+    "UpdateWorkflowDtoTranscriber_Reson8": ".update_workflow_dto_transcriber",
     "UpdateWorkflowDtoTranscriber_Soniox": ".update_workflow_dto_transcriber",
     "UpdateWorkflowDtoTranscriber_Speechmatics": ".update_workflow_dto_transcriber",
     "UpdateWorkflowDtoTranscriber_Talkscriber": ".update_workflow_dto_transcriber",
@@ -10552,6 +11730,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateWorkflowDtoTranscriber_Xai": ".update_workflow_dto_transcriber",
     "UpdateWorkflowDtoVoice": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_11Labs": ".update_workflow_dto_voice",
+    "UpdateWorkflowDtoVoice_AssemblyAi": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_Azure": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_Cartesia": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_CustomVoice": ".update_workflow_dto_voice",
@@ -10567,7 +11746,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateWorkflowDtoVoice_RimeAi": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_Sesame": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_SmallestAi": ".update_workflow_dto_voice",
-    "UpdateWorkflowDtoVoice_Tavus": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_Vapi": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_Wellsaid": ".update_workflow_dto_voice",
     "UpdateWorkflowDtoVoice_Xai": ".update_workflow_dto_voice",
@@ -10575,10 +11753,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateWorkflowDtoVoicemailDetectionZero": ".update_workflow_dto_voicemail_detection_zero",
     "UpdateXAiCredentialDto": ".update_x_ai_credential_dto",
     "UpdateXAiCredentialDtoProvider": ".update_x_ai_credential_dto_provider",
-    "User": ".user",
     "UserMessage": ".user_message",
     "UserMessageConfidenceSource": ".user_message_confidence_source",
     "UserMessageMetadata": ".user_message_metadata",
+    "UserWithRole": ".user_with_role",
+    "UserWithRoleRole": ".user_with_role_role",
+    "UserWithRoleRoleZero": ".user_with_role_role_zero",
+    "ValidateBackgroundSoundUrlDto": ".validate_background_sound_url_dto",
     "VapiCost": ".vapi_cost",
     "VapiCostSubType": ".vapi_cost_sub_type",
     "VapiModel": ".vapi_model",
@@ -10606,7 +11787,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VapiModelToolsItem_TextEditor": ".vapi_model_tools_item",
     "VapiModelToolsItem_TransferCall": ".vapi_model_tools_item",
     "VapiModelToolsItem_Voicemail": ".vapi_model_tools_item",
-    "VapiModelVersion": ".vapi_model_version",
     "VapiPhoneNumber": ".vapi_phone_number",
     "VapiPhoneNumberFallbackDestination": ".vapi_phone_number_fallback_destination",
     "VapiPhoneNumberFallbackDestination_Number": ".vapi_phone_number_fallback_destination",
@@ -10632,6 +11812,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VapiVoiceCloneDto": ".vapi_voice_clone_dto",
     "VapiVoiceLanguage": ".vapi_voice_language",
     "VapiVoiceVersion": ".vapi_voice_version",
+    "VapiVoiceVoiceId": ".vapi_voice_voice_id",
+    "VapiVoiceVoiceIdZero": ".vapi_voice_voice_id_zero",
     "VapiVoicemailDetectionPlan": ".vapi_voicemail_detection_plan",
     "VapiVoicemailDetectionPlanProvider": ".vapi_voicemail_detection_plan_provider",
     "VapiVoicemailDetectionPlanType": ".vapi_voicemail_detection_plan_type",
@@ -10717,6 +11899,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowCredentialsItem_GoogleCalendarOauth2Authorization": ".workflow_credentials_item",
     "WorkflowCredentialsItem_GoogleCalendarOauth2Client": ".workflow_credentials_item",
     "WorkflowCredentialsItem_GoogleSheetsOauth2Authorization": ".workflow_credentials_item",
+    "WorkflowCredentialsItem_GoogleVertex": ".workflow_credentials_item",
     "WorkflowCredentialsItem_Groq": ".workflow_credentials_item",
     "WorkflowCredentialsItem_Hume": ".workflow_credentials_item",
     "WorkflowCredentialsItem_InflectionAi": ".workflow_credentials_item",
@@ -10732,6 +11915,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowCredentialsItem_Openrouter": ".workflow_credentials_item",
     "WorkflowCredentialsItem_PerplexityAi": ".workflow_credentials_item",
     "WorkflowCredentialsItem_Playht": ".workflow_credentials_item",
+    "WorkflowCredentialsItem_Reson8": ".workflow_credentials_item",
     "WorkflowCredentialsItem_RimeAi": ".workflow_credentials_item",
     "WorkflowCredentialsItem_Runpod": ".workflow_credentials_item",
     "WorkflowCredentialsItem_S3": ".workflow_credentials_item",
@@ -10765,6 +11949,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowNodesItem_Tool": ".workflow_nodes_item",
     "WorkflowOpenAiModel": ".workflow_open_ai_model",
     "WorkflowOpenAiModelModel": ".workflow_open_ai_model_model",
+    "WorkflowOpenAiModelReasoningEffort": ".workflow_open_ai_model_reasoning_effort",
     "WorkflowOverrides": ".workflow_overrides",
     "WorkflowTranscriber": ".workflow_transcriber",
     "WorkflowTranscriber_11Labs": ".workflow_transcriber",
@@ -10776,6 +11961,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowTranscriber_Gladia": ".workflow_transcriber",
     "WorkflowTranscriber_Google": ".workflow_transcriber",
     "WorkflowTranscriber_Openai": ".workflow_transcriber",
+    "WorkflowTranscriber_Reson8": ".workflow_transcriber",
     "WorkflowTranscriber_Soniox": ".workflow_transcriber",
     "WorkflowTranscriber_Speechmatics": ".workflow_transcriber",
     "WorkflowTranscriber_Talkscriber": ".workflow_transcriber",
@@ -10810,6 +11996,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowUserEditableCredentialsItem_GoogleCalendarOauth2Authorization": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_GoogleCalendarOauth2Client": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_GoogleSheetsOauth2Authorization": ".workflow_user_editable_credentials_item",
+    "WorkflowUserEditableCredentialsItem_GoogleVertex": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_Groq": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_Hume": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_InflectionAi": ".workflow_user_editable_credentials_item",
@@ -10825,6 +12012,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowUserEditableCredentialsItem_Openrouter": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_PerplexityAi": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_Playht": ".workflow_user_editable_credentials_item",
+    "WorkflowUserEditableCredentialsItem_Reson8": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_RimeAi": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_Runpod": ".workflow_user_editable_credentials_item",
     "WorkflowUserEditableCredentialsItem_S3": ".workflow_user_editable_credentials_item",
@@ -10862,6 +12050,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowUserEditableTranscriber_Gladia": ".workflow_user_editable_transcriber",
     "WorkflowUserEditableTranscriber_Google": ".workflow_user_editable_transcriber",
     "WorkflowUserEditableTranscriber_Openai": ".workflow_user_editable_transcriber",
+    "WorkflowUserEditableTranscriber_Reson8": ".workflow_user_editable_transcriber",
     "WorkflowUserEditableTranscriber_Soniox": ".workflow_user_editable_transcriber",
     "WorkflowUserEditableTranscriber_Speechmatics": ".workflow_user_editable_transcriber",
     "WorkflowUserEditableTranscriber_Talkscriber": ".workflow_user_editable_transcriber",
@@ -10869,6 +12058,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowUserEditableTranscriber_Xai": ".workflow_user_editable_transcriber",
     "WorkflowUserEditableVoice": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_11Labs": ".workflow_user_editable_voice",
+    "WorkflowUserEditableVoice_AssemblyAi": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_Azure": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_Cartesia": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_CustomVoice": ".workflow_user_editable_voice",
@@ -10884,7 +12074,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowUserEditableVoice_RimeAi": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_Sesame": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_SmallestAi": ".workflow_user_editable_voice",
-    "WorkflowUserEditableVoice_Tavus": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_Vapi": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_Wellsaid": ".workflow_user_editable_voice",
     "WorkflowUserEditableVoice_Xai": ".workflow_user_editable_voice",
@@ -10892,6 +12081,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowUserEditableVoicemailDetectionZero": ".workflow_user_editable_voicemail_detection_zero",
     "WorkflowVoice": ".workflow_voice",
     "WorkflowVoice_11Labs": ".workflow_voice",
+    "WorkflowVoice_AssemblyAi": ".workflow_voice",
     "WorkflowVoice_Azure": ".workflow_voice",
     "WorkflowVoice_Cartesia": ".workflow_voice",
     "WorkflowVoice_CustomVoice": ".workflow_voice",
@@ -10907,7 +12097,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WorkflowVoice_RimeAi": ".workflow_voice",
     "WorkflowVoice_Sesame": ".workflow_voice",
     "WorkflowVoice_SmallestAi": ".workflow_voice",
-    "WorkflowVoice_Tavus": ".workflow_voice",
     "WorkflowVoice_Vapi": ".workflow_voice",
     "WorkflowVoice_Wellsaid": ".workflow_voice",
     "WorkflowVoice_Xai": ".workflow_voice",
@@ -10947,6 +12136,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "XaiVoice": ".xai_voice",
     "XaiVoiceLanguage": ".xai_voice_language",
     "XaiVoiceVoiceId": ".xai_voice_voice_id",
+    "XaiVoiceVoiceIdZero": ".xai_voice_voice_id_zero",
     "XssSecurityFilter": ".xss_security_filter",
     "XssSecurityFilterType": ".xss_security_filter_type",
 }
@@ -10998,6 +12188,7 @@ __all__ = [
     "AnthropicBedrockModel",
     "AnthropicBedrockModelFallbackModelsItem",
     "AnthropicBedrockModelModel",
+    "AnthropicBedrockModelReasoningEffort",
     "AnthropicBedrockModelToolsItem",
     "AnthropicBedrockModelToolsItem_ApiRequest",
     "AnthropicBedrockModelToolsItem_Bash",
@@ -11026,6 +12217,7 @@ __all__ = [
     "AnthropicCredentialProvider",
     "AnthropicModel",
     "AnthropicModelModel",
+    "AnthropicModelReasoningEffort",
     "AnthropicModelToolsItem",
     "AnthropicModelToolsItem_ApiRequest",
     "AnthropicModelToolsItem_Bash",
@@ -11090,6 +12282,7 @@ __all__ = [
     "ArtifactMessagesItem",
     "ArtifactPlan",
     "ArtifactPlanRecordingFormat",
+    "ArtifactPlanVideoRecordingResolution",
     "AssemblyAiCredential",
     "AssemblyAiCredentialProvider",
     "AssemblyAiTranscriber",
@@ -11097,6 +12290,9 @@ __all__ = [
     "AssemblyAiTranscriberLanguageCodesItem",
     "AssemblyAiTranscriberMode",
     "AssemblyAiTranscriberSpeechModel",
+    "AssemblyAiVoice",
+    "AssemblyAiVoiceLanguage",
+    "AssemblyAiVoiceModel",
     "Assistant",
     "AssistantActivation",
     "AssistantBackgroundSound",
@@ -11128,6 +12324,7 @@ __all__ = [
     "AssistantCredentialsItem_GoogleCalendarOauth2Authorization",
     "AssistantCredentialsItem_GoogleCalendarOauth2Client",
     "AssistantCredentialsItem_GoogleSheetsOauth2Authorization",
+    "AssistantCredentialsItem_GoogleVertex",
     "AssistantCredentialsItem_Groq",
     "AssistantCredentialsItem_Hume",
     "AssistantCredentialsItem_InflectionAi",
@@ -11143,6 +12340,7 @@ __all__ = [
     "AssistantCredentialsItem_Openrouter",
     "AssistantCredentialsItem_PerplexityAi",
     "AssistantCredentialsItem_Playht",
+    "AssistantCredentialsItem_Reson8",
     "AssistantCredentialsItem_RimeAi",
     "AssistantCredentialsItem_Runpod",
     "AssistantCredentialsItem_S3",
@@ -11192,6 +12390,7 @@ __all__ = [
     "AssistantDraftCredentialsItem_GoogleCalendarOauth2Authorization",
     "AssistantDraftCredentialsItem_GoogleCalendarOauth2Client",
     "AssistantDraftCredentialsItem_GoogleSheetsOauth2Authorization",
+    "AssistantDraftCredentialsItem_GoogleVertex",
     "AssistantDraftCredentialsItem_Groq",
     "AssistantDraftCredentialsItem_Hume",
     "AssistantDraftCredentialsItem_InflectionAi",
@@ -11207,6 +12406,7 @@ __all__ = [
     "AssistantDraftCredentialsItem_Openrouter",
     "AssistantDraftCredentialsItem_PerplexityAi",
     "AssistantDraftCredentialsItem_Playht",
+    "AssistantDraftCredentialsItem_Reson8",
     "AssistantDraftCredentialsItem_RimeAi",
     "AssistantDraftCredentialsItem_Runpod",
     "AssistantDraftCredentialsItem_S3",
@@ -11241,6 +12441,8 @@ __all__ = [
     "AssistantDraftModel_Openai",
     "AssistantDraftModel_Openrouter",
     "AssistantDraftModel_PerplexityAi",
+    "AssistantDraftModel_Phonic",
+    "AssistantDraftModel_RimeAi",
     "AssistantDraftModel_TogetherAi",
     "AssistantDraftModel_Vapi",
     "AssistantDraftModel_Xai",
@@ -11257,6 +12459,7 @@ __all__ = [
     "AssistantDraftTranscriber_Gladia",
     "AssistantDraftTranscriber_Google",
     "AssistantDraftTranscriber_Openai",
+    "AssistantDraftTranscriber_Reson8",
     "AssistantDraftTranscriber_Soniox",
     "AssistantDraftTranscriber_Speechmatics",
     "AssistantDraftTranscriber_Talkscriber",
@@ -11264,6 +12467,7 @@ __all__ = [
     "AssistantDraftTranscriber_Xai",
     "AssistantDraftVoice",
     "AssistantDraftVoice_11Labs",
+    "AssistantDraftVoice_AssemblyAi",
     "AssistantDraftVoice_Azure",
     "AssistantDraftVoice_Cartesia",
     "AssistantDraftVoice_CustomVoice",
@@ -11279,17 +12483,23 @@ __all__ = [
     "AssistantDraftVoice_RimeAi",
     "AssistantDraftVoice_Sesame",
     "AssistantDraftVoice_SmallestAi",
-    "AssistantDraftVoice_Tavus",
     "AssistantDraftVoice_Vapi",
     "AssistantDraftVoice_Wellsaid",
     "AssistantDraftVoice_Xai",
     "AssistantDraftVoicemailDetection",
     "AssistantDraftVoicemailDetectionZero",
+    "AssistantFallbackWarning",
+    "AssistantFallbackWarningCode",
     "AssistantFirstMessageMode",
-    "AssistantHookAssistantSpeechInterrupted",
-    "AssistantHookCallEnding",
-    "AssistantHookCustomerSpeechInterrupted",
+    "AssistantGoalCreateDto",
+    "AssistantGoalDto",
+    "AssistantGoalErrorDto",
+    "AssistantGoalErrorDtoMessage",
+    "AssistantGoalSetDto",
     "AssistantHooksItem",
+    "AssistantManagedConflictResponseDto",
+    "AssistantManagedConflictResponseDtoError",
+    "AssistantManagedVapiAgentsDto",
     "AssistantMessage",
     "AssistantMessageEvaluationContinuePlan",
     "AssistantMessageJudgePlanAi",
@@ -11317,6 +12527,8 @@ __all__ = [
     "AssistantModel_Openai",
     "AssistantModel_Openrouter",
     "AssistantModel_PerplexityAi",
+    "AssistantModel_Phonic",
+    "AssistantModel_RimeAi",
     "AssistantModel_TogetherAi",
     "AssistantModel_Vapi",
     "AssistantModel_Xai",
@@ -11350,6 +12562,7 @@ __all__ = [
     "AssistantOverridesCredentialsItem_GoogleCalendarOauth2Authorization",
     "AssistantOverridesCredentialsItem_GoogleCalendarOauth2Client",
     "AssistantOverridesCredentialsItem_GoogleSheetsOauth2Authorization",
+    "AssistantOverridesCredentialsItem_GoogleVertex",
     "AssistantOverridesCredentialsItem_Groq",
     "AssistantOverridesCredentialsItem_Hume",
     "AssistantOverridesCredentialsItem_InflectionAi",
@@ -11365,6 +12578,7 @@ __all__ = [
     "AssistantOverridesCredentialsItem_Openrouter",
     "AssistantOverridesCredentialsItem_PerplexityAi",
     "AssistantOverridesCredentialsItem_Playht",
+    "AssistantOverridesCredentialsItem_Reson8",
     "AssistantOverridesCredentialsItem_RimeAi",
     "AssistantOverridesCredentialsItem_Runpod",
     "AssistantOverridesCredentialsItem_S3",
@@ -11399,6 +12613,8 @@ __all__ = [
     "AssistantOverridesModel_Openai",
     "AssistantOverridesModel_Openrouter",
     "AssistantOverridesModel_PerplexityAi",
+    "AssistantOverridesModel_Phonic",
+    "AssistantOverridesModel_RimeAi",
     "AssistantOverridesModel_TogetherAi",
     "AssistantOverridesModel_Vapi",
     "AssistantOverridesModel_Xai",
@@ -11437,6 +12653,7 @@ __all__ = [
     "AssistantOverridesTranscriber_Gladia",
     "AssistantOverridesTranscriber_Google",
     "AssistantOverridesTranscriber_Openai",
+    "AssistantOverridesTranscriber_Reson8",
     "AssistantOverridesTranscriber_Soniox",
     "AssistantOverridesTranscriber_Speechmatics",
     "AssistantOverridesTranscriber_Talkscriber",
@@ -11444,6 +12661,7 @@ __all__ = [
     "AssistantOverridesTranscriber_Xai",
     "AssistantOverridesVoice",
     "AssistantOverridesVoice_11Labs",
+    "AssistantOverridesVoice_AssemblyAi",
     "AssistantOverridesVoice_Azure",
     "AssistantOverridesVoice_Cartesia",
     "AssistantOverridesVoice_CustomVoice",
@@ -11459,7 +12677,6 @@ __all__ = [
     "AssistantOverridesVoice_RimeAi",
     "AssistantOverridesVoice_Sesame",
     "AssistantOverridesVoice_SmallestAi",
-    "AssistantOverridesVoice_Tavus",
     "AssistantOverridesVoice_Vapi",
     "AssistantOverridesVoice_Wellsaid",
     "AssistantOverridesVoice_Xai",
@@ -11467,7 +12684,132 @@ __all__ = [
     "AssistantOverridesVoicemailDetectionZero",
     "AssistantPaginatedResponse",
     "AssistantPinnedConflictResponseDto",
-    "AssistantPinnedConflictResponseDtoError",
+    "AssistantSaveResponse",
+    "AssistantSaveResponseBackgroundSound",
+    "AssistantSaveResponseBackgroundSoundZero",
+    "AssistantSaveResponseClientMessagesItem",
+    "AssistantSaveResponseCredentialsItem",
+    "AssistantSaveResponseCredentialsItem_11Labs",
+    "AssistantSaveResponseCredentialsItem_Anthropic",
+    "AssistantSaveResponseCredentialsItem_AnthropicBedrock",
+    "AssistantSaveResponseCredentialsItem_Anyscale",
+    "AssistantSaveResponseCredentialsItem_AssemblyAi",
+    "AssistantSaveResponseCredentialsItem_Azure",
+    "AssistantSaveResponseCredentialsItem_AzureOpenai",
+    "AssistantSaveResponseCredentialsItem_ByoSipTrunk",
+    "AssistantSaveResponseCredentialsItem_Cartesia",
+    "AssistantSaveResponseCredentialsItem_Cerebras",
+    "AssistantSaveResponseCredentialsItem_Cloudflare",
+    "AssistantSaveResponseCredentialsItem_CustomCredential",
+    "AssistantSaveResponseCredentialsItem_CustomLlm",
+    "AssistantSaveResponseCredentialsItem_DeepSeek",
+    "AssistantSaveResponseCredentialsItem_Deepgram",
+    "AssistantSaveResponseCredentialsItem_Deepinfra",
+    "AssistantSaveResponseCredentialsItem_Email",
+    "AssistantSaveResponseCredentialsItem_Gcp",
+    "AssistantSaveResponseCredentialsItem_GhlOauth2Authorization",
+    "AssistantSaveResponseCredentialsItem_Gladia",
+    "AssistantSaveResponseCredentialsItem_Gohighlevel",
+    "AssistantSaveResponseCredentialsItem_Google",
+    "AssistantSaveResponseCredentialsItem_GoogleCalendarOauth2Authorization",
+    "AssistantSaveResponseCredentialsItem_GoogleCalendarOauth2Client",
+    "AssistantSaveResponseCredentialsItem_GoogleSheetsOauth2Authorization",
+    "AssistantSaveResponseCredentialsItem_GoogleVertex",
+    "AssistantSaveResponseCredentialsItem_Groq",
+    "AssistantSaveResponseCredentialsItem_Hume",
+    "AssistantSaveResponseCredentialsItem_InflectionAi",
+    "AssistantSaveResponseCredentialsItem_Inworld",
+    "AssistantSaveResponseCredentialsItem_Langfuse",
+    "AssistantSaveResponseCredentialsItem_Lmnt",
+    "AssistantSaveResponseCredentialsItem_Make",
+    "AssistantSaveResponseCredentialsItem_Microsoft",
+    "AssistantSaveResponseCredentialsItem_Minimax",
+    "AssistantSaveResponseCredentialsItem_Mistral",
+    "AssistantSaveResponseCredentialsItem_Neuphonic",
+    "AssistantSaveResponseCredentialsItem_Openai",
+    "AssistantSaveResponseCredentialsItem_Openrouter",
+    "AssistantSaveResponseCredentialsItem_PerplexityAi",
+    "AssistantSaveResponseCredentialsItem_Playht",
+    "AssistantSaveResponseCredentialsItem_Reson8",
+    "AssistantSaveResponseCredentialsItem_RimeAi",
+    "AssistantSaveResponseCredentialsItem_Runpod",
+    "AssistantSaveResponseCredentialsItem_S3",
+    "AssistantSaveResponseCredentialsItem_S3Compatible",
+    "AssistantSaveResponseCredentialsItem_SlackOauth2Authorization",
+    "AssistantSaveResponseCredentialsItem_SlackWebhook",
+    "AssistantSaveResponseCredentialsItem_SmallestAi",
+    "AssistantSaveResponseCredentialsItem_Soniox",
+    "AssistantSaveResponseCredentialsItem_Speechmatics",
+    "AssistantSaveResponseCredentialsItem_Supabase",
+    "AssistantSaveResponseCredentialsItem_Tavus",
+    "AssistantSaveResponseCredentialsItem_TogetherAi",
+    "AssistantSaveResponseCredentialsItem_Twilio",
+    "AssistantSaveResponseCredentialsItem_Vonage",
+    "AssistantSaveResponseCredentialsItem_Webhook",
+    "AssistantSaveResponseCredentialsItem_Wellsaid",
+    "AssistantSaveResponseCredentialsItem_Xai",
+    "AssistantSaveResponseFirstMessageMode",
+    "AssistantSaveResponseHooksItem",
+    "AssistantSaveResponseModel",
+    "AssistantSaveResponseModel_Anthropic",
+    "AssistantSaveResponseModel_AnthropicBedrock",
+    "AssistantSaveResponseModel_Anyscale",
+    "AssistantSaveResponseModel_Cerebras",
+    "AssistantSaveResponseModel_CustomLlm",
+    "AssistantSaveResponseModel_DeepSeek",
+    "AssistantSaveResponseModel_Deepinfra",
+    "AssistantSaveResponseModel_Google",
+    "AssistantSaveResponseModel_Groq",
+    "AssistantSaveResponseModel_InflectionAi",
+    "AssistantSaveResponseModel_Minimax",
+    "AssistantSaveResponseModel_Openai",
+    "AssistantSaveResponseModel_Openrouter",
+    "AssistantSaveResponseModel_PerplexityAi",
+    "AssistantSaveResponseModel_Phonic",
+    "AssistantSaveResponseModel_RimeAi",
+    "AssistantSaveResponseModel_TogetherAi",
+    "AssistantSaveResponseModel_Vapi",
+    "AssistantSaveResponseModel_Xai",
+    "AssistantSaveResponseServerMessagesItem",
+    "AssistantSaveResponseTranscriber",
+    "AssistantSaveResponseTranscriber_11Labs",
+    "AssistantSaveResponseTranscriber_AssemblyAi",
+    "AssistantSaveResponseTranscriber_Azure",
+    "AssistantSaveResponseTranscriber_Cartesia",
+    "AssistantSaveResponseTranscriber_CustomTranscriber",
+    "AssistantSaveResponseTranscriber_Deepgram",
+    "AssistantSaveResponseTranscriber_Gladia",
+    "AssistantSaveResponseTranscriber_Google",
+    "AssistantSaveResponseTranscriber_Openai",
+    "AssistantSaveResponseTranscriber_Reson8",
+    "AssistantSaveResponseTranscriber_Soniox",
+    "AssistantSaveResponseTranscriber_Speechmatics",
+    "AssistantSaveResponseTranscriber_Talkscriber",
+    "AssistantSaveResponseTranscriber_Vapi",
+    "AssistantSaveResponseTranscriber_Xai",
+    "AssistantSaveResponseVoice",
+    "AssistantSaveResponseVoice_11Labs",
+    "AssistantSaveResponseVoice_AssemblyAi",
+    "AssistantSaveResponseVoice_Azure",
+    "AssistantSaveResponseVoice_Cartesia",
+    "AssistantSaveResponseVoice_CustomVoice",
+    "AssistantSaveResponseVoice_Deepgram",
+    "AssistantSaveResponseVoice_Hume",
+    "AssistantSaveResponseVoice_Inworld",
+    "AssistantSaveResponseVoice_Lmnt",
+    "AssistantSaveResponseVoice_Microsoft",
+    "AssistantSaveResponseVoice_Minimax",
+    "AssistantSaveResponseVoice_Neuphonic",
+    "AssistantSaveResponseVoice_Openai",
+    "AssistantSaveResponseVoice_Playht",
+    "AssistantSaveResponseVoice_RimeAi",
+    "AssistantSaveResponseVoice_Sesame",
+    "AssistantSaveResponseVoice_SmallestAi",
+    "AssistantSaveResponseVoice_Vapi",
+    "AssistantSaveResponseVoice_Wellsaid",
+    "AssistantSaveResponseVoice_Xai",
+    "AssistantSaveResponseVoicemailDetection",
+    "AssistantSaveResponseVoicemailDetectionZero",
     "AssistantServerMessagesItem",
     "AssistantSpeechWordAlignmentTiming",
     "AssistantSpeechWordProgressTiming",
@@ -11482,12 +12824,12 @@ __all__ = [
     "AssistantTranscriber_Gladia",
     "AssistantTranscriber_Google",
     "AssistantTranscriber_Openai",
+    "AssistantTranscriber_Reson8",
     "AssistantTranscriber_Soniox",
     "AssistantTranscriber_Speechmatics",
     "AssistantTranscriber_Talkscriber",
     "AssistantTranscriber_Vapi",
     "AssistantTranscriber_Xai",
-    "AssistantUserEditable",
     "AssistantVersion",
     "AssistantVersionBackgroundSound",
     "AssistantVersionBackgroundSoundZero",
@@ -11518,6 +12860,7 @@ __all__ = [
     "AssistantVersionCredentialsItem_GoogleCalendarOauth2Authorization",
     "AssistantVersionCredentialsItem_GoogleCalendarOauth2Client",
     "AssistantVersionCredentialsItem_GoogleSheetsOauth2Authorization",
+    "AssistantVersionCredentialsItem_GoogleVertex",
     "AssistantVersionCredentialsItem_Groq",
     "AssistantVersionCredentialsItem_Hume",
     "AssistantVersionCredentialsItem_InflectionAi",
@@ -11533,6 +12876,7 @@ __all__ = [
     "AssistantVersionCredentialsItem_Openrouter",
     "AssistantVersionCredentialsItem_PerplexityAi",
     "AssistantVersionCredentialsItem_Playht",
+    "AssistantVersionCredentialsItem_Reson8",
     "AssistantVersionCredentialsItem_RimeAi",
     "AssistantVersionCredentialsItem_Runpod",
     "AssistantVersionCredentialsItem_S3",
@@ -11567,6 +12911,8 @@ __all__ = [
     "AssistantVersionModel_Openai",
     "AssistantVersionModel_Openrouter",
     "AssistantVersionModel_PerplexityAi",
+    "AssistantVersionModel_Phonic",
+    "AssistantVersionModel_RimeAi",
     "AssistantVersionModel_TogetherAi",
     "AssistantVersionModel_Vapi",
     "AssistantVersionModel_Xai",
@@ -11583,6 +12929,7 @@ __all__ = [
     "AssistantVersionTranscriber_Gladia",
     "AssistantVersionTranscriber_Google",
     "AssistantVersionTranscriber_Openai",
+    "AssistantVersionTranscriber_Reson8",
     "AssistantVersionTranscriber_Soniox",
     "AssistantVersionTranscriber_Speechmatics",
     "AssistantVersionTranscriber_Talkscriber",
@@ -11590,6 +12937,7 @@ __all__ = [
     "AssistantVersionTranscriber_Xai",
     "AssistantVersionVoice",
     "AssistantVersionVoice_11Labs",
+    "AssistantVersionVoice_AssemblyAi",
     "AssistantVersionVoice_Azure",
     "AssistantVersionVoice_Cartesia",
     "AssistantVersionVoice_CustomVoice",
@@ -11605,7 +12953,6 @@ __all__ = [
     "AssistantVersionVoice_RimeAi",
     "AssistantVersionVoice_Sesame",
     "AssistantVersionVoice_SmallestAi",
-    "AssistantVersionVoice_Tavus",
     "AssistantVersionVoice_Vapi",
     "AssistantVersionVoice_Wellsaid",
     "AssistantVersionVoice_Xai",
@@ -11613,6 +12960,7 @@ __all__ = [
     "AssistantVersionVoicemailDetectionZero",
     "AssistantVoice",
     "AssistantVoice_11Labs",
+    "AssistantVoice_AssemblyAi",
     "AssistantVoice_Azure",
     "AssistantVoice_Cartesia",
     "AssistantVoice_CustomVoice",
@@ -11628,7 +12976,6 @@ __all__ = [
     "AssistantVoice_RimeAi",
     "AssistantVoice_Sesame",
     "AssistantVoice_SmallestAi",
-    "AssistantVoice_Tavus",
     "AssistantVoice_Vapi",
     "AssistantVoice_Wellsaid",
     "AssistantVoice_Xai",
@@ -11653,16 +13000,20 @@ __all__ = [
     "AzureOpenAiCredentialModelsItem",
     "AzureOpenAiCredentialProvider",
     "AzureOpenAiCredentialRegion",
+    "AzureOpenAiDeployment",
+    "AzureOpenAiDeploymentModel",
     "AzureSpeechTranscriber",
     "AzureSpeechTranscriberLanguage",
     "AzureSpeechTranscriberSegmentationStrategy",
     "AzureVoice",
-    "AzureVoiceId",
-    "AzureVoiceIdEnum",
     "BackgroundSoundUrlValidationResult",
     "BackgroundSoundUrlValidationResultReason",
     "BackgroundSpeechDenoisingPlan",
     "BackoffPlan",
+    "BackoffPlanType",
+    "BadRequestErrorBody",
+    "BadRequestErrorBodyCode",
+    "BadRequestErrorBodyMessage",
     "BarInsight",
     "BarInsightFromCallTable",
     "BarInsightFromCallTableGroupBy",
@@ -11732,6 +13083,60 @@ __all__ = [
     "CallDestination_Number",
     "CallDestination_Sip",
     "CallEndedReason",
+    "CallHealthDashboardAffectedCallDto",
+    "CallHealthDashboardAffectedCallDtoCallAvailability",
+    "CallHealthDashboardAffectedCallsResponseDto",
+    "CallHealthDashboardApiErrorDto",
+    "CallHealthDashboardAssignmentCoverageDto",
+    "CallHealthDashboardAssistantGoalsDto",
+    "CallHealthDashboardAssistantGoalsResponseDto",
+    "CallHealthDashboardAssistantListResponseDto",
+    "CallHealthDashboardAssistantOverviewDto",
+    "CallHealthDashboardAssistantReferenceDto",
+    "CallHealthDashboardAssistantSummaryResponseDto",
+    "CallHealthDashboardCallIssueDto",
+    "CallHealthDashboardCallIssueDtoStatus",
+    "CallHealthDashboardCallResponseDto",
+    "CallHealthDashboardCallResponseDtoAssessmentState",
+    "CallHealthDashboardClassificationCoverageDto",
+    "CallHealthDashboardCoverageDto",
+    "CallHealthDashboardDiscoveryCoverageDto",
+    "CallHealthDashboardFacetsDto",
+    "CallHealthDashboardFacetsDtoStatusesItem",
+    "CallHealthDashboardGoalCallDto",
+    "CallHealthDashboardGoalCallDtoGoalOutcome",
+    "CallHealthDashboardGoalCallDtoProcessingState",
+    "CallHealthDashboardGoalCallIssueDto",
+    "CallHealthDashboardGoalCallsResponseDto",
+    "CallHealthDashboardGoalDailyDto",
+    "CallHealthDashboardGoalDefinitionDto",
+    "CallHealthDashboardGoalGapsDto",
+    "CallHealthDashboardGoalOptionDto",
+    "CallHealthDashboardGoalSummaryDto",
+    "CallHealthDashboardGoalVersionSummaryDto",
+    "CallHealthDashboardIntakeCoverageDto",
+    "CallHealthDashboardIntakeCoverageDtoDeliveryMode",
+    "CallHealthDashboardIntakeCoverageDtoEndToEndCoverage",
+    "CallHealthDashboardIssueActivityDto",
+    "CallHealthDashboardIssueActivityDtoAction",
+    "CallHealthDashboardIssueActivityListResponseDto",
+    "CallHealthDashboardIssueCoverageDto",
+    "CallHealthDashboardIssueCoverageDtoState",
+    "CallHealthDashboardIssueDailyDto",
+    "CallHealthDashboardIssueDefinitionDto",
+    "CallHealthDashboardIssueDetailResponseDto",
+    "CallHealthDashboardIssueListResponseDto",
+    "CallHealthDashboardIssueReferenceDto",
+    "CallHealthDashboardIssueReferenceDtoStatus",
+    "CallHealthDashboardIssueSummaryDto",
+    "CallHealthDashboardIssueSummaryDtoStatus",
+    "CallHealthDashboardIssueVersionDto",
+    "CallHealthDashboardSeriesPageDto",
+    "CallHealthDashboardSweepCoverageDto",
+    "CallHealthDashboardSweepCoverageDtoState",
+    "CallHealthDashboardTriageRequestDto",
+    "CallHealthDashboardTriageRequestDtoAction",
+    "CallHealthDashboardWindowDto",
     "CallHookAssistantSpeechInterrupted",
     "CallHookAssistantSpeechInterruptedDoItem",
     "CallHookAssistantSpeechInterruptedDoItem_MessageAdd",
@@ -11956,6 +13361,14 @@ __all__ = [
     "ClientMessageConversationUpdatePhoneNumber_Vapi",
     "ClientMessageConversationUpdatePhoneNumber_Vonage",
     "ClientMessageConversationUpdateType",
+    "ClientMessageGuardrailEvent",
+    "ClientMessageGuardrailEventPhoneNumber",
+    "ClientMessageGuardrailEventPhoneNumber_ByoPhoneNumber",
+    "ClientMessageGuardrailEventPhoneNumber_Telnyx",
+    "ClientMessageGuardrailEventPhoneNumber_Twilio",
+    "ClientMessageGuardrailEventPhoneNumber_Vapi",
+    "ClientMessageGuardrailEventPhoneNumber_Vonage",
+    "ClientMessageGuardrailEventType",
     "ClientMessageHang",
     "ClientMessageHangPhoneNumber",
     "ClientMessageHangPhoneNumber_ByoPhoneNumber",
@@ -12178,6 +13591,7 @@ __all__ = [
     "ConversationNodeTranscriber_Gladia",
     "ConversationNodeTranscriber_Google",
     "ConversationNodeTranscriber_Openai",
+    "ConversationNodeTranscriber_Reson8",
     "ConversationNodeTranscriber_Soniox",
     "ConversationNodeTranscriber_Speechmatics",
     "ConversationNodeTranscriber_Talkscriber",
@@ -12185,6 +13599,7 @@ __all__ = [
     "ConversationNodeTranscriber_Xai",
     "ConversationNodeVoice",
     "ConversationNodeVoice_11Labs",
+    "ConversationNodeVoice_AssemblyAi",
     "ConversationNodeVoice_Azure",
     "ConversationNodeVoice_Cartesia",
     "ConversationNodeVoice_CustomVoice",
@@ -12200,7 +13615,6 @@ __all__ = [
     "ConversationNodeVoice_RimeAi",
     "ConversationNodeVoice_Sesame",
     "ConversationNodeVoice_SmallestAi",
-    "ConversationNodeVoice_Tavus",
     "ConversationNodeVoice_Vapi",
     "ConversationNodeVoice_Wellsaid",
     "ConversationNodeVoice_Xai",
@@ -12250,6 +13664,7 @@ __all__ = [
     "CreateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Authorization",
     "CreateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Client",
     "CreateAssistantDraftDtoCredentialsItem_GoogleSheetsOauth2Authorization",
+    "CreateAssistantDraftDtoCredentialsItem_GoogleVertex",
     "CreateAssistantDraftDtoCredentialsItem_Groq",
     "CreateAssistantDraftDtoCredentialsItem_Hume",
     "CreateAssistantDraftDtoCredentialsItem_InflectionAi",
@@ -12265,6 +13680,7 @@ __all__ = [
     "CreateAssistantDraftDtoCredentialsItem_Openrouter",
     "CreateAssistantDraftDtoCredentialsItem_PerplexityAi",
     "CreateAssistantDraftDtoCredentialsItem_Playht",
+    "CreateAssistantDraftDtoCredentialsItem_Reson8",
     "CreateAssistantDraftDtoCredentialsItem_RimeAi",
     "CreateAssistantDraftDtoCredentialsItem_Runpod",
     "CreateAssistantDraftDtoCredentialsItem_S3",
@@ -12299,6 +13715,8 @@ __all__ = [
     "CreateAssistantDraftDtoModel_Openai",
     "CreateAssistantDraftDtoModel_Openrouter",
     "CreateAssistantDraftDtoModel_PerplexityAi",
+    "CreateAssistantDraftDtoModel_Phonic",
+    "CreateAssistantDraftDtoModel_RimeAi",
     "CreateAssistantDraftDtoModel_TogetherAi",
     "CreateAssistantDraftDtoModel_Vapi",
     "CreateAssistantDraftDtoModel_Xai",
@@ -12313,6 +13731,7 @@ __all__ = [
     "CreateAssistantDraftDtoTranscriber_Gladia",
     "CreateAssistantDraftDtoTranscriber_Google",
     "CreateAssistantDraftDtoTranscriber_Openai",
+    "CreateAssistantDraftDtoTranscriber_Reson8",
     "CreateAssistantDraftDtoTranscriber_Soniox",
     "CreateAssistantDraftDtoTranscriber_Speechmatics",
     "CreateAssistantDraftDtoTranscriber_Talkscriber",
@@ -12320,6 +13739,7 @@ __all__ = [
     "CreateAssistantDraftDtoTranscriber_Xai",
     "CreateAssistantDraftDtoVoice",
     "CreateAssistantDraftDtoVoice_11Labs",
+    "CreateAssistantDraftDtoVoice_AssemblyAi",
     "CreateAssistantDraftDtoVoice_Azure",
     "CreateAssistantDraftDtoVoice_Cartesia",
     "CreateAssistantDraftDtoVoice_CustomVoice",
@@ -12335,7 +13755,6 @@ __all__ = [
     "CreateAssistantDraftDtoVoice_RimeAi",
     "CreateAssistantDraftDtoVoice_Sesame",
     "CreateAssistantDraftDtoVoice_SmallestAi",
-    "CreateAssistantDraftDtoVoice_Tavus",
     "CreateAssistantDraftDtoVoice_Vapi",
     "CreateAssistantDraftDtoVoice_Wellsaid",
     "CreateAssistantDraftDtoVoice_Xai",
@@ -12371,6 +13790,7 @@ __all__ = [
     "CreateAssistantDtoCredentialsItem_GoogleCalendarOauth2Authorization",
     "CreateAssistantDtoCredentialsItem_GoogleCalendarOauth2Client",
     "CreateAssistantDtoCredentialsItem_GoogleSheetsOauth2Authorization",
+    "CreateAssistantDtoCredentialsItem_GoogleVertex",
     "CreateAssistantDtoCredentialsItem_Groq",
     "CreateAssistantDtoCredentialsItem_Hume",
     "CreateAssistantDtoCredentialsItem_InflectionAi",
@@ -12386,6 +13806,7 @@ __all__ = [
     "CreateAssistantDtoCredentialsItem_Openrouter",
     "CreateAssistantDtoCredentialsItem_PerplexityAi",
     "CreateAssistantDtoCredentialsItem_Playht",
+    "CreateAssistantDtoCredentialsItem_Reson8",
     "CreateAssistantDtoCredentialsItem_RimeAi",
     "CreateAssistantDtoCredentialsItem_Runpod",
     "CreateAssistantDtoCredentialsItem_S3",
@@ -12420,6 +13841,8 @@ __all__ = [
     "CreateAssistantDtoModel_Openai",
     "CreateAssistantDtoModel_Openrouter",
     "CreateAssistantDtoModel_PerplexityAi",
+    "CreateAssistantDtoModel_Phonic",
+    "CreateAssistantDtoModel_RimeAi",
     "CreateAssistantDtoModel_TogetherAi",
     "CreateAssistantDtoModel_Vapi",
     "CreateAssistantDtoModel_Xai",
@@ -12434,6 +13857,7 @@ __all__ = [
     "CreateAssistantDtoTranscriber_Gladia",
     "CreateAssistantDtoTranscriber_Google",
     "CreateAssistantDtoTranscriber_Openai",
+    "CreateAssistantDtoTranscriber_Reson8",
     "CreateAssistantDtoTranscriber_Soniox",
     "CreateAssistantDtoTranscriber_Speechmatics",
     "CreateAssistantDtoTranscriber_Talkscriber",
@@ -12441,6 +13865,7 @@ __all__ = [
     "CreateAssistantDtoTranscriber_Xai",
     "CreateAssistantDtoVoice",
     "CreateAssistantDtoVoice_11Labs",
+    "CreateAssistantDtoVoice_AssemblyAi",
     "CreateAssistantDtoVoice_Azure",
     "CreateAssistantDtoVoice_Cartesia",
     "CreateAssistantDtoVoice_CustomVoice",
@@ -12456,7 +13881,6 @@ __all__ = [
     "CreateAssistantDtoVoice_RimeAi",
     "CreateAssistantDtoVoice_Sesame",
     "CreateAssistantDtoVoice_SmallestAi",
-    "CreateAssistantDtoVoice_Tavus",
     "CreateAssistantDtoVoice_Vapi",
     "CreateAssistantDtoVoice_Wellsaid",
     "CreateAssistantDtoVoice_Xai",
@@ -12602,7 +14026,15 @@ __all__ = [
     "CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestFailed",
     "CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestResponseDelayed",
     "CreateGoogleSheetsRowAppendToolDtoMessagesItem_RequestStart",
+    "CreateGoogleVertexCredentialDto",
     "CreateGroqCredentialDto",
+    "CreateGuardrailPackDto",
+    "CreateGuardrailRuleDto",
+    "CreateGuardrailRuleDtoAction",
+    "CreateGuardrailRuleDtoActionZero",
+    "CreateGuardrailRuleDtoActionZero_Fixed",
+    "CreateGuardrailRuleDtoActionZero_Redirect",
+    "CreateGuardrailRuleDtoSensitivity",
     "CreateHandoffToolDto",
     "CreateHandoffToolDtoDestinationsItem",
     "CreateHandoffToolDtoDestinationsItem_Assistant",
@@ -12670,6 +14102,7 @@ __all__ = [
     "CreateQueryToolDtoMessagesItem_RequestFailed",
     "CreateQueryToolDtoMessagesItem_RequestResponseDelayed",
     "CreateQueryToolDtoMessagesItem_RequestStart",
+    "CreateReson8CredentialDto",
     "CreateRimeAiCredentialDto",
     "CreateRunpodCredentialDto",
     "CreateS3CompatibleCredentialDto",
@@ -12696,6 +14129,7 @@ __all__ = [
     "CreateSipRequestToolDtoMessagesItem_RequestResponseDelayed",
     "CreateSipRequestToolDtoMessagesItem_RequestStart",
     "CreateSipRequestToolDtoVerb",
+    "CreateSkillDto",
     "CreateSlackOAuth2AuthorizationCredentialDto",
     "CreateSlackSendMessageToolDto",
     "CreateSlackSendMessageToolDtoMessagesItem",
@@ -12842,6 +14276,7 @@ __all__ = [
     "CreateVonagePhoneNumberDtoHooksItem_CallEnding",
     "CreateVonagePhoneNumberDtoHooksItem_CallRinging",
     "CreateWebCallDto",
+    "CreateWebCallDtoVideoRecordingStartMode",
     "CreateWebChatDto",
     "CreateWebChatDtoInput",
     "CreateWebChatDtoInputOneItem",
@@ -12881,6 +14316,7 @@ __all__ = [
     "CreateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Authorization",
     "CreateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Client",
     "CreateWorkflowDtoCredentialsItem_GoogleSheetsOauth2Authorization",
+    "CreateWorkflowDtoCredentialsItem_GoogleVertex",
     "CreateWorkflowDtoCredentialsItem_Groq",
     "CreateWorkflowDtoCredentialsItem_Hume",
     "CreateWorkflowDtoCredentialsItem_InflectionAi",
@@ -12896,6 +14332,7 @@ __all__ = [
     "CreateWorkflowDtoCredentialsItem_Openrouter",
     "CreateWorkflowDtoCredentialsItem_PerplexityAi",
     "CreateWorkflowDtoCredentialsItem_Playht",
+    "CreateWorkflowDtoCredentialsItem_Reson8",
     "CreateWorkflowDtoCredentialsItem_RimeAi",
     "CreateWorkflowDtoCredentialsItem_Runpod",
     "CreateWorkflowDtoCredentialsItem_S3",
@@ -12933,6 +14370,7 @@ __all__ = [
     "CreateWorkflowDtoTranscriber_Gladia",
     "CreateWorkflowDtoTranscriber_Google",
     "CreateWorkflowDtoTranscriber_Openai",
+    "CreateWorkflowDtoTranscriber_Reson8",
     "CreateWorkflowDtoTranscriber_Soniox",
     "CreateWorkflowDtoTranscriber_Speechmatics",
     "CreateWorkflowDtoTranscriber_Talkscriber",
@@ -12940,6 +14378,7 @@ __all__ = [
     "CreateWorkflowDtoTranscriber_Xai",
     "CreateWorkflowDtoVoice",
     "CreateWorkflowDtoVoice_11Labs",
+    "CreateWorkflowDtoVoice_AssemblyAi",
     "CreateWorkflowDtoVoice_Azure",
     "CreateWorkflowDtoVoice_Cartesia",
     "CreateWorkflowDtoVoice_CustomVoice",
@@ -12955,7 +14394,6 @@ __all__ = [
     "CreateWorkflowDtoVoice_RimeAi",
     "CreateWorkflowDtoVoice_Sesame",
     "CreateWorkflowDtoVoice_SmallestAi",
-    "CreateWorkflowDtoVoice_Tavus",
     "CreateWorkflowDtoVoice_Vapi",
     "CreateWorkflowDtoVoice_Wellsaid",
     "CreateWorkflowDtoVoice_Xai",
@@ -13097,11 +14535,11 @@ __all__ = [
     "ElevenLabsPronunciationDictionaryLocator",
     "ElevenLabsPronunciationDictionaryPermissionOnResource",
     "ElevenLabsTranscriber",
+    "ElevenLabsTranscriberCommitStrategy",
     "ElevenLabsTranscriberLanguage",
+    "ElevenLabsTranscriberLanguagesItem",
     "ElevenLabsTranscriberModel",
     "ElevenLabsVoice",
-    "ElevenLabsVoiceId",
-    "ElevenLabsVoiceIdEnum",
     "ElevenLabsVoiceModel",
     "EmailCredential",
     "EmailCredentialProvider",
@@ -13117,6 +14555,7 @@ __all__ = [
     "Eval",
     "EvalAnthropicModel",
     "EvalAnthropicModelModel",
+    "EvalAnthropicModelReasoningEffort",
     "EvalCustomModel",
     "EvalGoogleModel",
     "EvalGoogleModelModel",
@@ -13152,6 +14591,7 @@ __all__ = [
     "EvalUserEditableType",
     "EvaluationPlanItem",
     "EvaluationPlanItemComparator",
+    "EvaluationPlanItemMetric",
     "EvaluationPlanItemValue",
     "EventsTableBooleanCondition",
     "EventsTableBooleanConditionOperator",
@@ -13170,12 +14610,14 @@ __all__ = [
     "ExportSessionDtoFormat",
     "ExportSessionDtoSortBy",
     "ExportSessionDtoSortOrder",
-    "FailedEdgeCondition",
     "FallbackAssemblyAiTranscriber",
     "FallbackAssemblyAiTranscriberLanguage",
     "FallbackAssemblyAiTranscriberLanguageCodesItem",
     "FallbackAssemblyAiTranscriberMode",
     "FallbackAssemblyAiTranscriberSpeechModel",
+    "FallbackAssemblyAiVoice",
+    "FallbackAssemblyAiVoiceLanguage",
+    "FallbackAssemblyAiVoiceModel",
     "FallbackAzureSpeechTranscriber",
     "FallbackAzureSpeechTranscriberLanguage",
     "FallbackAzureSpeechTranscriberSegmentationStrategy",
@@ -13191,18 +14633,16 @@ __all__ = [
     "FallbackCustomTranscriber",
     "FallbackCustomVoice",
     "FallbackDeepgramTranscriber",
-    "FallbackDeepgramTranscriberLanguage",
-    "FallbackDeepgramTranscriberModel",
     "FallbackDeepgramTranscriberRedactionItem",
     "FallbackDeepgramVoice",
     "FallbackDeepgramVoiceId",
     "FallbackDeepgramVoiceModel",
     "FallbackElevenLabsTranscriber",
+    "FallbackElevenLabsTranscriberCommitStrategy",
     "FallbackElevenLabsTranscriberLanguage",
+    "FallbackElevenLabsTranscriberLanguagesItem",
     "FallbackElevenLabsTranscriberModel",
     "FallbackElevenLabsVoice",
-    "FallbackElevenLabsVoiceId",
-    "FallbackElevenLabsVoiceIdEnum",
     "FallbackElevenLabsVoiceModel",
     "FallbackGladiaTranscriber",
     "FallbackGladiaTranscriberLanguage",
@@ -13219,9 +14659,8 @@ __all__ = [
     "FallbackInworldVoiceLanguageCode",
     "FallbackInworldVoiceModel",
     "FallbackInworldVoiceVoiceId",
+    "FallbackInworldVoiceVoiceIdZero",
     "FallbackLmntVoice",
-    "FallbackLmntVoiceId",
-    "FallbackLmntVoiceIdEnum",
     "FallbackLmntVoiceLanguage",
     "FallbackMicrosoftVoice",
     "FallbackMicrosoftVoiceRole",
@@ -13233,7 +14672,6 @@ __all__ = [
     "FallbackMinimaxVoiceProvider",
     "FallbackMinimaxVoiceRegion",
     "FallbackMinimaxVoiceSubtitleType",
-    "FallbackNeetsVoice",
     "FallbackNeuphonicVoice",
     "FallbackNeuphonicVoiceModel",
     "FallbackOpenAiTranscriber",
@@ -13246,6 +14684,7 @@ __all__ = [
     "FallbackPlan",
     "FallbackPlanVoicesItem",
     "FallbackPlanVoicesItem_11Labs",
+    "FallbackPlanVoicesItem_AssemblyAi",
     "FallbackPlanVoicesItem_Azure",
     "FallbackPlanVoicesItem_Cartesia",
     "FallbackPlanVoicesItem_CustomVoice",
@@ -13260,26 +14699,24 @@ __all__ = [
     "FallbackPlanVoicesItem_RimeAi",
     "FallbackPlanVoicesItem_Sesame",
     "FallbackPlanVoicesItem_SmallestAi",
-    "FallbackPlanVoicesItem_Tavus",
     "FallbackPlanVoicesItem_Vapi",
     "FallbackPlanVoicesItem_Wellsaid",
     "FallbackPlanVoicesItem_Xai",
     "FallbackPlayHtVoice",
     "FallbackPlayHtVoiceEmotion",
-    "FallbackPlayHtVoiceId",
-    "FallbackPlayHtVoiceIdEnum",
     "FallbackPlayHtVoiceLanguage",
     "FallbackPlayHtVoiceModel",
+    "FallbackReson8Transcriber",
+    "FallbackReson8TranscriberFillerMode",
+    "FallbackReson8TranscriberModel",
     "FallbackRimeAiVoice",
-    "FallbackRimeAiVoiceId",
-    "FallbackRimeAiVoiceIdEnum",
     "FallbackRimeAiVoiceLanguage",
     "FallbackRimeAiVoiceModel",
     "FallbackSesameVoice",
     "FallbackSesameVoiceModel",
+    "FallbackSesameVoiceVoiceId",
+    "FallbackSesameVoiceVoiceIdZero",
     "FallbackSmallestAiVoice",
-    "FallbackSmallestAiVoiceId",
-    "FallbackSmallestAiVoiceIdEnum",
     "FallbackSmallestAiVoiceModel",
     "FallbackSonioxTranscriber",
     "FallbackSonioxTranscriberLanguage",
@@ -13295,8 +14732,6 @@ __all__ = [
     "FallbackTalkscriberTranscriberLanguage",
     "FallbackTalkscriberTranscriberModel",
     "FallbackTavusVoice",
-    "FallbackTavusVoiceVoiceId",
-    "FallbackTavusVoiceVoiceIdZero",
     "FallbackTranscriberPlan",
     "FallbackTranscriberPlanTranscribersItem",
     "FallbackTranscriberPlanTranscribersItem_11Labs",
@@ -13308,6 +14743,7 @@ __all__ = [
     "FallbackTranscriberPlanTranscribersItem_Gladia",
     "FallbackTranscriberPlanTranscribersItem_Google",
     "FallbackTranscriberPlanTranscribersItem_Openai",
+    "FallbackTranscriberPlanTranscribersItem_Reson8",
     "FallbackTranscriberPlanTranscribersItem_Soniox",
     "FallbackTranscriberPlanTranscribersItem_Speechmatics",
     "FallbackTranscriberPlanTranscribersItem_Talkscriber",
@@ -13315,6 +14751,8 @@ __all__ = [
     "FallbackVapiVoice",
     "FallbackVapiVoiceLanguage",
     "FallbackVapiVoiceVersion",
+    "FallbackVapiVoiceVoiceId",
+    "FallbackVapiVoiceVoiceIdZero",
     "FallbackWellSaidVoice",
     "FallbackWellSaidVoiceModel",
     "FallbackXaiTranscriber",
@@ -13323,6 +14761,7 @@ __all__ = [
     "FallbackXaiVoice",
     "FallbackXaiVoiceLanguage",
     "FallbackXaiVoiceVoiceId",
+    "FallbackXaiVoiceVoiceIdZero",
     "File",
     "FileObject",
     "FilePaginatedResponse",
@@ -13352,7 +14791,6 @@ __all__ = [
     "FormatPlanReplacementsItem_Regex",
     "FourierDenoisingPlan",
     "FunctionCall",
-    "FunctionCallAssistantHookAction",
     "FunctionCallHookAction",
     "FunctionCallHookActionMessagesItem",
     "FunctionCallHookActionMessagesItem_RequestComplete",
@@ -13380,6 +14818,7 @@ __all__ = [
     "GeminiMultimodalLivePrebuiltVoiceConfigVoiceName",
     "GeminiMultimodalLiveSpeechConfig",
     "GeminiMultimodalLiveVoiceConfig",
+    "GenerateScenariosDto",
     "GenerateScenariosResponse",
     "GeneratedScenario",
     "GeneratedScenarioCategory",
@@ -13399,6 +14838,8 @@ __all__ = [
     "GetTrafficAllocationLatestDto",
     "GetTrafficAllocationPaginatedDto",
     "GetTrafficAllocationPaginatedDtoSortOrder",
+    "GetTrafficTabMetricsDto",
+    "GetTrafficTabMetricsDtoBucket",
     "GhlTool",
     "GhlToolMessagesItem",
     "GhlToolMessagesItem_RequestComplete",
@@ -13485,6 +14926,13 @@ __all__ = [
     "GoHighLevelCredentialProvider",
     "GoHighLevelMcpCredential",
     "GoHighLevelMcpCredentialProvider",
+    "GoalEvaluationCurrentBatchRequestDto",
+    "GoalEvaluationCurrentBatchResponseDto",
+    "GoalEvaluationCurrentCallRequestDto",
+    "GoalEvaluationCurrentCallResponseDto",
+    "GoalEvaluationCurrentDto",
+    "GoalEvaluationCurrentDtoGoalOutcome",
+    "GoalEvaluationCurrentDtoProcessingState",
     "GoogleCalendarCheckAvailabilityTool",
     "GoogleCalendarCheckAvailabilityToolMessagesItem",
     "GoogleCalendarCheckAvailabilityToolMessagesItem_RequestComplete",
@@ -13556,9 +15004,19 @@ __all__ = [
     "GoogleTranscriber",
     "GoogleTranscriberLanguage",
     "GoogleTranscriberModel",
+    "GoogleVertexCredential",
+    "GoogleVertexCredentialProvider",
     "GoogleVoicemailDetectionPlan",
     "GoogleVoicemailDetectionPlanProvider",
     "GoogleVoicemailDetectionPlanType",
+    "GptLiveHandoffLatency",
+    "GptLiveHandoffLatencyOutcome",
+    "GptLiveLatencyMetrics",
+    "GptLiveReasonerStepLatency",
+    "GptLiveReasonerStepLatencyOutcome",
+    "GptLiveToolLatency",
+    "GptLiveToolLatencyOutcome",
+    "GptLiveTurnLatency",
     "GroqCredential",
     "GroqCredentialProvider",
     "GroqModel",
@@ -13593,6 +15051,37 @@ __all__ = [
     "GroupConditionConditionsItem_Liquid",
     "GroupConditionConditionsItem_Regex",
     "GroupConditionOperator",
+    "GuardrailAuthoring",
+    "GuardrailAuthoringMode",
+    "GuardrailEscalateAction",
+    "GuardrailEscalateActionType",
+    "GuardrailFixedResponseAction",
+    "GuardrailFixedResponseActionType",
+    "GuardrailPack",
+    "GuardrailPackConflictResponseDto",
+    "GuardrailPackConflictResponseDtoError",
+    "GuardrailPackImpact",
+    "GuardrailPackSnapshot",
+    "GuardrailPacksPage",
+    "GuardrailRedirectAction",
+    "GuardrailRedirectActionType",
+    "GuardrailRule",
+    "GuardrailRuleAction",
+    "GuardrailRuleActionZero",
+    "GuardrailRuleActionZero_Fixed",
+    "GuardrailRuleActionZero_Redirect",
+    "GuardrailRuleConflictResponseDto",
+    "GuardrailRuleConflictResponseDtoError",
+    "GuardrailRuleImpact",
+    "GuardrailRuleSensitivity",
+    "GuardrailRuleSnapshot",
+    "GuardrailRuleSnapshotAction",
+    "GuardrailRuleSnapshotActionZero",
+    "GuardrailRuleSnapshotActionZero_Fixed",
+    "GuardrailRuleSnapshotActionZero_Redirect",
+    "GuardrailRuleSnapshotSensitivity",
+    "GuardrailRuleUsage",
+    "GuardrailRulesPage",
     "HandoffDestinationAssistant",
     "HandoffDestinationAssistantContextEngineeringPlan",
     "HandoffDestinationAssistantContextEngineeringPlan_All",
@@ -13690,6 +15179,7 @@ __all__ = [
     "InworldVoiceLanguageCode",
     "InworldVoiceModel",
     "InworldVoiceVoiceId",
+    "InworldVoiceVoiceIdZero",
     "JsonQueryOnCallTableWithNumberTypeColumn",
     "JsonQueryOnCallTableWithNumberTypeColumnColumn",
     "JsonQueryOnCallTableWithNumberTypeColumnFiltersItem",
@@ -13732,14 +15222,12 @@ __all__ = [
     "KnowledgeBaseToolMessagesItem_RequestFailed",
     "KnowledgeBaseToolMessagesItem_RequestResponseDelayed",
     "KnowledgeBaseToolMessagesItem_RequestStart",
-    "KnowledgeBaseV2",
-    "KnowledgeBaseV2File",
-    "KnowledgeBaseV2FileStatus",
-    "KnowledgeBaseV2WithFiles",
     "LangfuseCredential",
     "LangfuseCredentialProvider",
     "LangfuseObservabilityPlan",
     "LangfuseObservabilityPlanProvider",
+    "LangfuseServerProbeDto",
+    "LangfuseServerProbeResponse",
     "LatencyEvaluationResult",
     "LatencyEvaluationResultAggregation",
     "LatencyEvaluationResultMetric",
@@ -13763,10 +15251,7 @@ __all__ = [
     "LmntCredential",
     "LmntCredentialProvider",
     "LmntVoice",
-    "LmntVoiceId",
-    "LmntVoiceIdEnum",
     "LmntVoiceLanguage",
-    "LogicEdgeCondition",
     "MakeCredential",
     "MakeCredentialProvider",
     "MakeTool",
@@ -13843,13 +15328,13 @@ __all__ = [
     "MistralCredential",
     "MistralCredentialProvider",
     "ModelCost",
+    "ModelCostServiceTierBreakdown",
     "ModelDeprecationNotice",
     "ModelDeprecationNoticeReplacementStatus",
     "Monitor",
     "MonitorPlan",
     "MonitorResult",
     "Mono",
-    "NeetsVoice",
     "NeuphonicCredential",
     "NeuphonicCredentialProvider",
     "NeuphonicVoice",
@@ -14023,6 +15508,32 @@ __all__ = [
     "PhoneNumberPaginatedResponseResultsItem_Twilio",
     "PhoneNumberPaginatedResponseResultsItem_Vapi",
     "PhoneNumberPaginatedResponseResultsItem_Vonage",
+    "PhonicModel",
+    "PhonicModelModel",
+    "PhonicModelToolsItem",
+    "PhonicModelToolsItem_ApiRequest",
+    "PhonicModelToolsItem_Bash",
+    "PhonicModelToolsItem_Code",
+    "PhonicModelToolsItem_Computer",
+    "PhonicModelToolsItem_Dtmf",
+    "PhonicModelToolsItem_EndCall",
+    "PhonicModelToolsItem_Function",
+    "PhonicModelToolsItem_GohighlevelCalendarAvailabilityCheck",
+    "PhonicModelToolsItem_GohighlevelCalendarEventCreate",
+    "PhonicModelToolsItem_GohighlevelContactCreate",
+    "PhonicModelToolsItem_GohighlevelContactGet",
+    "PhonicModelToolsItem_GoogleCalendarAvailabilityCheck",
+    "PhonicModelToolsItem_GoogleCalendarEventCreate",
+    "PhonicModelToolsItem_GoogleSheetsRowAppend",
+    "PhonicModelToolsItem_Handoff",
+    "PhonicModelToolsItem_Mcp",
+    "PhonicModelToolsItem_Query",
+    "PhonicModelToolsItem_SipRequest",
+    "PhonicModelToolsItem_SlackMessageSend",
+    "PhonicModelToolsItem_Sms",
+    "PhonicModelToolsItem_TextEditor",
+    "PhonicModelToolsItem_TransferCall",
+    "PhonicModelToolsItem_Voicemail",
     "PieInsight",
     "PieInsightFromCallTable",
     "PieInsightFromCallTableGroupBy",
@@ -14034,12 +15545,14 @@ __all__ = [
     "PlayHtCredentialProvider",
     "PlayHtVoice",
     "PlayHtVoiceEmotion",
-    "PlayHtVoiceId",
-    "PlayHtVoiceIdEnum",
     "PlayHtVoiceLanguage",
     "PlayHtVoiceModel",
     "PromptInjectionSecurityFilter",
     "PromptInjectionSecurityFilterType",
+    "ProviderFailedDetails",
+    "ProviderFailedDetailsReason",
+    "ProviderFailedFallback",
+    "ProviderFailedFallbackSource",
     "ProviderResource",
     "ProviderResourcePaginatedResponse",
     "ProviderResourceProvider",
@@ -14063,6 +15576,7 @@ __all__ = [
     "RecordingConsentPlanStayOnLineFirstMessageMode",
     "RecordingConsentPlanStayOnLineVoice",
     "RecordingConsentPlanStayOnLineVoice_11Labs",
+    "RecordingConsentPlanStayOnLineVoice_AssemblyAi",
     "RecordingConsentPlanStayOnLineVoice_Azure",
     "RecordingConsentPlanStayOnLineVoice_Cartesia",
     "RecordingConsentPlanStayOnLineVoice_CustomVoice",
@@ -14078,7 +15592,6 @@ __all__ = [
     "RecordingConsentPlanStayOnLineVoice_RimeAi",
     "RecordingConsentPlanStayOnLineVoice_Sesame",
     "RecordingConsentPlanStayOnLineVoice_SmallestAi",
-    "RecordingConsentPlanStayOnLineVoice_Tavus",
     "RecordingConsentPlanStayOnLineVoice_Vapi",
     "RecordingConsentPlanStayOnLineVoice_Wellsaid",
     "RecordingConsentPlanStayOnLineVoice_Xai",
@@ -14086,6 +15599,7 @@ __all__ = [
     "RecordingConsentPlanVerbalFirstMessageMode",
     "RecordingConsentPlanVerbalVoice",
     "RecordingConsentPlanVerbalVoice_11Labs",
+    "RecordingConsentPlanVerbalVoice_AssemblyAi",
     "RecordingConsentPlanVerbalVoice_Azure",
     "RecordingConsentPlanVerbalVoice_Cartesia",
     "RecordingConsentPlanVerbalVoice_CustomVoice",
@@ -14101,7 +15615,6 @@ __all__ = [
     "RecordingConsentPlanVerbalVoice_RimeAi",
     "RecordingConsentPlanVerbalVoice_Sesame",
     "RecordingConsentPlanVerbalVoice_SmallestAi",
-    "RecordingConsentPlanVerbalVoice_Tavus",
     "RecordingConsentPlanVerbalVoice_Vapi",
     "RecordingConsentPlanVerbalVoice_Wellsaid",
     "RecordingConsentPlanVerbalVoice_Xai",
@@ -14129,6 +15642,11 @@ __all__ = [
     "RelayTargetOptions",
     "RelayTargetOptionsType",
     "RelayTargetSquad",
+    "Reson8Credential",
+    "Reson8CredentialProvider",
+    "Reson8Transcriber",
+    "Reson8TranscriberFillerMode",
+    "Reson8TranscriberModel",
     "ResponseCompletedEvent",
     "ResponseCompletedEventType",
     "ResponseErrorEvent",
@@ -14149,9 +15667,33 @@ __all__ = [
     "RevokeInvitationResponseDto",
     "RimeAiCredential",
     "RimeAiCredentialProvider",
+    "RimeAiModel",
+    "RimeAiModelModel",
+    "RimeAiModelToolsItem",
+    "RimeAiModelToolsItem_ApiRequest",
+    "RimeAiModelToolsItem_Bash",
+    "RimeAiModelToolsItem_Code",
+    "RimeAiModelToolsItem_Computer",
+    "RimeAiModelToolsItem_Dtmf",
+    "RimeAiModelToolsItem_EndCall",
+    "RimeAiModelToolsItem_Function",
+    "RimeAiModelToolsItem_GohighlevelCalendarAvailabilityCheck",
+    "RimeAiModelToolsItem_GohighlevelCalendarEventCreate",
+    "RimeAiModelToolsItem_GohighlevelContactCreate",
+    "RimeAiModelToolsItem_GohighlevelContactGet",
+    "RimeAiModelToolsItem_GoogleCalendarAvailabilityCheck",
+    "RimeAiModelToolsItem_GoogleCalendarEventCreate",
+    "RimeAiModelToolsItem_GoogleSheetsRowAppend",
+    "RimeAiModelToolsItem_Handoff",
+    "RimeAiModelToolsItem_Mcp",
+    "RimeAiModelToolsItem_Query",
+    "RimeAiModelToolsItem_SipRequest",
+    "RimeAiModelToolsItem_SlackMessageSend",
+    "RimeAiModelToolsItem_Sms",
+    "RimeAiModelToolsItem_TextEditor",
+    "RimeAiModelToolsItem_TransferCall",
+    "RimeAiModelToolsItem_Voicemail",
     "RimeAiVoice",
-    "RimeAiVoiceId",
-    "RimeAiVoiceIdEnum",
     "RimeAiVoiceLanguage",
     "RimeAiVoiceModel",
     "RunpodCredential",
@@ -14161,13 +15703,18 @@ __all__ = [
     "S3CompatibleStorageCredentialProvider",
     "S3Credential",
     "S3CredentialProvider",
-    "SayAssistantHookAction",
+    "SaveGuardrailPackDto",
+    "SaveGuardrailRuleDto",
+    "SaveGuardrailRuleDtoAction",
+    "SaveGuardrailRuleDtoActionZero",
+    "SaveGuardrailRuleDtoActionZero_Fixed",
+    "SaveGuardrailRuleDtoActionZero_Redirect",
+    "SaveGuardrailRuleDtoSensitivity",
     "SayHookAction",
     "SayHookActionExact",
     "SayHookActionPrompt",
     "SayHookActionPromptOneItem",
     "SayPhoneNumberHookAction",
-    "SbcConfiguration",
     "Scenario",
     "ScenarioHooksItem",
     "ScenarioHooksItem_SimulationRunEnded",
@@ -14346,6 +15893,15 @@ __all__ = [
     "ServerMessagePhoneCallControlPhoneNumber_Vonage",
     "ServerMessagePhoneCallControlRequest",
     "ServerMessagePhoneCallControlType",
+    "ServerMessageProviderFailed",
+    "ServerMessageProviderFailedComponent",
+    "ServerMessageProviderFailedPhoneNumber",
+    "ServerMessageProviderFailedPhoneNumber_ByoPhoneNumber",
+    "ServerMessageProviderFailedPhoneNumber_Telnyx",
+    "ServerMessageProviderFailedPhoneNumber_Twilio",
+    "ServerMessageProviderFailedPhoneNumber_Vapi",
+    "ServerMessageProviderFailedPhoneNumber_Vonage",
+    "ServerMessageProviderFailedType",
     "ServerMessageResponse",
     "ServerMessageResponseAssistantRequest",
     "ServerMessageResponseAssistantRequestDestination",
@@ -14487,8 +16043,12 @@ __all__ = [
     "ServerMessageVoiceRequestPhoneNumber_Vapi",
     "ServerMessageVoiceRequestPhoneNumber_Vonage",
     "ServerMessageVoiceRequestType",
+    "ServiceUnavailableErrorBody",
+    "ServiceUnavailableErrorBodyError",
     "SesameVoice",
     "SesameVoiceModel",
+    "SesameVoiceVoiceId",
+    "SesameVoiceVoiceIdZero",
     "Session",
     "SessionCost",
     "SessionCostsItem",
@@ -14507,6 +16067,22 @@ __all__ = [
     "SimulationHookInclude",
     "SimulationHookWebhookAction",
     "SimulationHookWebhookActionType",
+    "SimulationOnboardingCoverageGapDto",
+    "SimulationOnboardingCoverageGapDtoReason",
+    "SimulationOnboardingErrorDto",
+    "SimulationOnboardingErrorDtoCode",
+    "SimulationOnboardingOpenQuestionDto",
+    "SimulationOnboardingRequirementDto",
+    "SimulationOnboardingRequirementDtoTag",
+    "SimulationOnboardingRequirementsDraftDto",
+    "SimulationOnboardingSuiteCoverageDto",
+    "SimulationOnboardingSuiteDocsDto",
+    "SimulationOnboardingSuiteEditDto",
+    "SimulationOnboardingSuiteRefDto",
+    "SimulationOnboardingSuiteSimulationDto",
+    "SimulationOnboardingSuiteViewDto",
+    "SimulationOnboardingToolGapDto",
+    "SimulationOnboardingToolGapDtoReason",
     "SimulationRun",
     "SimulationRunConfiguration",
     "SimulationRunItem",
@@ -14520,7 +16096,11 @@ __all__ = [
     "SimulationRunItemImprovements",
     "SimulationRunItemMetadata",
     "SimulationRunItemResults",
+    "SimulationRunItemResultsSkippedStructuredOutputsValue",
+    "SimulationRunItemResultsSkippedStructuredOutputsValueReason",
+    "SimulationRunItemResultsStructuredOutputsValue",
     "SimulationRunItemStatus",
+    "SimulationRunItemsPaginatedResponse",
     "SimulationRunListItem",
     "SimulationRunListItemSimulationsItem",
     "SimulationRunListItemSimulationsItem_Simulation",
@@ -14551,6 +16131,7 @@ __all__ = [
     "SimulationSuite",
     "SimulationSuiteTargetAssignment",
     "SimulationSuiteTargetAssignmentTargetType",
+    "SimulationSuitesPaginatedResponse",
     "SipAuthentication",
     "SipRequestTool",
     "SipRequestToolBody",
@@ -14564,6 +16145,13 @@ __all__ = [
     "SipTrunkGatewayOutboundProtocol",
     "SipTrunkOutboundAuthenticationPlan",
     "SipTrunkOutboundSipRegisterPlan",
+    "Skill",
+    "SkillPaginatedResponse",
+    "SkillUsageAssistantDto",
+    "SkillUsageResponseDto",
+    "SkillVersion",
+    "SkillVersionPaginatedMetadata",
+    "SkillVersionPaginatedResponse",
     "SkippedStructuredOutput",
     "SkippedStructuredOutputUnmetCondition",
     "SkippedStructuredOutputUnmetCondition_EndedReason",
@@ -14582,8 +16170,6 @@ __all__ = [
     "SmallestAiCredential",
     "SmallestAiCredentialProvider",
     "SmallestAiVoice",
-    "SmallestAiVoiceId",
-    "SmallestAiVoiceIdEnum",
     "SmallestAiVoiceModel",
     "SmartDenoisingPlan",
     "SmsTool",
@@ -14677,8 +16263,6 @@ __all__ = [
     "TavusCredential",
     "TavusCredentialProvider",
     "TavusVoice",
-    "TavusVoiceVoiceId",
-    "TavusVoiceVoiceIdZero",
     "TelnyxPhoneNumber",
     "TelnyxPhoneNumberFallbackDestination",
     "TelnyxPhoneNumberFallbackDestination_Number",
@@ -14907,15 +16491,40 @@ __all__ = [
     "TrafficAllocation",
     "TrafficAllocationActorType",
     "TrafficAllocationAllocationIntent",
+    "TrafficAllocationIdentitySource",
+    "TrafficAllocationIdentitySourceType",
     "TrafficAllocationLatestResponseDto",
     "TrafficAllocationPaginatedResponse",
     "TrafficAllocationStaleConflictResponseDto",
-    "TrafficAllocationStaleConflictResponseDtoError",
     "TrafficAllocationTarget",
     "TrafficAllocationVersionConflictResponseDto",
     "TrafficAllocationVersionConflictResponseDtoError",
+    "TrafficTabCostBreakdownPerMinuteDto",
+    "TrafficTabCostPerMinuteDto",
+    "TrafficTabDurationSecondsDto",
+    "TrafficTabEndedReasonCountDto",
+    "TrafficTabLatencyMsDto",
+    "TrafficTabLatencyStatsDto",
+    "TrafficTabMetricsDto",
+    "TrafficTabMetricsWindowDto",
+    "TrafficTabMetricsWindowDtoBucket",
+    "TrafficTabStructuredOutputDto",
+    "TrafficTabStructuredOutputDtoType",
+    "TrafficTabStructuredOutputNumericDto",
+    "TrafficTabStructuredOutputValueCountDto",
+    "TrafficTabTimeseriesPointDto",
+    "TrafficTabVersionMetricsDto",
     "TranscriberCost",
+    "TranscriptAnswerKey",
+    "TranscriptEvaluationResult",
+    "TranscriptKeyValue",
+    "TranscriptKeyValueResult",
+    "TranscriptKeyValueResultVerdict",
+    "TranscriptMetricEvaluationResult",
+    "TranscriptMetricEvaluationResultComparator",
+    "TranscriptMetricEvaluationResultMetric",
     "TranscriptPlan",
+    "TranscriptReplay",
     "TranscriptWordConfidence",
     "TranscriptionEndpointingPlan",
     "TransferArtifact",
@@ -14929,7 +16538,7 @@ __all__ = [
     "TransferAssistantBackgroundSound",
     "TransferAssistantBackgroundSoundZero",
     "TransferAssistantFirstMessageMode",
-    "TransferAssistantHookAction",
+    "TransferAssistantHooksItem",
     "TransferAssistantModel",
     "TransferAssistantModelProvider",
     "TransferAssistantTranscriber",
@@ -14942,6 +16551,7 @@ __all__ = [
     "TransferAssistantTranscriber_Gladia",
     "TransferAssistantTranscriber_Google",
     "TransferAssistantTranscriber_Openai",
+    "TransferAssistantTranscriber_Reson8",
     "TransferAssistantTranscriber_Soniox",
     "TransferAssistantTranscriber_Speechmatics",
     "TransferAssistantTranscriber_Talkscriber",
@@ -14949,6 +16559,7 @@ __all__ = [
     "TransferAssistantTranscriber_Xai",
     "TransferAssistantVoice",
     "TransferAssistantVoice_11Labs",
+    "TransferAssistantVoice_AssemblyAi",
     "TransferAssistantVoice_Azure",
     "TransferAssistantVoice_Cartesia",
     "TransferAssistantVoice_CustomVoice",
@@ -14964,7 +16575,6 @@ __all__ = [
     "TransferAssistantVoice_RimeAi",
     "TransferAssistantVoice_Sesame",
     "TransferAssistantVoice_SmallestAi",
-    "TransferAssistantVoice_Tavus",
     "TransferAssistantVoice_Vapi",
     "TransferAssistantVoice_Wellsaid",
     "TransferAssistantVoice_Xai",
@@ -15018,6 +16628,132 @@ __all__ = [
     "TransferSuccessfulToolUserEditableMessagesItem_RequestResponseDelayed",
     "TransferSuccessfulToolUserEditableMessagesItem_RequestStart",
     "TransferSuccessfulToolUserEditableType",
+    "TransientAssistantDto",
+    "TransientAssistantDtoBackgroundSound",
+    "TransientAssistantDtoBackgroundSoundZero",
+    "TransientAssistantDtoClientMessagesItem",
+    "TransientAssistantDtoCredentialsItem",
+    "TransientAssistantDtoCredentialsItem_11Labs",
+    "TransientAssistantDtoCredentialsItem_Anthropic",
+    "TransientAssistantDtoCredentialsItem_AnthropicBedrock",
+    "TransientAssistantDtoCredentialsItem_Anyscale",
+    "TransientAssistantDtoCredentialsItem_AssemblyAi",
+    "TransientAssistantDtoCredentialsItem_Azure",
+    "TransientAssistantDtoCredentialsItem_AzureOpenai",
+    "TransientAssistantDtoCredentialsItem_ByoSipTrunk",
+    "TransientAssistantDtoCredentialsItem_Cartesia",
+    "TransientAssistantDtoCredentialsItem_Cerebras",
+    "TransientAssistantDtoCredentialsItem_Cloudflare",
+    "TransientAssistantDtoCredentialsItem_CustomCredential",
+    "TransientAssistantDtoCredentialsItem_CustomLlm",
+    "TransientAssistantDtoCredentialsItem_DeepSeek",
+    "TransientAssistantDtoCredentialsItem_Deepgram",
+    "TransientAssistantDtoCredentialsItem_Deepinfra",
+    "TransientAssistantDtoCredentialsItem_Email",
+    "TransientAssistantDtoCredentialsItem_Gcp",
+    "TransientAssistantDtoCredentialsItem_GhlOauth2Authorization",
+    "TransientAssistantDtoCredentialsItem_Gladia",
+    "TransientAssistantDtoCredentialsItem_Gohighlevel",
+    "TransientAssistantDtoCredentialsItem_Google",
+    "TransientAssistantDtoCredentialsItem_GoogleCalendarOauth2Authorization",
+    "TransientAssistantDtoCredentialsItem_GoogleCalendarOauth2Client",
+    "TransientAssistantDtoCredentialsItem_GoogleSheetsOauth2Authorization",
+    "TransientAssistantDtoCredentialsItem_GoogleVertex",
+    "TransientAssistantDtoCredentialsItem_Groq",
+    "TransientAssistantDtoCredentialsItem_Hume",
+    "TransientAssistantDtoCredentialsItem_InflectionAi",
+    "TransientAssistantDtoCredentialsItem_Inworld",
+    "TransientAssistantDtoCredentialsItem_Langfuse",
+    "TransientAssistantDtoCredentialsItem_Lmnt",
+    "TransientAssistantDtoCredentialsItem_Make",
+    "TransientAssistantDtoCredentialsItem_Microsoft",
+    "TransientAssistantDtoCredentialsItem_Minimax",
+    "TransientAssistantDtoCredentialsItem_Mistral",
+    "TransientAssistantDtoCredentialsItem_Neuphonic",
+    "TransientAssistantDtoCredentialsItem_Openai",
+    "TransientAssistantDtoCredentialsItem_Openrouter",
+    "TransientAssistantDtoCredentialsItem_PerplexityAi",
+    "TransientAssistantDtoCredentialsItem_Playht",
+    "TransientAssistantDtoCredentialsItem_Reson8",
+    "TransientAssistantDtoCredentialsItem_RimeAi",
+    "TransientAssistantDtoCredentialsItem_Runpod",
+    "TransientAssistantDtoCredentialsItem_S3",
+    "TransientAssistantDtoCredentialsItem_S3Compatible",
+    "TransientAssistantDtoCredentialsItem_SlackOauth2Authorization",
+    "TransientAssistantDtoCredentialsItem_SlackWebhook",
+    "TransientAssistantDtoCredentialsItem_SmallestAi",
+    "TransientAssistantDtoCredentialsItem_Soniox",
+    "TransientAssistantDtoCredentialsItem_Speechmatics",
+    "TransientAssistantDtoCredentialsItem_Supabase",
+    "TransientAssistantDtoCredentialsItem_Tavus",
+    "TransientAssistantDtoCredentialsItem_TogetherAi",
+    "TransientAssistantDtoCredentialsItem_Twilio",
+    "TransientAssistantDtoCredentialsItem_Vonage",
+    "TransientAssistantDtoCredentialsItem_Webhook",
+    "TransientAssistantDtoCredentialsItem_Wellsaid",
+    "TransientAssistantDtoCredentialsItem_Xai",
+    "TransientAssistantDtoFirstMessageMode",
+    "TransientAssistantDtoHooksItem",
+    "TransientAssistantDtoModel",
+    "TransientAssistantDtoModel_Anthropic",
+    "TransientAssistantDtoModel_AnthropicBedrock",
+    "TransientAssistantDtoModel_Anyscale",
+    "TransientAssistantDtoModel_Cerebras",
+    "TransientAssistantDtoModel_CustomLlm",
+    "TransientAssistantDtoModel_DeepSeek",
+    "TransientAssistantDtoModel_Deepinfra",
+    "TransientAssistantDtoModel_Google",
+    "TransientAssistantDtoModel_Groq",
+    "TransientAssistantDtoModel_InflectionAi",
+    "TransientAssistantDtoModel_Minimax",
+    "TransientAssistantDtoModel_Openai",
+    "TransientAssistantDtoModel_Openrouter",
+    "TransientAssistantDtoModel_PerplexityAi",
+    "TransientAssistantDtoModel_Phonic",
+    "TransientAssistantDtoModel_RimeAi",
+    "TransientAssistantDtoModel_TogetherAi",
+    "TransientAssistantDtoModel_Vapi",
+    "TransientAssistantDtoModel_Xai",
+    "TransientAssistantDtoServerMessagesItem",
+    "TransientAssistantDtoTranscriber",
+    "TransientAssistantDtoTranscriber_11Labs",
+    "TransientAssistantDtoTranscriber_AssemblyAi",
+    "TransientAssistantDtoTranscriber_Azure",
+    "TransientAssistantDtoTranscriber_Cartesia",
+    "TransientAssistantDtoTranscriber_CustomTranscriber",
+    "TransientAssistantDtoTranscriber_Deepgram",
+    "TransientAssistantDtoTranscriber_Gladia",
+    "TransientAssistantDtoTranscriber_Google",
+    "TransientAssistantDtoTranscriber_Openai",
+    "TransientAssistantDtoTranscriber_Reson8",
+    "TransientAssistantDtoTranscriber_Soniox",
+    "TransientAssistantDtoTranscriber_Speechmatics",
+    "TransientAssistantDtoTranscriber_Talkscriber",
+    "TransientAssistantDtoTranscriber_Vapi",
+    "TransientAssistantDtoTranscriber_Xai",
+    "TransientAssistantDtoVoice",
+    "TransientAssistantDtoVoice_11Labs",
+    "TransientAssistantDtoVoice_AssemblyAi",
+    "TransientAssistantDtoVoice_Azure",
+    "TransientAssistantDtoVoice_Cartesia",
+    "TransientAssistantDtoVoice_CustomVoice",
+    "TransientAssistantDtoVoice_Deepgram",
+    "TransientAssistantDtoVoice_Hume",
+    "TransientAssistantDtoVoice_Inworld",
+    "TransientAssistantDtoVoice_Lmnt",
+    "TransientAssistantDtoVoice_Microsoft",
+    "TransientAssistantDtoVoice_Minimax",
+    "TransientAssistantDtoVoice_Neuphonic",
+    "TransientAssistantDtoVoice_Openai",
+    "TransientAssistantDtoVoice_Playht",
+    "TransientAssistantDtoVoice_RimeAi",
+    "TransientAssistantDtoVoice_Sesame",
+    "TransientAssistantDtoVoice_SmallestAi",
+    "TransientAssistantDtoVoice_Vapi",
+    "TransientAssistantDtoVoice_Wellsaid",
+    "TransientAssistantDtoVoice_Xai",
+    "TransientAssistantDtoVoicemailDetection",
+    "TransientAssistantDtoVoicemailDetectionZero",
     "TransientTwilioPhoneNumber",
     "TransientTwilioPhoneNumberFallbackDestination",
     "TransientTwilioPhoneNumberFallbackDestination_Number",
@@ -15031,6 +16767,7 @@ __all__ = [
     "TransportCost",
     "TransportCostProvider",
     "TurnLatency",
+    "TurnLatencyUnmeasuredItem",
     "TwilioCredential",
     "TwilioCredentialProvider",
     "TwilioPhoneNumber",
@@ -15099,6 +16836,7 @@ __all__ = [
     "UpdateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Authorization",
     "UpdateAssistantDraftDtoCredentialsItem_GoogleCalendarOauth2Client",
     "UpdateAssistantDraftDtoCredentialsItem_GoogleSheetsOauth2Authorization",
+    "UpdateAssistantDraftDtoCredentialsItem_GoogleVertex",
     "UpdateAssistantDraftDtoCredentialsItem_Groq",
     "UpdateAssistantDraftDtoCredentialsItem_Hume",
     "UpdateAssistantDraftDtoCredentialsItem_InflectionAi",
@@ -15114,6 +16852,7 @@ __all__ = [
     "UpdateAssistantDraftDtoCredentialsItem_Openrouter",
     "UpdateAssistantDraftDtoCredentialsItem_PerplexityAi",
     "UpdateAssistantDraftDtoCredentialsItem_Playht",
+    "UpdateAssistantDraftDtoCredentialsItem_Reson8",
     "UpdateAssistantDraftDtoCredentialsItem_RimeAi",
     "UpdateAssistantDraftDtoCredentialsItem_Runpod",
     "UpdateAssistantDraftDtoCredentialsItem_S3",
@@ -15148,6 +16887,8 @@ __all__ = [
     "UpdateAssistantDraftDtoModel_Openai",
     "UpdateAssistantDraftDtoModel_Openrouter",
     "UpdateAssistantDraftDtoModel_PerplexityAi",
+    "UpdateAssistantDraftDtoModel_Phonic",
+    "UpdateAssistantDraftDtoModel_RimeAi",
     "UpdateAssistantDraftDtoModel_TogetherAi",
     "UpdateAssistantDraftDtoModel_Vapi",
     "UpdateAssistantDraftDtoModel_Xai",
@@ -15162,6 +16903,7 @@ __all__ = [
     "UpdateAssistantDraftDtoTranscriber_Gladia",
     "UpdateAssistantDraftDtoTranscriber_Google",
     "UpdateAssistantDraftDtoTranscriber_Openai",
+    "UpdateAssistantDraftDtoTranscriber_Reson8",
     "UpdateAssistantDraftDtoTranscriber_Soniox",
     "UpdateAssistantDraftDtoTranscriber_Speechmatics",
     "UpdateAssistantDraftDtoTranscriber_Talkscriber",
@@ -15169,6 +16911,7 @@ __all__ = [
     "UpdateAssistantDraftDtoTranscriber_Xai",
     "UpdateAssistantDraftDtoVoice",
     "UpdateAssistantDraftDtoVoice_11Labs",
+    "UpdateAssistantDraftDtoVoice_AssemblyAi",
     "UpdateAssistantDraftDtoVoice_Azure",
     "UpdateAssistantDraftDtoVoice_Cartesia",
     "UpdateAssistantDraftDtoVoice_CustomVoice",
@@ -15184,7 +16927,6 @@ __all__ = [
     "UpdateAssistantDraftDtoVoice_RimeAi",
     "UpdateAssistantDraftDtoVoice_Sesame",
     "UpdateAssistantDraftDtoVoice_SmallestAi",
-    "UpdateAssistantDraftDtoVoice_Tavus",
     "UpdateAssistantDraftDtoVoice_Vapi",
     "UpdateAssistantDraftDtoVoice_Wellsaid",
     "UpdateAssistantDraftDtoVoice_Xai",
@@ -15346,6 +17088,8 @@ __all__ = [
     "UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestFailed",
     "UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestResponseDelayed",
     "UpdateGoogleSheetsRowAppendToolDtoMessagesItem_RequestStart",
+    "UpdateGoogleVertexCredentialDto",
+    "UpdateGoogleVertexCredentialDtoProvider",
     "UpdateGroqCredentialDto",
     "UpdateGroqCredentialDtoProvider",
     "UpdateHandoffToolDto",
@@ -15424,6 +17168,8 @@ __all__ = [
     "UpdateQueryToolDtoMessagesItem_RequestFailed",
     "UpdateQueryToolDtoMessagesItem_RequestResponseDelayed",
     "UpdateQueryToolDtoMessagesItem_RequestStart",
+    "UpdateReson8CredentialDto",
+    "UpdateReson8CredentialDtoProvider",
     "UpdateRimeAiCredentialDto",
     "UpdateRimeAiCredentialDtoProvider",
     "UpdateRunpodCredentialDto",
@@ -15441,6 +17187,8 @@ __all__ = [
     "UpdateSipRequestToolDtoMessagesItem_RequestResponseDelayed",
     "UpdateSipRequestToolDtoMessagesItem_RequestStart",
     "UpdateSipRequestToolDtoVerb",
+    "UpdateSkillDto",
+    "UpdateSkillVersionMetadataDto",
     "UpdateSlackOAuth2AuthorizationCredentialDto",
     "UpdateSlackOAuth2AuthorizationCredentialDtoProvider",
     "UpdateSlackSendMessageToolDto",
@@ -15616,6 +17364,7 @@ __all__ = [
     "UpdateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Authorization",
     "UpdateWorkflowDtoCredentialsItem_GoogleCalendarOauth2Client",
     "UpdateWorkflowDtoCredentialsItem_GoogleSheetsOauth2Authorization",
+    "UpdateWorkflowDtoCredentialsItem_GoogleVertex",
     "UpdateWorkflowDtoCredentialsItem_Groq",
     "UpdateWorkflowDtoCredentialsItem_Hume",
     "UpdateWorkflowDtoCredentialsItem_InflectionAi",
@@ -15631,6 +17380,7 @@ __all__ = [
     "UpdateWorkflowDtoCredentialsItem_Openrouter",
     "UpdateWorkflowDtoCredentialsItem_PerplexityAi",
     "UpdateWorkflowDtoCredentialsItem_Playht",
+    "UpdateWorkflowDtoCredentialsItem_Reson8",
     "UpdateWorkflowDtoCredentialsItem_RimeAi",
     "UpdateWorkflowDtoCredentialsItem_Runpod",
     "UpdateWorkflowDtoCredentialsItem_S3",
@@ -15668,6 +17418,7 @@ __all__ = [
     "UpdateWorkflowDtoTranscriber_Gladia",
     "UpdateWorkflowDtoTranscriber_Google",
     "UpdateWorkflowDtoTranscriber_Openai",
+    "UpdateWorkflowDtoTranscriber_Reson8",
     "UpdateWorkflowDtoTranscriber_Soniox",
     "UpdateWorkflowDtoTranscriber_Speechmatics",
     "UpdateWorkflowDtoTranscriber_Talkscriber",
@@ -15675,6 +17426,7 @@ __all__ = [
     "UpdateWorkflowDtoTranscriber_Xai",
     "UpdateWorkflowDtoVoice",
     "UpdateWorkflowDtoVoice_11Labs",
+    "UpdateWorkflowDtoVoice_AssemblyAi",
     "UpdateWorkflowDtoVoice_Azure",
     "UpdateWorkflowDtoVoice_Cartesia",
     "UpdateWorkflowDtoVoice_CustomVoice",
@@ -15690,7 +17442,6 @@ __all__ = [
     "UpdateWorkflowDtoVoice_RimeAi",
     "UpdateWorkflowDtoVoice_Sesame",
     "UpdateWorkflowDtoVoice_SmallestAi",
-    "UpdateWorkflowDtoVoice_Tavus",
     "UpdateWorkflowDtoVoice_Vapi",
     "UpdateWorkflowDtoVoice_Wellsaid",
     "UpdateWorkflowDtoVoice_Xai",
@@ -15698,10 +17449,13 @@ __all__ = [
     "UpdateWorkflowDtoVoicemailDetectionZero",
     "UpdateXAiCredentialDto",
     "UpdateXAiCredentialDtoProvider",
-    "User",
     "UserMessage",
     "UserMessageConfidenceSource",
     "UserMessageMetadata",
+    "UserWithRole",
+    "UserWithRoleRole",
+    "UserWithRoleRoleZero",
+    "ValidateBackgroundSoundUrlDto",
     "VapiCost",
     "VapiCostSubType",
     "VapiModel",
@@ -15729,7 +17483,6 @@ __all__ = [
     "VapiModelToolsItem_TextEditor",
     "VapiModelToolsItem_TransferCall",
     "VapiModelToolsItem_Voicemail",
-    "VapiModelVersion",
     "VapiPhoneNumber",
     "VapiPhoneNumberFallbackDestination",
     "VapiPhoneNumberFallbackDestination_Number",
@@ -15755,6 +17508,8 @@ __all__ = [
     "VapiVoiceCloneDto",
     "VapiVoiceLanguage",
     "VapiVoiceVersion",
+    "VapiVoiceVoiceId",
+    "VapiVoiceVoiceIdZero",
     "VapiVoicemailDetectionPlan",
     "VapiVoicemailDetectionPlanProvider",
     "VapiVoicemailDetectionPlanType",
@@ -15840,6 +17595,7 @@ __all__ = [
     "WorkflowCredentialsItem_GoogleCalendarOauth2Authorization",
     "WorkflowCredentialsItem_GoogleCalendarOauth2Client",
     "WorkflowCredentialsItem_GoogleSheetsOauth2Authorization",
+    "WorkflowCredentialsItem_GoogleVertex",
     "WorkflowCredentialsItem_Groq",
     "WorkflowCredentialsItem_Hume",
     "WorkflowCredentialsItem_InflectionAi",
@@ -15855,6 +17611,7 @@ __all__ = [
     "WorkflowCredentialsItem_Openrouter",
     "WorkflowCredentialsItem_PerplexityAi",
     "WorkflowCredentialsItem_Playht",
+    "WorkflowCredentialsItem_Reson8",
     "WorkflowCredentialsItem_RimeAi",
     "WorkflowCredentialsItem_Runpod",
     "WorkflowCredentialsItem_S3",
@@ -15888,6 +17645,7 @@ __all__ = [
     "WorkflowNodesItem_Tool",
     "WorkflowOpenAiModel",
     "WorkflowOpenAiModelModel",
+    "WorkflowOpenAiModelReasoningEffort",
     "WorkflowOverrides",
     "WorkflowTranscriber",
     "WorkflowTranscriber_11Labs",
@@ -15899,6 +17657,7 @@ __all__ = [
     "WorkflowTranscriber_Gladia",
     "WorkflowTranscriber_Google",
     "WorkflowTranscriber_Openai",
+    "WorkflowTranscriber_Reson8",
     "WorkflowTranscriber_Soniox",
     "WorkflowTranscriber_Speechmatics",
     "WorkflowTranscriber_Talkscriber",
@@ -15933,6 +17692,7 @@ __all__ = [
     "WorkflowUserEditableCredentialsItem_GoogleCalendarOauth2Authorization",
     "WorkflowUserEditableCredentialsItem_GoogleCalendarOauth2Client",
     "WorkflowUserEditableCredentialsItem_GoogleSheetsOauth2Authorization",
+    "WorkflowUserEditableCredentialsItem_GoogleVertex",
     "WorkflowUserEditableCredentialsItem_Groq",
     "WorkflowUserEditableCredentialsItem_Hume",
     "WorkflowUserEditableCredentialsItem_InflectionAi",
@@ -15948,6 +17708,7 @@ __all__ = [
     "WorkflowUserEditableCredentialsItem_Openrouter",
     "WorkflowUserEditableCredentialsItem_PerplexityAi",
     "WorkflowUserEditableCredentialsItem_Playht",
+    "WorkflowUserEditableCredentialsItem_Reson8",
     "WorkflowUserEditableCredentialsItem_RimeAi",
     "WorkflowUserEditableCredentialsItem_Runpod",
     "WorkflowUserEditableCredentialsItem_S3",
@@ -15985,6 +17746,7 @@ __all__ = [
     "WorkflowUserEditableTranscriber_Gladia",
     "WorkflowUserEditableTranscriber_Google",
     "WorkflowUserEditableTranscriber_Openai",
+    "WorkflowUserEditableTranscriber_Reson8",
     "WorkflowUserEditableTranscriber_Soniox",
     "WorkflowUserEditableTranscriber_Speechmatics",
     "WorkflowUserEditableTranscriber_Talkscriber",
@@ -15992,6 +17754,7 @@ __all__ = [
     "WorkflowUserEditableTranscriber_Xai",
     "WorkflowUserEditableVoice",
     "WorkflowUserEditableVoice_11Labs",
+    "WorkflowUserEditableVoice_AssemblyAi",
     "WorkflowUserEditableVoice_Azure",
     "WorkflowUserEditableVoice_Cartesia",
     "WorkflowUserEditableVoice_CustomVoice",
@@ -16007,7 +17770,6 @@ __all__ = [
     "WorkflowUserEditableVoice_RimeAi",
     "WorkflowUserEditableVoice_Sesame",
     "WorkflowUserEditableVoice_SmallestAi",
-    "WorkflowUserEditableVoice_Tavus",
     "WorkflowUserEditableVoice_Vapi",
     "WorkflowUserEditableVoice_Wellsaid",
     "WorkflowUserEditableVoice_Xai",
@@ -16015,6 +17777,7 @@ __all__ = [
     "WorkflowUserEditableVoicemailDetectionZero",
     "WorkflowVoice",
     "WorkflowVoice_11Labs",
+    "WorkflowVoice_AssemblyAi",
     "WorkflowVoice_Azure",
     "WorkflowVoice_Cartesia",
     "WorkflowVoice_CustomVoice",
@@ -16030,7 +17793,6 @@ __all__ = [
     "WorkflowVoice_RimeAi",
     "WorkflowVoice_Sesame",
     "WorkflowVoice_SmallestAi",
-    "WorkflowVoice_Tavus",
     "WorkflowVoice_Vapi",
     "WorkflowVoice_Wellsaid",
     "WorkflowVoice_Xai",
@@ -16070,6 +17832,7 @@ __all__ = [
     "XaiVoice",
     "XaiVoiceLanguage",
     "XaiVoiceVoiceId",
+    "XaiVoiceVoiceIdZero",
     "XssSecurityFilter",
     "XssSecurityFilterType",
 ]

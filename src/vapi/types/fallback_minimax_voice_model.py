@@ -3,5 +3,14 @@
 import typing
 
 FallbackMinimaxVoiceModel = typing.Union[
-    typing.Literal["speech-02-hd", "speech-02-turbo", "speech-2.5-turbo-preview"], typing.Any
+    typing.Literal[
+        "speech-02-hd",
+        "speech-02-turbo",
+        "speech-2.5-turbo-preview",
+        "speech-2.6-hd",
+        "speech-2.6-turbo",
+        "speech-2.8-hd",
+        "speech-2.8-turbo",
+    ],
+    typing.Any,
 ]

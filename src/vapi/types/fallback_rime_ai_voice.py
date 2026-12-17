@@ -8,7 +8,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .chunk_plan import ChunkPlan
-from .fallback_rime_ai_voice_id import FallbackRimeAiVoiceId
 from .fallback_rime_ai_voice_language import FallbackRimeAiVoiceLanguage
 from .fallback_rime_ai_voice_model import FallbackRimeAiVoiceModel
 
@@ -25,11 +24,7 @@ class FallbackRimeAiVoice(UncheckedBaseModel):
             alias="cachingEnabled", description="This is the flag to toggle voice caching for the assistant."
         ),
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackRimeAiVoiceId,
-        FieldMetadata(alias="voiceId"),
-        pydantic.Field(alias="voiceId", description="This is the provider-specific ID that will be used."),
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     model: typing.Optional[FallbackRimeAiVoiceModel] = pydantic.Field(default=None)
     """
     This is the model that will be used. Defaults to 'arcana' when not specified.

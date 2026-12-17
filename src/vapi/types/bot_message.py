@@ -24,6 +24,11 @@ class BotMessage(UncheckedBaseModel):
     The message content from the bot.
     """
 
+    interrupted: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    The assistant was interrupted. Some of this text may not have been played.
+    """
+
     time: float = pydantic.Field()
     """
     The timestamp when the message was sent.

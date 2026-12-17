@@ -26,6 +26,16 @@ class ToolRejectionPlan(UncheckedBaseModel):
     @default [] - Empty array means tool always executes
     """
 
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    This is the message sent to the model as the tool result when this plan rejects a tool call.
+    
+    If not set, the model receives "Tool call rejected based on configured rejection plan".
+    The text is sent as written; it is not rendered as a template.
+    Takes effect only for orgs with the `enable-tool-rejection-custom-message` flag on.
+    Do not put secrets here: it is sent to the model and logged.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:
