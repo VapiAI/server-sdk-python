@@ -19,6 +19,7 @@ from .server_message_knowledge_base_request import ServerMessageKnowledgeBaseReq
 from .server_message_language_change_detected import ServerMessageLanguageChangeDetected
 from .server_message_model_output import ServerMessageModelOutput
 from .server_message_phone_call_control import ServerMessagePhoneCallControl
+from .server_message_provider_failed import ServerMessageProviderFailed
 from .server_message_session_created import ServerMessageSessionCreated
 from .server_message_session_deleted import ServerMessageSessionDeleted
 from .server_message_session_updated import ServerMessageSessionUpdated
@@ -61,5 +62,6 @@ ServerMessageMessage = typing.Union[
     ServerMessageCallDeleted,
     ServerMessageCallDeleteFailed,
     ServerMessageCallArtifactUpload,
+    ServerMessageProviderFailed,
     ServerMessageCampaignPredial,
 ]

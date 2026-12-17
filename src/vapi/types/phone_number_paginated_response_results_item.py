@@ -183,6 +183,11 @@ class PhoneNumberPaginatedResponseResultsItem_Vapi(UncheckedBaseModel):
         pydantic.Field(alias="fallbackDestination"),
     ] = None
     hooks: typing.Optional[typing.List[VapiPhoneNumberHooksItem]] = None
+    number_desired_area_code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="numberDesiredAreaCode"),
+        pydantic.Field(alias="numberDesiredAreaCode"),
+    ] = None
     id: str
     org_id: typing_extensions.Annotated[str, FieldMetadata(alias="orgId"), pydantic.Field(alias="orgId")]
     created_at: typing_extensions.Annotated[
@@ -204,11 +209,6 @@ class PhoneNumberPaginatedResponseResultsItem_Vapi(UncheckedBaseModel):
         typing.Optional[str], FieldMetadata(alias="squadId"), pydantic.Field(alias="squadId")
     ] = None
     server: typing.Optional[Server] = None
-    number_desired_area_code: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="numberDesiredAreaCode"),
-        pydantic.Field(alias="numberDesiredAreaCode"),
-    ] = None
     sip_uri: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="sipUri"), pydantic.Field(alias="sipUri")
     ] = None

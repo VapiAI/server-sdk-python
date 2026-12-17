@@ -8,7 +8,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .chunk_plan import ChunkPlan
-from .fallback_smallest_ai_voice_id import FallbackSmallestAiVoiceId
 from .fallback_smallest_ai_voice_model import FallbackSmallestAiVoiceModel
 
 
@@ -24,11 +23,7 @@ class FallbackSmallestAiVoice(UncheckedBaseModel):
             alias="cachingEnabled", description="This is the flag to toggle voice caching for the assistant."
         ),
     ] = None
-    voice_id: typing_extensions.Annotated[
-        FallbackSmallestAiVoiceId,
-        FieldMetadata(alias="voiceId"),
-        pydantic.Field(alias="voiceId", description="This is the provider-specific ID that will be used."),
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     model: typing.Optional[FallbackSmallestAiVoiceModel] = pydantic.Field(default=None)
     """
     Smallest AI voice model to use. Defaults to 'lightning' when not specified.

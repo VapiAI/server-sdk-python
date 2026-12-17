@@ -4,6 +4,9 @@ import typing
 
 JsonQueryOnCallTableWithNumberTypeColumnColumn = typing.Union[
     typing.Literal[
+        "averageGptLiveHandoffLatency",
+        "averageGptLiveReasonerStepLatency",
+        "averageGptLiveToolLatency",
         "cost",
         "duration",
         "averageModelLatency",

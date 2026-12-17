@@ -10,6 +10,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .chunk_plan import ChunkPlan
 from .fallback_plan import FallbackPlan
 from .sesame_voice_model import SesameVoiceModel
+from .sesame_voice_voice_id import SesameVoiceVoiceId
 
 
 class SesameVoice(UncheckedBaseModel):
@@ -25,9 +26,9 @@ class SesameVoice(UncheckedBaseModel):
         ),
     ] = None
     voice_id: typing_extensions.Annotated[
-        str,
+        SesameVoiceVoiceId,
         FieldMetadata(alias="voiceId"),
-        pydantic.Field(alias="voiceId", description="This is the provider-specific ID that will be used."),
+        pydantic.Field(alias="voiceId", description="Use a built-in Sesame voice name or a custom voice UUID."),
     ]
     model: SesameVoiceModel = pydantic.Field()
     """

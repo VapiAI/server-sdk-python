@@ -9,7 +9,8 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.serialization import FieldMetadata
 from ...core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
-from ...types.azure_voice_id import AzureVoiceId
+from ...types.assembly_ai_voice_language import AssemblyAiVoiceLanguage
+from ...types.assembly_ai_voice_model import AssemblyAiVoiceModel
 from ...types.cartesia_experimental_controls import CartesiaExperimentalControls
 from ...types.cartesia_generation_config import CartesiaGenerationConfig
 from ...types.cartesia_voice_language import CartesiaVoiceLanguage
@@ -18,14 +19,12 @@ from ...types.chunk_plan import ChunkPlan
 from ...types.deepgram_voice_id import DeepgramVoiceId
 from ...types.deepgram_voice_model import DeepgramVoiceModel
 from ...types.eleven_labs_pronunciation_dictionary_locator import ElevenLabsPronunciationDictionaryLocator
-from ...types.eleven_labs_voice_id import ElevenLabsVoiceId
 from ...types.eleven_labs_voice_model import ElevenLabsVoiceModel
 from ...types.fallback_plan import FallbackPlan
 from ...types.hume_voice_model import HumeVoiceModel
 from ...types.inworld_voice_language_code import InworldVoiceLanguageCode
 from ...types.inworld_voice_model import InworldVoiceModel
 from ...types.inworld_voice_voice_id import InworldVoiceVoiceId
-from ...types.lmnt_voice_id import LmntVoiceId
 from ...types.lmnt_voice_language import LmntVoiceLanguage
 from ...types.microsoft_voice_role import MicrosoftVoiceRole
 from ...types.microsoft_voice_style import MicrosoftVoiceStyle
@@ -38,24 +37,52 @@ from ...types.neuphonic_voice_model import NeuphonicVoiceModel
 from ...types.open_ai_voice_id import OpenAiVoiceId
 from ...types.open_ai_voice_model import OpenAiVoiceModel
 from ...types.play_ht_voice_emotion import PlayHtVoiceEmotion
-from ...types.play_ht_voice_id import PlayHtVoiceId
 from ...types.play_ht_voice_language import PlayHtVoiceLanguage
 from ...types.play_ht_voice_model import PlayHtVoiceModel
-from ...types.rime_ai_voice_id import RimeAiVoiceId
 from ...types.rime_ai_voice_language import RimeAiVoiceLanguage
 from ...types.rime_ai_voice_model import RimeAiVoiceModel
 from ...types.server import Server
 from ...types.sesame_voice_model import SesameVoiceModel
-from ...types.smallest_ai_voice_id import SmallestAiVoiceId
+from ...types.sesame_voice_voice_id import SesameVoiceVoiceId
 from ...types.smallest_ai_voice_model import SmallestAiVoiceModel
-from ...types.tavus_conversation_properties import TavusConversationProperties
-from ...types.tavus_voice_voice_id import TavusVoiceVoiceId
 from ...types.vapi_pronunciation_dictionary_locator import VapiPronunciationDictionaryLocator
 from ...types.vapi_voice_language import VapiVoiceLanguage
 from ...types.vapi_voice_version import VapiVoiceVersion
+from ...types.vapi_voice_voice_id import VapiVoiceVoiceId
 from ...types.well_said_voice_model import WellSaidVoiceModel
 from ...types.xai_voice_language import XaiVoiceLanguage
 from ...types.xai_voice_voice_id import XaiVoiceVoiceId
+
+
+class UpdateAssistantDtoVoice_AssemblyAi(UncheckedBaseModel):
+    """
+    These are the options for the assistant's voice.
+    """
+
+    provider: typing.Literal["assembly-ai"] = "assembly-ai"
+    caching_enabled: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
+    ] = None
+    voice_id: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ] = None
+    model: typing.Optional[AssemblyAiVoiceModel] = None
+    language: typing.Optional[AssemblyAiVoiceLanguage] = None
+    chunk_plan: typing_extensions.Annotated[
+        typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
+    ] = None
+    fallback_plan: typing_extensions.Annotated[
+        typing.Optional[FallbackPlan], FieldMetadata(alias="fallbackPlan"), pydantic.Field(alias="fallbackPlan")
+    ] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
 
 
 class UpdateAssistantDtoVoice_Azure(UncheckedBaseModel):
@@ -67,7 +94,7 @@ class UpdateAssistantDtoVoice_Azure(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[AzureVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     chunk_plan: typing_extensions.Annotated[
         typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
     ] = None
@@ -202,9 +229,7 @@ class UpdateAssistantDtoVoice_11Labs(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        ElevenLabsVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     stability: typing.Optional[float] = None
     similarity_boost: typing_extensions.Annotated[
         typing.Optional[float], FieldMetadata(alias="similarityBoost"), pydantic.Field(alias="similarityBoost")
@@ -290,7 +315,7 @@ class UpdateAssistantDtoVoice_Lmnt(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[LmntVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     speed: typing.Optional[float] = None
     language: typing.Optional[LmntVoiceLanguage] = None
     chunk_plan: typing_extensions.Annotated[
@@ -381,9 +406,7 @@ class UpdateAssistantDtoVoice_Playht(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        PlayHtVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     speed: typing.Optional[float] = None
     temperature: typing.Optional[float] = None
     emotion: typing.Optional[PlayHtVoiceEmotion] = None
@@ -458,9 +481,7 @@ class UpdateAssistantDtoVoice_RimeAi(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        RimeAiVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     model: typing.Optional[RimeAiVoiceModel] = None
     speed: typing.Optional[float] = None
     pause_between_brackets: typing_extensions.Annotated[
@@ -504,61 +525,12 @@ class UpdateAssistantDtoVoice_SmallestAi(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[
-        SmallestAiVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     model: typing.Optional[SmallestAiVoiceModel] = None
     speed: typing.Optional[float] = None
     chunk_plan: typing_extensions.Annotated[
         typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
     ] = None
-    fallback_plan: typing_extensions.Annotated[
-        typing.Optional[FallbackPlan], FieldMetadata(alias="fallbackPlan"), pydantic.Field(alias="fallbackPlan")
-    ] = None
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
-
-
-class UpdateAssistantDtoVoice_Tavus(UncheckedBaseModel):
-    """
-    These are the options for the assistant's voice.
-    """
-
-    provider: typing.Literal["tavus"] = "tavus"
-    caching_enabled: typing_extensions.Annotated[
-        typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
-    ] = None
-    voice_id: typing_extensions.Annotated[
-        TavusVoiceVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
-    ]
-    chunk_plan: typing_extensions.Annotated[
-        typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
-    ] = None
-    persona_id: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="personaId"), pydantic.Field(alias="personaId")
-    ] = None
-    callback_url: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="callbackUrl"), pydantic.Field(alias="callbackUrl")
-    ] = None
-    conversation_name: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="conversationName"), pydantic.Field(alias="conversationName")
-    ] = None
-    conversational_context: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="conversationalContext"),
-        pydantic.Field(alias="conversationalContext"),
-    ] = None
-    custom_greeting: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="customGreeting"), pydantic.Field(alias="customGreeting")
-    ] = None
-    properties: typing.Optional[TavusConversationProperties] = None
     fallback_plan: typing_extensions.Annotated[
         typing.Optional[FallbackPlan], FieldMetadata(alias="fallbackPlan"), pydantic.Field(alias="fallbackPlan")
     ] = None
@@ -582,7 +554,9 @@ class UpdateAssistantDtoVoice_Vapi(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[str, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
+    voice_id: typing_extensions.Annotated[
+        VapiVoiceVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ]
     version: typing.Optional[VapiVoiceVersion] = None
     speed: typing.Optional[float] = None
     language: typing.Optional[VapiVoiceLanguage] = None
@@ -614,7 +588,9 @@ class UpdateAssistantDtoVoice_Sesame(UncheckedBaseModel):
     caching_enabled: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="cachingEnabled"), pydantic.Field(alias="cachingEnabled")
     ] = None
-    voice_id: typing_extensions.Annotated[str, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
+    voice_id: typing_extensions.Annotated[
+        SesameVoiceVoiceId, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")
+    ]
     model: SesameVoiceModel
     chunk_plan: typing_extensions.Annotated[
         typing.Optional[ChunkPlan], FieldMetadata(alias="chunkPlan"), pydantic.Field(alias="chunkPlan")
@@ -788,6 +764,7 @@ class UpdateAssistantDtoVoice_Microsoft(UncheckedBaseModel):
 
 UpdateAssistantDtoVoice = typing_extensions.Annotated[
     typing.Union[
+        UpdateAssistantDtoVoice_AssemblyAi,
         UpdateAssistantDtoVoice_Azure,
         UpdateAssistantDtoVoice_Cartesia,
         UpdateAssistantDtoVoice_CustomVoice,
@@ -801,7 +778,6 @@ UpdateAssistantDtoVoice = typing_extensions.Annotated[
         UpdateAssistantDtoVoice_Wellsaid,
         UpdateAssistantDtoVoice_RimeAi,
         UpdateAssistantDtoVoice_SmallestAi,
-        UpdateAssistantDtoVoice_Tavus,
         UpdateAssistantDtoVoice_Vapi,
         UpdateAssistantDtoVoice_Sesame,
         UpdateAssistantDtoVoice_Inworld,

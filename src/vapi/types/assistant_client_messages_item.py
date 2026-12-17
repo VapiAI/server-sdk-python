@@ -23,6 +23,7 @@ AssistantClientMessagesItem = typing.Union[
         "voice-input",
         "workflow.node.started",
         "assistant.started",
+        "guardrail-event",
     ],
     typing.Any,
 ]

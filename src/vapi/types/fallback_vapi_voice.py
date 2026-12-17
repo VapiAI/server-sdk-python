@@ -10,6 +10,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .chunk_plan import ChunkPlan
 from .fallback_vapi_voice_language import FallbackVapiVoiceLanguage
 from .fallback_vapi_voice_version import FallbackVapiVoiceVersion
+from .fallback_vapi_voice_voice_id import FallbackVapiVoiceVoiceId
 from .vapi_pronunciation_dictionary_locator import VapiPronunciationDictionaryLocator
 
 
@@ -26,11 +27,11 @@ class FallbackVapiVoice(UncheckedBaseModel):
         ),
     ] = None
     voice_id: typing_extensions.Annotated[
-        str,
+        FallbackVapiVoiceVoiceId,
         FieldMetadata(alias="voiceId"),
         pydantic.Field(
             alias="voiceId",
-            description="The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).",
+            description="The voice to use: a built-in Vapi voice name, or a cloned voice ID with version 2 or latest.",
         ),
     ]
     version: typing.Optional[FallbackVapiVoiceVersion] = pydantic.Field(default=None)

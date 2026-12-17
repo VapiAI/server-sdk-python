@@ -15,13 +15,16 @@ class GeminiMultimodalLiveSpeechConfig(UncheckedBaseModel):
     Speech-output configuration for Gemini Multimodal Live.
     """
 
+    language_code: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="languageCode"), pydantic.Field(alias="languageCode")
+    ] = None
     voice_config: typing_extensions.Annotated[
-        GeminiMultimodalLiveVoiceConfig,
+        typing.Optional[GeminiMultimodalLiveVoiceConfig],
         FieldMetadata(alias="voiceConfig"),
         pydantic.Field(
             alias="voiceConfig", description="Voice configuration used for Gemini Multimodal Live speech output."
         ),
-    ]
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

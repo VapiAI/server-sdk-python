@@ -11,6 +11,7 @@ from .chunk_plan import ChunkPlan
 from .vapi_pronunciation_dictionary_locator import VapiPronunciationDictionaryLocator
 from .vapi_voice_language import VapiVoiceLanguage
 from .vapi_voice_version import VapiVoiceVersion
+from .vapi_voice_voice_id import VapiVoiceVoiceId
 
 
 class VapiVoice(UncheckedBaseModel):
@@ -26,11 +27,11 @@ class VapiVoice(UncheckedBaseModel):
         ),
     ] = None
     voice_id: typing_extensions.Annotated[
-        str,
+        VapiVoiceVoiceId,
         FieldMetadata(alias="voiceId"),
         pydantic.Field(
             alias="voiceId",
-            description="The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).",
+            description="The voice to use: a built-in Vapi voice name, or a cloned voice ID with version 2 or latest.",
         ),
     ]
     version: typing.Optional[VapiVoiceVersion] = pydantic.Field(default=None)

@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .backoff_plan_type import BackoffPlanType
 
 
 class BackoffPlan(UncheckedBaseModel):
@@ -14,7 +15,7 @@ class BackoffPlan(UncheckedBaseModel):
     Controls retry behavior for failed server requests, including strategy, maximum retries, base delay, and status codes excluded from retries.
     """
 
-    type: typing.Dict[str, typing.Any] = pydantic.Field()
+    type: typing.Optional[BackoffPlanType] = pydantic.Field(default=None)
     """
     This is the type of backoff plan to use. Defaults to fixed.
     
@@ -22,11 +23,11 @@ class BackoffPlan(UncheckedBaseModel):
     """
 
     max_retries: typing_extensions.Annotated[
-        float,
+        int,
         FieldMetadata(alias="maxRetries"),
         pydantic.Field(
             alias="maxRetries",
-            description="This is the maximum number of retries to attempt if the request fails. Defaults to 0 (no retries).\n\n@default 0",
+            description="Maximum number of retries after the initial request. For example, `3` sends the request up to 4 times. A value of `0` sends it once, with no retries. Fractions are rounded down. Defaults to 0.",
         ),
     ]
     base_delay_seconds: typing_extensions.Annotated[

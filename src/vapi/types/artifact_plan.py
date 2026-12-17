@@ -10,6 +10,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, update_forward_refs
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .artifact_plan_recording_format import ArtifactPlanRecordingFormat
+from .artifact_plan_video_recording_resolution import ArtifactPlanVideoRecordingResolution
 from .create_scorecard_dto import CreateScorecardDto
 from .create_structured_output_dto import CreateStructuredOutputDto
 from .transcript_plan import TranscriptPlan
@@ -50,6 +51,14 @@ class ArtifactPlan(UncheckedBaseModel):
         pydantic.Field(
             alias="videoRecordingEnabled",
             description="This determines whether the video is recorded during the call. Defaults to false. Only relevant for `webCall` type.\n\nYou can find the video recording at `call.artifact.videoRecordingUrl` after the call is ended.\n\n@default false",
+        ),
+    ] = None
+    video_recording_resolution: typing_extensions.Annotated[
+        typing.Optional[ArtifactPlanVideoRecordingResolution],
+        FieldMetadata(alias="videoRecordingResolution"),
+        pydantic.Field(
+            alias="videoRecordingResolution",
+            description="Resolution of web call video recordings. Defaults to `720p`.\nOlder web SDKs still use `720p` when retrying from the client.",
         ),
     ] = None
     full_message_history_enabled: typing_extensions.Annotated[
@@ -152,6 +161,14 @@ class ArtifactPlan(UncheckedBaseModel):
         pydantic.Field(
             alias="loggingPath",
             description="This is the path where the call logs will be uploaded. This is only used if you have provided S3 or GCP credentials on the Provider Credentials page in the Dashboard.\n\nIf credential.s3PathPrefix or credential.bucketPlan.path is set, this will append to it.\n\nUsage:\n- If you want to upload the call logs to a specific path, set this to the path. Example: `/my-assistant-logs`.\n- If you want to upload the call logs to the root of the bucket, set this to `/`.\n\n@default '/'",
+        ),
+    ] = None
+    call_report_path: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="callReportPath"),
+        pydantic.Field(
+            alias="callReportPath",
+            description="This is the folder where the end-of-call report (`<callId>.json`) will be uploaded. This is only used if you have provided storage credentials on the Provider Credentials page in the Dashboard.\n\nIf credential.s3PathPrefix, credential.bucketPlan.path or (for `aws` role credentials) credential.bucketPlan.pathPrefix is set, this will append to it.\n\nUsage:\n- If you want to group reports per call, set this per call in `assistantOverrides.artifactPlan.callReportPath`. Example: `vapi/call/my-customer`.\n- If you want to build the folder from call data, use Liquid variables from `assistantOverrides.variableValues`, `customer`, `phoneNumber` or `transport`. Example: `vapi/call/{{customerId}}` with `variableValues: { \"customerId\": \"c-123\" }` uploads to `vapi/call/c-123/<callId>.json`.\n\nIf a variable is missing or renders empty, or the folder has a `.` or `..` segment or Liquid syntax coming from a variable's value, the report is uploaded to `vapi/call` instead. Time variables such as `{{date}}` render when the report is uploaded, which can happen more than once per call. With zero data retention, a later upload can use the assistant's folder or `vapi/call`.\n\nFor squads, the first member's `artifactPlan` and the call's `assistantOverrides` are used.\n\n@default 'vapi/call'",
         ),
     ] = None
 

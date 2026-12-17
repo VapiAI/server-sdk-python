@@ -10,7 +10,6 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 from .chunk_plan import ChunkPlan
 from .fallback_plan import FallbackPlan
 from .play_ht_voice_emotion import PlayHtVoiceEmotion
-from .play_ht_voice_id import PlayHtVoiceId
 from .play_ht_voice_language import PlayHtVoiceLanguage
 from .play_ht_voice_model import PlayHtVoiceModel
 
@@ -27,11 +26,7 @@ class PlayHtVoice(UncheckedBaseModel):
             alias="cachingEnabled", description="This is the flag to toggle voice caching for the assistant."
         ),
     ] = None
-    voice_id: typing_extensions.Annotated[
-        PlayHtVoiceId,
-        FieldMetadata(alias="voiceId"),
-        pydantic.Field(alias="voiceId", description="This is the provider-specific ID that will be used."),
-    ]
+    voice_id: typing_extensions.Annotated[typing.Any, FieldMetadata(alias="voiceId"), pydantic.Field(alias="voiceId")]
     speed: typing.Optional[float] = pydantic.Field(default=None)
     """
     This is the speed multiplier that will be used.

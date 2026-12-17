@@ -15,6 +15,14 @@ class GoogleRealtimeConfig(UncheckedBaseModel):
     Realtime Gemini generation and speech-output settings, including sampling, repetition penalties, and voice configuration.
     """
 
+    speech_config: typing_extensions.Annotated[
+        typing.Optional[GeminiMultimodalLiveSpeechConfig],
+        FieldMetadata(alias="speechConfig"),
+        pydantic.Field(
+            alias="speechConfig",
+            description="This is the speech configuration object that defines the voice settings to be used for the model's speech output.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API.",
+        ),
+    ] = None
     top_p: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="topP"),
@@ -45,14 +53,6 @@ class GoogleRealtimeConfig(UncheckedBaseModel):
         pydantic.Field(
             alias="frequencyPenalty",
             description="This is the frequency penalty parameter that influences the model's likelihood to repeat tokens by penalizing them based on their frequency in the text.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API.",
-        ),
-    ] = None
-    speech_config: typing_extensions.Annotated[
-        typing.Optional[GeminiMultimodalLiveSpeechConfig],
-        FieldMetadata(alias="speechConfig"),
-        pydantic.Field(
-            alias="speechConfig",
-            description="This is the speech configuration object that defines the voice settings to be used for the model's speech output.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API.",
         ),
     ] = None
 

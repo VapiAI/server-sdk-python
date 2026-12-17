@@ -6,6 +6,7 @@ SyncVoiceLibraryDtoProvidersItem = typing.Union[
     typing.Literal[
         "vapi",
         "11labs",
+        "assembly-ai",
         "azure",
         "cartesia",
         "custom-voice",

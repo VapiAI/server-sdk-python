@@ -24,12 +24,23 @@ class AssemblyAiTranscriber(UncheckedBaseModel):
     This is the language that will be set for the transcription.
     """
 
+    realtime_url: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="realtimeUrl"), pydantic.Field(alias="realtimeUrl")
+    ] = None
+    word_boost: typing_extensions.Annotated[
+        typing.Optional[typing.List[str]], FieldMetadata(alias="wordBoost"), pydantic.Field(alias="wordBoost")
+    ] = None
+    end_utterance_silence_threshold: typing_extensions.Annotated[
+        typing.Optional[float],
+        FieldMetadata(alias="endUtteranceSilenceThreshold"),
+        pydantic.Field(alias="endUtteranceSilenceThreshold"),
+    ] = None
     confidence_threshold: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="confidenceThreshold"),
         pydantic.Field(
             alias="confidenceThreshold",
-            description="Transcripts below this confidence threshold will be discarded.\n\n@default 0.4",
+            description="Transcripts below this confidence threshold will be discarded.\n\nDefaults to 0.4 for legacy streaming models. Universal Pro models do not\nfilter by confidence unless this field is explicitly set.",
         ),
     ] = None
     format_turns: typing_extensions.Annotated[
@@ -76,14 +87,14 @@ class AssemblyAiTranscriber(UncheckedBaseModel):
     ] = None
     mode: typing.Optional[AssemblyAiTranscriberMode] = pydantic.Field(default=None)
     """
-    This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+    This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.
     
     @default 'balanced'
     """
 
     prompt: typing.Optional[str] = pydantic.Field(default=None)
     """
-    This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+    This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
     """
 
     agent_context: typing_extensions.Annotated[
@@ -91,7 +102,7 @@ class AssemblyAiTranscriber(UncheckedBaseModel):
         FieldMetadata(alias="agentContext"),
         pydantic.Field(
             alias="agentContext",
-            description="This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.",
+            description="This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.",
         ),
     ] = None
     agent_context_auto_update_enabled: typing_extensions.Annotated[
@@ -99,7 +110,7 @@ class AssemblyAiTranscriber(UncheckedBaseModel):
         FieldMetadata(alias="agentContextAutoUpdateEnabled"),
         pydantic.Field(
             alias="agentContextAutoUpdateEnabled",
-            description="When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default false",
+            description="When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to the Universal Pro and AssemblyAI STT 3.7 models.\n\n@default false",
         ),
     ] = None
     language_codes: typing_extensions.Annotated[
@@ -107,7 +118,7 @@ class AssemblyAiTranscriber(UncheckedBaseModel):
         FieldMetadata(alias="languageCodes"),
         pydantic.Field(
             alias="languageCodes",
-            description="These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.",
+            description="These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.",
         ),
     ] = None
     speech_model: typing_extensions.Annotated[
@@ -115,33 +126,15 @@ class AssemblyAiTranscriber(UncheckedBaseModel):
         FieldMetadata(alias="speechModel"),
         pydantic.Field(
             alias="speechModel",
-            description="This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.\nuniversal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.\n@default 'universal-streaming-english'",
+            description="This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.\nassemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.\n@default 'universal-streaming-english'",
         ),
-    ] = None
-    realtime_url: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="realtimeUrl"),
-        pydantic.Field(alias="realtimeUrl", description="The WebSocket URL that the transcriber connects to."),
-    ] = None
-    word_boost: typing_extensions.Annotated[
-        typing.Optional[typing.List[str]],
-        FieldMetadata(alias="wordBoost"),
-        pydantic.Field(alias="wordBoost", description="Add up to 2500 characters of custom vocabulary."),
     ] = None
     keyterms_prompt: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="keytermsPrompt"),
         pydantic.Field(
             alias="keytermsPrompt",
-            description="Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).",
-        ),
-    ] = None
-    end_utterance_silence_threshold: typing_extensions.Annotated[
-        typing.Optional[float],
-        FieldMetadata(alias="endUtteranceSilenceThreshold"),
-        pydantic.Field(
-            alias="endUtteranceSilenceThreshold",
-            description="The duration of the end utterance silence threshold in milliseconds.",
+            description="Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.",
         ),
     ] = None
     disable_partial_transcripts: typing_extensions.Annotated[

@@ -14,6 +14,7 @@ AssistantOverridesServerMessagesItem = typing.Union[
         "language-change-detected",
         "model-output",
         "phone-call-control",
+        "provider.failed",
         "speech-update",
         "status-update",
         "transcript",
