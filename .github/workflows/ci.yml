@@ -129,3 +129,13 @@ jobs:
           path: dist
       - name: Publish tested distributions to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+
+  announce-published-release:
+    needs: publish
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      contents: read
+      statuses: write
+    uses: VapiAI/docs/.github/workflows/announce-published-release.yml@main
+    secrets:
+      webhook: ${{ secrets.PRODUCTION_RELEASE_OBSERVABILITY_SLACK_WEBHOOK }}
